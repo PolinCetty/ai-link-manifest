@@ -1,6 +1,6 @@
 # 0003. Issued-link grants and the arrival rule
 
-**Status: PROPOSED.** Needs Colin's OK before SPEC.md describes it. The code exists so it can be judged
+**Status: ACCEPTED** by Colin Petty on 10 Dec 2026, as built. Points listed as open below keep the values chosen here and can be revisited. The code exists so it can be judged
 working: `verifier/src/grant.ts`, `verifier/src/arrival.ts`, their tests, and the vectors in
 `test-vectors/grants.json`.
 

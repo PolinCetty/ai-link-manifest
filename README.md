@@ -21,7 +21,7 @@ does not claim the site is safe.
 - `schema/`: JSON Schema for the manifest
 - `verifier/`: reference verifier in TypeScript, URL in, pass or fail with a reason
 - `test-vectors/`: links that must pass and links that must fail
-- `docs/decisions/`: design decisions, all four proposed and not yet agreed: 0001 (where the signature rides), 0002 (end marker, compact format, several links for one table), 0003 (a tag on links a site issued, and what a page does when a link arrives), 0004 (query patterns a checker can always match in one pass)
+- `docs/decisions/`: design decisions, all four accepted on 10 Dec 2026 (SPEC.md points to them; their text is the rule until it is folded in): 0001 (where the signature rides), 0002 (end marker, compact format, several links for one table), 0003 (a tag on links a site issued, and what a page does when a link arrives), 0004 (query patterns a checker can always match in one pass)
 - `registry/`: one file per participating domain, with dated manifest hashes and status (to do)
 
 ## Contributing

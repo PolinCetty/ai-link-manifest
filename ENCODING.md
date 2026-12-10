@@ -108,7 +108,7 @@ was tested on claude.ai (section 8).
 >
 > Include every row and every cell, even if the link is very long.
 
-### 4.4 Several links for one table (PROPOSED, 9 Dec 2026)
+### 4.4 Several links for one table (accepted 10 Dec 2026)
 
 A chat app shows a link only up to some length (section 8), and a small model makes more mistakes in a long
 link than a short one. A site can ask for the table in several links instead. Each link is a whole table on

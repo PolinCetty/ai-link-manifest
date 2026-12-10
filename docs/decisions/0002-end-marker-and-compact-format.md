@@ -1,6 +1,6 @@
 # 0002. End marker and compact format in the fragment
 
-**Status: PROPOSED.** Needs Colin's OK before SPEC.md, the schema and the verifier change. ENCODING.md and the
+**Status: ACCEPTED** by Colin Petty on 10 Dec 2026, as built. Points listed as open below keep the values chosen here and can be revisited. ENCODING.md and the
 codec (`verifier/src/codec.ts`) already implement both, so they can be judged on working code.
 
 Date: 6 Dec 2026
@@ -45,7 +45,7 @@ The research program (research/FINDINGS.md) found two reasons to allow more:
 
 ## Amendment, 9 Dec 2026: several links for one table
 
-**Status: PROPOSED**, with the rest of this decision.
+**Status: ACCEPTED** on 10 Dec 2026, with the rest of this decision.
 
 A link entry's `payload` gains one more optional member, `"part_param"` (`"part"` in ENCODING.md 4.4). When
 set, the fragment may begin with `<part_param>=K.N&`, and only there, before the payload field.

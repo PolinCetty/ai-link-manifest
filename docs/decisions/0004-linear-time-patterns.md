@@ -1,6 +1,6 @@
 # 0004. Query patterns a verifier matches in linear time
 
-**Status: PROPOSED.** Needs Colin's OK before SPEC.md treats it as settled. The code exists so it can be
+**Status: ACCEPTED** by Colin Petty on 10 Dec 2026, as built. Points listed as open below keep the values chosen here and can be revisited. The code exists so it can be
 judged working: `verifier/src/pattern.ts`, its tests in `verifier/test/pattern.test.ts`, and the vectors
 in `test-vectors/patterns.json`.
 
