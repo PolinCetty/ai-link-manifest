@@ -116,7 +116,7 @@ below are illustrative.
 - HTTPS, on the manifest's own origin, with a path that matches one template exactly.
 - Only the declared query fields, each with a value the manifest allows: one of its `enum` strings,
   or a value its `pattern` matches from first character to last. A pattern is written in the subset
-  of regular expressions in decision 0004 (PROPOSED, 9 Dec 2026), which a client matches without
+  of regular expressions in decision 0004 (accepted 10 Dec 2026), which a client matches without
   backtracking.
 - Data only in the fragment, under the size cap, in the declared format.
 - No redirect off the origin.
@@ -236,7 +236,7 @@ been asked, and nothing here speaks for any AI vendor.
 - [ ] Per-user prompts. Can a site sign a prompt it builds for one person, and where would the
       signature ride?
 - [ ] A ticket. Should the link carry a short token that ties it to a recent prompt? Decision 0003
-      (PROPOSED, 9 Dec 2026) says yes and builds it: a tag in the link's query, made with a key the site or
+      (accepted 10 Dec 2026) says yes and builds it: a tag in the link's query, made with a key the site or
       the person's browser holds. In a first test four Claude models copied 512 of 512 tags exactly and
       invented none (research/FINDINGS.md F30, F31, F38). Not tested: whether an assistant's own fetch
       tool refuses a link that carries one. Claude's fetch tool refuses URLs that look like they hold a

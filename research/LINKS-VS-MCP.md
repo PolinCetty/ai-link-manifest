@@ -82,7 +82,7 @@ get their guarantees by checking typed actions with known arguments deterministi
 model **[S]**. Progent cut attack success from 41.2% to 2.2%; CaMeL kept 77% of tasks against 84% undefended
 **[S]**. A link fragment is exactly that kind of typed action if the site defines its shape.
 
-**Built, 9 Dec 2026.** The nonce half of this is now decision 0003 (PROPOSED): a tag in the link's query that
+**Built, 9 Dec 2026.** The nonce half of this is now decision 0003 (accepted 10 Dec 2026): a tag in the link's query that
 covers the site, the path, the expiry and the table shape, checked on arrival, with a rule that a link
 without a good tag only ever asks. Code in `verifier/src/grant.ts` and `arrival.ts`; a working page at the
 lab's `/grant`. Four Claude models copied every issued tag exactly and made none up (FINDINGS F30, F31).

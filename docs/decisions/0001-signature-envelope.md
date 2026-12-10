@@ -1,6 +1,6 @@
 # 0001. Where the manifest signature rides
 
-**Status: PROPOSED.** Needs Colin's OK before SPEC.md describes it. The reference verifier and the
+**Status: ACCEPTED** by Colin Petty on 10 Dec 2026, as built. Points listed as open below keep the values chosen here and can be revisited. The reference verifier and the
 test vectors implement it now, so it can be judged on working code.
 
 Date: 26 Nov 2026
@@ -107,7 +107,7 @@ domain.
 ## Amendment, 9 Dec 2026: expiry and strict JSON
 
 Two gaps in the proposal above, found while reading it as an attacker would. Both are closed in the
-reference verifier and covered by vectors. Both are part of this PROPOSED decision.
+reference verifier and covered by vectors. Both are part of this decision, accepted on 10 Dec 2026.
 
 **1. A signed manifest never went stale.** The signature proves who wrote a manifest, not that it is
 the current one. Anyone who once fetched a signed manifest that allowed more than the site allows

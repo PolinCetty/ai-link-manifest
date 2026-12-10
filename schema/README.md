@@ -14,7 +14,7 @@ description.
   `redirects` (`false`).
 - `prompts[]`, a DRAFT section that v0 does not check beyond its shape: `id`, `url`, `sha256`,
   `returns[]` and `memory` (`false`).
-- `signature`, PROPOSED in
+- `signature`, accepted in
   [docs/decisions/0001-signature-envelope.md](../docs/decisions/0001-signature-envelope.md). It is
   optional in the schema so a manifest can be checked before it is signed; `verify()` refuses a
   manifest without one.
@@ -40,7 +40,7 @@ JSON Schema cannot relate one field to another, so the verifier's `checkManifest
 - each `pattern` is in the subset of ECMAScript regular expressions a verifier matches without
   backtracking, and within its limits
   ([docs/decisions/0004-linear-time-patterns.md](../docs/decisions/0004-linear-time-patterns.md),
-  PROPOSED). The schema states only the length limit, 256, and JSON Schema counts it in characters
+  accepted). The schema states only the length limit, 256, and JSON Schema counts it in characters
   where the verifier counts UTF-16 code units, so the verifier's limit is the stricter one.
 
 So a manifest can pass the schema and still fail `checkManifest`. `checkManifest` is meant to be at
