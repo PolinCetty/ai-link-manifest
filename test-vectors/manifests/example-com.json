@@ -1,0 +1,37 @@
+{
+  "version": "0.1",
+  "origin": "https://example.com",
+  "keys": "https://example.com/.well-known/http-message-signatures-directory",
+  "links": [
+    {
+      "id": "save-short-list",
+      "purpose": "Save a short list of companies once the user confirms on the page",
+      "template": "https://example.com/save{?list}",
+      "query": {
+        "list": {
+          "pattern": "^[a-z]{1,8}$"
+        }
+      },
+      "payload": {
+        "in": "fragment",
+        "param": "rows",
+        "format": "pipe-rows",
+        "max_bytes": 16,
+        "data": [
+          "business-contact"
+        ]
+      },
+      "effect": "confirm",
+      "redirects": false
+    },
+    {
+      "id": "open-lists",
+      "purpose": "Open the user's saved lists",
+      "template": "https://example.com/lists",
+      "effect": "none",
+      "redirects": false
+    }
+  ],
+  "contact": "https://example.com/security",
+  "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtQcktfcW14VldhWVZBOXd3QkY2SXVvM3ZWeno3VHhIQ1R3WEJ5Z3JTNGsifQ..VXLe2hsmNKm0kcH6X7gnQFoWxtetoa7OVLrlQdg3JgtnejjEQWpA3iMyv8ojm-vGwpJqd6tJI8D5HYfzvis6Bg"
+}

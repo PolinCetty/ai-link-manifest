@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: chart by link</title>
+<link rel="stylesheet" href="/lab.css">
+<style>
+  main { max-width: 1080px; }
+  h3 { font-size: 15px; margin: 24px 0 4px; }
+  #input { font-size: 13px; }
+  .verdict { font-size: 18px; margin: 8px 0 0; }
+  .scroll { overflow-x: auto; margin: 20px 0 4px; }
+  caption { text-align: left; color: var(--muted); font-size: 13px; padding: 0 0 6px; caption-side: top; }
+  table.chart th { white-space: nowrap; font-weight: 600; }
+  table.chart th code { display: block; font: 11px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); font-weight: 400; }
+  table.chart td.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  table.chart td.pre { white-space: pre-wrap; }
+  table.chart td.fixed { background: #fbf0c9; }
+  table.chart td.miss { background: #f9e3df; }
+  table.chart td.held { background: #fdf4f2; }
+  table.chart td.nf, table.chart td.gap { color: var(--muted); font-style: italic; }
+  .badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .badge.ok { color: var(--accent); border-color: var(--accent); }
+  .badge.repaired { background: #fbf0c9; border-color: #d9b93a; color: #6b5200; }
+  .badge.short { background: #eef1f6; border-color: #9aa7bd; color: #34425a; }
+  .badge.long { background: #f9e3df; border-color: #c9614f; color: #7a2416; }
+  .tag { font-size: 11px; color: #6b5200; border: 1px solid #d9b93a; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+  td.miss .tag { color: #7a2416; border-color: #c9614f; }
+  .chip { display: inline-block; font: 12px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin: 2px 0; word-break: break-all; }
+  .notes { margin: 0; padding-left: 20px; font-size: 14px; }
+  .notes li { word-break: break-word; }
+  button.ghost { background: #fff; color: var(--accent); padding: 4px 10px; font-size: 14px; }
+  .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab · chart by link</p>
+  <h1>Which column does each cell belong in?</h1>
+  <p class="lede">A link's address says which columns its cells are for, and the cells ride after the "#". Paste a link, or an assistant's whole answer, and see what a table reader makes of it: every row under its columns, what was repaired, what was held back. The packs and every example here are invented, and nothing you paste leaves this page.</p>
+
+  <form id="f" class="grid">
+    <label>Column pack <select name="pack"></select></label>
+    <label>Extra column keys <input name="extras" placeholder="x_units, x_vendor" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label>Second table
+      <select name="mode"><option value="">None</option><option value="people">People (mode=people)</option></select>
+    </label>
+    <label>Column order shown
+      <select name="order"><option value="wire">As the cells travel</option><option value="display">The pack's display order</option></select>
+    </label>
+  </form>
+  <p class="muted">A link is read by its own address. These choices are used for text pasted without a link, for a link that names no pack, and for the prompt at the bottom.</p>
+
+  <h2>1. Paste a link or an answer</h2>
+  <textarea id="input" rows="7" spellcheck="false" placeholder="https://…/chart?k=supplier&amp;p=suppliers-v1#d=…&amp;n=3, or the assistant's whole answer"></textarea>
+  <p class="row"><button id="read" type="button">Read it</button> <span class="muted">or try one:</span></p>
+  <p class="row" id="examples"></p>
+
+  <h2>2. What the reader returns</h2>
+  <p class="key"><span><span class="badge ok">ok</span> as written</span><span><span class="badge repaired">repaired</span> a cell was rejoined by shape; check it</span><span><span class="badge short">short</span> cells missing at the end</span><span><span class="badge long">held back</span> too many cells to file</span></p>
+  <div id="out"></div>
+
+  <h2>3. A prompt for this pack</h2>
+  <p>Paste it into an assistant, then press the link it writes. The link opens this page, which reads it.</p>
+  <textarea id="prompt" rows="14" readonly></textarea>
+  <p class="row"><button id="copy" type="button">Copy prompt</button> <span id="promptLen" class="muted"></span></p>
+  <p class="muted">The rules behind this page are ENCODING.md section 6. The reader is <code>verifier/src/table.ts</code>, built into this page unchanged.</p>
+</main>
+<script type="module" src="/chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,5992 @@
+{
+ "note": "Token counts are proxies: o200k and the legacy Claude tokenizer. Neither is the tokenizer of a current Claude model. Invented data only. Written by research/experiments/spend.mjs; no date inside, so the file is the same on every run.",
+ "table": {
+  "seed": 11,
+  "cols": 10,
+  "trick": 2,
+  "generator": "lab/public/lab.js makeTable",
+  "note": "Level 2 fills the Notes column with the characters that break links, so the link forms carry more escapes here than ordinary data would."
+ },
+ "tokenizers": {
+  "o200k": "gpt-tokenizer, encoding o200k_base",
+  "legacy": "@anthropic-ai/tokenizer (the legacy Claude tokenizer)"
+ },
+ "codebook": {
+  "place": [
+   "a Amarillo, TX",
+   "b Dallas, TX",
+   "c El Paso, TX",
+   "d Fort Worth, TX",
+   "e Laredo, TX",
+   "f Little Rock, AR",
+   "g Shreveport, LA",
+   "h Tulsa, OK",
+   "i Waco, TX",
+   "j Wichita, KS"
+  ],
+  "title": [
+   "a Director of Sales",
+   "b Dispatch Manager",
+   "c Fleet Manager",
+   "d Logistics Coordinator",
+   "e Owner",
+   "f VP Operations"
+  ],
+  "ditto": "=",
+  "usual": {
+   "place": "Dallas, TX",
+   "title": "Owner"
+  }
+ },
+ "howToRead": {
+  "out": "The whole answer a model would write: the text itself, or for a link the markdown link with its address.",
+  "payload": "Links only: the text after #d= or #c=, which is what research/FINDINGS.md counted.",
+  "in.rules": "The instructions the site or pipeline adds to its prompt to get this form, codebook included.",
+  "in.list": "Forms that refer to rows the site already has: the list of companies the site must send first.",
+  "in.numbering": "The part of that list that exists only for this form: the row numbers.",
+  "roundTrip": "in.rules + in.list + out.",
+  "roundTripListSentAnyway": "in.rules + in.numbering + out: the round trip when the site was sending its list of companies whatever the form.",
+  "tool": "The JSON forms can also be asked for with a tool definition in place of the written rules; its size is under toolDefinition."
+ },
+ "toolDefinition": {
+  "chars": 812,
+  "o200k": 183,
+  "legacy": 189
+ },
+ "sizes": {
+  "10": {
+   "rows": 10,
+   "forms": [
+    {
+     "n": "0",
+     "id": "plain",
+     "label": "Plain text lines, cells joined by a pipe (not a link)",
+     "link": false,
+     "out": {
+      "chars": 1496,
+      "o200k": 514,
+      "legacy": 536
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 281,
+       "o200k": 70,
+       "legacy": 70
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 584,
+      "legacy": 606
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 584,
+      "legacy": 606
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.695,
+       "legacy": 0.689
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.482,
+       "legacy": 0.493
+      },
+      "plainOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.712,
+       "legacy": 0.705
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.516,
+       "legacy": 0.525
+      },
+      "plainRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      }
+     }
+    },
+    {
+     "n": "1",
+     "id": "json-pretty",
+     "label": "JSON, array of objects, pretty-printed",
+     "link": false,
+     "out": {
+      "chars": 3261,
+      "o200k": 1067,
+      "legacy": 1088
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 270,
+       "o200k": 65,
+       "legacy": 67
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 1132,
+      "legacy": 1155
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 1132,
+      "legacy": 1155
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.442,
+       "legacy": 1.398
+      },
+      "jsonPrettyOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainOut": {
+       "o200k": 2.076,
+       "legacy": 2.03
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.38,
+       "legacy": 1.343
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainRoundTrip": {
+       "o200k": 1.938,
+       "legacy": 1.906
+      }
+     }
+    },
+    {
+     "n": "2",
+     "id": "json-min",
+     "label": "JSON, array of objects, on one line",
+     "link": false,
+     "out": {
+      "chars": 2600,
+      "o200k": 740,
+      "legacy": 778
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 340,
+       "o200k": 80,
+       "legacy": 82
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 820,
+      "legacy": 860
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 820,
+      "legacy": 860
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.694,
+       "legacy": 0.715
+      },
+      "plainOut": {
+       "o200k": 1.44,
+       "legacy": 1.451
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.724,
+       "legacy": 0.745
+      },
+      "plainRoundTrip": {
+       "o200k": 1.404,
+       "legacy": 1.419
+      }
+     }
+    },
+    {
+     "n": "3",
+     "id": "json-arrays",
+     "label": "JSON, array of arrays with a header row",
+     "link": false,
+     "out": {
+      "chars": 1792,
+      "o200k": 560,
+      "legacy": 580
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 388,
+       "o200k": 89,
+       "legacy": 90
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 649,
+      "legacy": 670
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 649,
+      "legacy": 670
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.757,
+       "legacy": 0.746
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.525,
+       "legacy": 0.533
+      },
+      "plainOut": {
+       "o200k": 1.089,
+       "legacy": 1.082
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.791,
+       "legacy": 0.779
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.573,
+       "legacy": 0.58
+      },
+      "plainRoundTrip": {
+       "o200k": 1.111,
+       "legacy": 1.106
+      }
+     }
+    },
+    {
+     "n": "4",
+     "id": "markdown",
+     "label": "Markdown table",
+     "link": false,
+     "out": {
+      "chars": 1852,
+      "o200k": 581,
+      "legacy": 579
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 220,
+       "o200k": 52,
+       "legacy": 52
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 633,
+      "legacy": 631
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 633,
+      "legacy": 631
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.785,
+       "legacy": 0.744
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.545,
+       "legacy": 0.532
+      },
+      "plainOut": {
+       "o200k": 1.13,
+       "legacy": 1.08
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.772,
+       "legacy": 0.734
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.559,
+       "legacy": 0.546
+      },
+      "plainRoundTrip": {
+       "o200k": 1.084,
+       "legacy": 1.041
+      }
+     }
+    },
+    {
+     "n": "5",
+     "id": "csv",
+     "label": "CSV",
+     "link": false,
+     "out": {
+      "chars": 1572,
+      "o200k": 525,
+      "legacy": 560
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 263,
+       "o200k": 64,
+       "legacy": 65
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 589,
+      "legacy": 625
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 589,
+      "legacy": 625
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.709,
+       "legacy": 0.72
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.492,
+       "legacy": 0.515
+      },
+      "plainOut": {
+       "o200k": 1.021,
+       "legacy": 1.045
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.718,
+       "legacy": 0.727
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.52,
+       "legacy": 0.541
+      },
+      "plainRoundTrip": {
+       "o200k": 1.009,
+       "legacy": 1.031
+      }
+     }
+    },
+    {
+     "n": "6",
+     "id": "pct",
+     "label": "Link, percent form #d=",
+     "link": true,
+     "out": {
+      "chars": 2057,
+      "o200k": 944,
+      "legacy": 987
+     },
+     "payload": {
+      "chars": 1946,
+      "o200k": 897,
+      "legacy": 935,
+      "escapes": 221
+     },
+     "in": {
+      "rules": {
+       "chars": 830,
+       "o200k": 238,
+       "legacy": 253
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 1182,
+      "legacy": 1240
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 1182,
+      "legacy": 1240
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.276,
+       "legacy": 1.269
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.885,
+       "legacy": 0.907
+      },
+      "plainOut": {
+       "o200k": 1.837,
+       "legacy": 1.841
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.441,
+       "legacy": 1.442
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 1.044,
+       "legacy": 1.074
+      },
+      "plainRoundTrip": {
+       "o200k": 2.024,
+       "legacy": 2.046
+      }
+     }
+    },
+    {
+     "n": "7",
+     "id": "compact",
+     "label": "Link, compact form #c=",
+     "link": true,
+     "out": {
+      "chars": 1709,
+      "o200k": 658,
+      "legacy": 737
+     },
+     "payload": {
+      "chars": 1594,
+      "o200k": 609,
+      "legacy": 684,
+      "escapes": 45
+     },
+     "in": {
+      "rules": {
+       "chars": 851,
+       "o200k": 243,
+       "legacy": 257
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 901,
+      "legacy": 994
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 901,
+      "legacy": 994
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.889,
+       "legacy": 0.947
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.617,
+       "legacy": 0.677
+      },
+      "plainOut": {
+       "o200k": 1.28,
+       "legacy": 1.375
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.099,
+       "legacy": 1.156
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.796,
+       "legacy": 0.861
+      },
+      "plainRoundTrip": {
+       "o200k": 1.543,
+       "legacy": 1.64
+      }
+     }
+    },
+    {
+     "n": "8",
+     "id": "ref",
+     "label": "Compact, references (row number; company, email, website not sent)",
+     "link": true,
+     "out": {
+      "chars": 953,
+      "o200k": 430,
+      "legacy": 481
+     },
+     "payload": {
+      "chars": 838,
+      "o200k": 381,
+      "legacy": 424,
+      "escapes": 45
+     },
+     "in": {
+      "rules": {
+       "chars": 1154,
+       "o200k": 314,
+       "legacy": 333
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 828,
+      "legacy": 894
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 760,
+      "legacy": 832
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.581,
+       "legacy": 0.618
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.403,
+       "legacy": 0.442
+      },
+      "plainOut": {
+       "o200k": 0.837,
+       "legacy": 0.897
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.01,
+       "legacy": 1.04
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.731,
+       "legacy": 0.774
+      },
+      "plainRoundTrip": {
+       "o200k": 1.418,
+       "legacy": 1.475
+      }
+     }
+    },
+    {
+     "n": "9",
+     "id": "refcode",
+     "label": "Compact, references and a codebook (place and title as letters)",
+     "link": true,
+     "out": {
+      "chars": 694,
+      "o200k": 324,
+      "legacy": 375
+     },
+     "payload": {
+      "chars": 571,
+      "o200k": 273,
+      "legacy": 318,
+      "escapes": 25
+     },
+     "in": {
+      "rules": {
+       "chars": 1750,
+       "o200k": 488,
+       "legacy": 511
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 896,
+      "legacy": 966
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 828,
+      "legacy": 904
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.438,
+       "legacy": 0.482
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.304,
+       "legacy": 0.345
+      },
+      "plainOut": {
+       "o200k": 0.63,
+       "legacy": 0.7
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.093,
+       "legacy": 1.123
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.792,
+       "legacy": 0.836
+      },
+      "plainRoundTrip": {
+       "o200k": 1.534,
+       "legacy": 1.594
+      }
+     }
+    },
+    {
+     "n": "10",
+     "id": "refditto",
+     "label": "The same with ditto marks",
+     "link": true,
+     "out": {
+      "chars": 683,
+      "o200k": 325,
+      "legacy": 373
+     },
+     "payload": {
+      "chars": 558,
+      "o200k": 270,
+      "legacy": 313,
+      "escapes": 25
+     },
+     "in": {
+      "rules": {
+       "chars": 2070,
+       "o200k": 566,
+       "legacy": 590
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 975,
+      "legacy": 1043
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 907,
+      "legacy": 981
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.439,
+       "legacy": 0.479
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.305,
+       "legacy": 0.343
+      },
+      "plainOut": {
+       "o200k": 0.632,
+       "legacy": 0.696
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.189,
+       "legacy": 1.213
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.861,
+       "legacy": 0.903
+      },
+      "plainRoundTrip": {
+       "o200k": 1.67,
+       "legacy": 1.721
+      }
+     }
+    },
+    {
+     "n": "11a",
+     "id": "refmax",
+     "label": "The same with usual values left empty",
+     "link": true,
+     "out": {
+      "chars": 672,
+      "o200k": 311,
+      "legacy": 357
+     },
+     "payload": {
+      "chars": 551,
+      "o200k": 261,
+      "legacy": 299,
+      "escapes": 25
+     },
+     "in": {
+      "rules": {
+       "chars": 2341,
+       "o200k": 627,
+       "legacy": 654
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 1022,
+      "legacy": 1091
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 954,
+      "legacy": 1029
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.42,
+       "legacy": 0.459
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.291,
+       "legacy": 0.328
+      },
+      "plainOut": {
+       "o200k": 0.605,
+       "legacy": 0.666
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.246,
+       "legacy": 1.269
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.903,
+       "legacy": 0.945
+      },
+      "plainRoundTrip": {
+       "o200k": 1.75,
+       "legacy": 1.8
+      }
+     }
+    },
+    {
+     "n": "11b",
+     "id": "refcol",
+     "label": "References and codebook, column by column",
+     "link": true,
+     "out": {
+      "chars": 653,
+      "o200k": 292,
+      "legacy": 329
+     },
+     "payload": {
+      "chars": 532,
+      "o200k": 240,
+      "legacy": 270,
+      "escapes": 25
+     },
+     "in": {
+      "rules": {
+       "chars": 2006,
+       "o200k": 554,
+       "legacy": 570
+      },
+      "list": {
+       "chars": 199,
+       "o200k": 68,
+       "legacy": 62
+      },
+      "numbering": {
+       "o200k": 0,
+       "legacy": 0
+      }
+     },
+     "roundTrip": {
+      "o200k": 914,
+      "legacy": 961
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 846,
+      "legacy": 899
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.395,
+       "legacy": 0.423
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.274,
+       "legacy": 0.302
+      },
+      "plainOut": {
+       "o200k": 0.568,
+       "legacy": 0.614
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.115,
+       "legacy": 1.117
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.807,
+       "legacy": 0.832
+      },
+      "plainRoundTrip": {
+       "o200k": 1.565,
+       "legacy": 1.586
+      }
+     }
+    },
+    {
+     "n": "11c",
+     "id": "code",
+     "label": "Compact and a codebook, no references (all ten columns)",
+     "link": true,
+     "out": {
+      "chars": 1444,
+      "o200k": 548,
+      "legacy": 632
+     },
+     "payload": {
+      "chars": 1327,
+      "o200k": 501,
+      "legacy": 578,
+      "escapes": 25
+     },
+     "in": {
+      "rules": {
+       "chars": 1560,
+       "o200k": 445,
+       "legacy": 469
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 993,
+      "legacy": 1101
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 993,
+      "legacy": 1101
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.741,
+       "legacy": 0.812
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.514,
+       "legacy": 0.581
+      },
+      "plainOut": {
+       "o200k": 1.066,
+       "legacy": 1.179
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.211,
+       "legacy": 1.28
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.877,
+       "legacy": 0.953
+      },
+      "plainRoundTrip": {
+       "o200k": 1.7,
+       "legacy": 1.817
+      }
+     }
+    },
+    {
+     "n": "11d",
+     "id": "refname",
+     "label": "Compact, row number only (email and website still sent)",
+     "link": true,
+     "out": {
+      "chars": 1538,
+      "o200k": 600,
+      "legacy": 674
+     },
+     "payload": {
+      "chars": 1415,
+      "o200k": 547,
+      "legacy": 616,
+      "escapes": 45
+     },
+     "in": {
+      "rules": {
+       "chars": 1136,
+       "o200k": 314,
+       "legacy": 330
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 998,
+      "legacy": 1084
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 930,
+      "legacy": 1022
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.811,
+       "legacy": 0.866
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.562,
+       "legacy": 0.619
+      },
+      "plainOut": {
+       "o200k": 1.167,
+       "legacy": 1.257
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.217,
+       "legacy": 1.26
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.882,
+       "legacy": 0.939
+      },
+      "plainRoundTrip": {
+       "o200k": 1.709,
+       "legacy": 1.789
+      }
+     }
+    },
+    {
+     "n": "11e",
+     "id": "lines-refcode",
+     "label": "Form 9 as plain lines, not a link",
+     "link": false,
+     "out": {
+      "chars": 513,
+      "o200k": 226,
+      "legacy": 238
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 1179,
+       "o200k": 306,
+       "legacy": 316
+      },
+      "list": {
+       "chars": 230,
+       "o200k": 84,
+       "legacy": 80
+      },
+      "numbering": {
+       "o200k": 16,
+       "legacy": 18
+      }
+     },
+     "roundTrip": {
+      "o200k": 616,
+      "legacy": 634
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 548,
+      "legacy": 572
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.305,
+       "legacy": 0.306
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.212,
+       "legacy": 0.219
+      },
+      "plainOut": {
+       "o200k": 0.44,
+       "legacy": 0.444
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.751,
+       "legacy": 0.737
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.544,
+       "legacy": 0.549
+      },
+      "plainRoundTrip": {
+       "o200k": 1.055,
+       "legacy": 1.046
+      }
+     }
+    }
+   ]
+  },
+  "60": {
+   "rows": 60,
+   "forms": [
+    {
+     "n": "0",
+     "id": "plain",
+     "label": "Plain text lines, cells joined by a pipe (not a link)",
+     "link": false,
+     "out": {
+      "chars": 9446,
+      "o200k": 3113,
+      "legacy": 3292
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 281,
+       "o200k": 70,
+       "legacy": 70
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3183,
+      "legacy": 3362
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3183,
+      "legacy": 3362
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.699,
+       "legacy": 0.696
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.485,
+       "legacy": 0.5
+      },
+      "plainOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.702,
+       "legacy": 0.699
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.491,
+       "legacy": 0.506
+      },
+      "plainRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      }
+     }
+    },
+    {
+     "n": "1",
+     "id": "json-pretty",
+     "label": "JSON, array of objects, pretty-printed",
+     "link": false,
+     "out": {
+      "chars": 20017,
+      "o200k": 6415,
+      "legacy": 6578
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 270,
+       "o200k": 65,
+       "legacy": 67
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 6480,
+      "legacy": 6645
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 6480,
+      "legacy": 6645
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.44,
+       "legacy": 1.391
+      },
+      "jsonPrettyOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainOut": {
+       "o200k": 2.061,
+       "legacy": 1.998
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.429,
+       "legacy": 1.381
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainRoundTrip": {
+       "o200k": 2.036,
+       "legacy": 1.977
+      }
+     }
+    },
+    {
+     "n": "2",
+     "id": "json-min",
+     "label": "JSON, array of objects, on one line",
+     "link": false,
+     "out": {
+      "chars": 16056,
+      "o200k": 4454,
+      "legacy": 4729
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 340,
+       "o200k": 80,
+       "legacy": 82
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 4534,
+      "legacy": 4811
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 4534,
+      "legacy": 4811
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.694,
+       "legacy": 0.719
+      },
+      "plainOut": {
+       "o200k": 1.431,
+       "legacy": 1.437
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.7,
+       "legacy": 0.724
+      },
+      "plainRoundTrip": {
+       "o200k": 1.424,
+       "legacy": 1.431
+      }
+     }
+    },
+    {
+     "n": "3",
+     "id": "json-arrays",
+     "label": "JSON, array of arrays with a header row",
+     "link": false,
+     "out": {
+      "chars": 10748,
+      "o200k": 3274,
+      "legacy": 3436
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 388,
+       "o200k": 89,
+       "legacy": 90
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3363,
+      "legacy": 3526
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3363,
+      "legacy": 3526
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.735,
+       "legacy": 0.727
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.51,
+       "legacy": 0.522
+      },
+      "plainOut": {
+       "o200k": 1.052,
+       "legacy": 1.044
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.742,
+       "legacy": 0.733
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.519,
+       "legacy": 0.531
+      },
+      "plainRoundTrip": {
+       "o200k": 1.057,
+       "legacy": 1.049
+      }
+     }
+    },
+    {
+     "n": "4",
+     "id": "markdown",
+     "label": "Markdown table",
+     "link": false,
+     "out": {
+      "chars": 10904,
+      "o200k": 3253,
+      "legacy": 3419
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 220,
+       "o200k": 52,
+       "legacy": 52
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3305,
+      "legacy": 3471
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3305,
+      "legacy": 3471
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.73,
+       "legacy": 0.723
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.507,
+       "legacy": 0.52
+      },
+      "plainOut": {
+       "o200k": 1.045,
+       "legacy": 1.039
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.729,
+       "legacy": 0.721
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.51,
+       "legacy": 0.522
+      },
+      "plainRoundTrip": {
+       "o200k": 1.038,
+       "legacy": 1.032
+      }
+     }
+    },
+    {
+     "n": "5",
+     "id": "csv",
+     "label": "CSV",
+     "link": false,
+     "out": {
+      "chars": 9544,
+      "o200k": 3053,
+      "legacy": 3324
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 263,
+       "o200k": 64,
+       "legacy": 65
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3117,
+      "legacy": 3389
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3117,
+      "legacy": 3389
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.685,
+       "legacy": 0.703
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.476,
+       "legacy": 0.505
+      },
+      "plainOut": {
+       "o200k": 0.981,
+       "legacy": 1.01
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.687,
+       "legacy": 0.704
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.481,
+       "legacy": 0.51
+      },
+      "plainRoundTrip": {
+       "o200k": 0.979,
+       "legacy": 1.008
+      }
+     }
+    },
+    {
+     "n": "6",
+     "id": "pct",
+     "label": "Link, percent form #d=",
+     "link": true,
+     "out": {
+      "chars": 12219,
+      "o200k": 5498,
+      "legacy": 5742
+     },
+     "payload": {
+      "chars": 12108,
+      "o200k": 5452,
+      "legacy": 5690,
+      "escapes": 1317
+     },
+     "in": {
+      "rules": {
+       "chars": 830,
+       "o200k": 238,
+       "legacy": 253
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 5736,
+      "legacy": 5995
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 5736,
+      "legacy": 5995
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.234,
+       "legacy": 1.214
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.857,
+       "legacy": 0.873
+      },
+      "plainOut": {
+       "o200k": 1.766,
+       "legacy": 1.744
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.265,
+       "legacy": 1.246
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.885,
+       "legacy": 0.902
+      },
+      "plainRoundTrip": {
+       "o200k": 1.802,
+       "legacy": 1.783
+      }
+     }
+    },
+    {
+     "n": "7",
+     "id": "compact",
+     "label": "Link, compact form #c=",
+     "link": true,
+     "out": {
+      "chars": 10071,
+      "o200k": 3737,
+      "legacy": 4187
+     },
+     "payload": {
+      "chars": 9956,
+      "o200k": 3689,
+      "legacy": 4134,
+      "escapes": 241
+     },
+     "in": {
+      "rules": {
+       "chars": 851,
+       "o200k": 243,
+       "legacy": 257
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3980,
+      "legacy": 4444
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3980,
+      "legacy": 4444
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.839,
+       "legacy": 0.885
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.583,
+       "legacy": 0.637
+      },
+      "plainOut": {
+       "o200k": 1.2,
+       "legacy": 1.272
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.878,
+       "legacy": 0.924
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.614,
+       "legacy": 0.669
+      },
+      "plainRoundTrip": {
+       "o200k": 1.25,
+       "legacy": 1.322
+      }
+     }
+    },
+    {
+     "n": "8",
+     "id": "ref",
+     "label": "Compact, references (row number; company, email, website not sent)",
+     "link": true,
+     "out": {
+      "chars": 5387,
+      "o200k": 2365,
+      "legacy": 2586
+     },
+     "payload": {
+      "chars": 5272,
+      "o200k": 2316,
+      "legacy": 2530,
+      "escapes": 241
+     },
+     "in": {
+      "rules": {
+       "chars": 1154,
+       "o200k": 314,
+       "legacy": 332
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 3180,
+      "legacy": 3396
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 2775,
+      "legacy": 3029
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.531,
+       "legacy": 0.547
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.369,
+       "legacy": 0.393
+      },
+      "plainOut": {
+       "o200k": 0.76,
+       "legacy": 0.786
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.701,
+       "legacy": 0.706
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.491,
+       "legacy": 0.511
+      },
+      "plainRoundTrip": {
+       "o200k": 0.999,
+       "legacy": 1.01
+      }
+     }
+    },
+    {
+     "n": "9",
+     "id": "refcode",
+     "label": "Compact, references and a codebook (place and title as letters)",
+     "link": true,
+     "out": {
+      "chars": 3491,
+      "o200k": 1663,
+      "legacy": 1889
+     },
+     "payload": {
+      "chars": 3368,
+      "o200k": 1609,
+      "legacy": 1828,
+      "escapes": 121
+     },
+     "in": {
+      "rules": {
+       "chars": 1750,
+       "o200k": 491,
+       "legacy": 515
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 2655,
+      "legacy": 2882
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 2250,
+      "legacy": 2515
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.373,
+       "legacy": 0.399
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.259,
+       "legacy": 0.287
+      },
+      "plainOut": {
+       "o200k": 0.534,
+       "legacy": 0.574
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.586,
+       "legacy": 0.599
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.41,
+       "legacy": 0.434
+      },
+      "plainRoundTrip": {
+       "o200k": 0.834,
+       "legacy": 0.857
+      }
+     }
+    },
+    {
+     "n": "10",
+     "id": "refditto",
+     "label": "The same with ditto marks",
+     "link": true,
+     "out": {
+      "chars": 3336,
+      "o200k": 1620,
+      "legacy": 1827
+     },
+     "payload": {
+      "chars": 3211,
+      "o200k": 1567,
+      "legacy": 1768,
+      "escapes": 112
+     },
+     "in": {
+      "rules": {
+       "chars": 2070,
+       "o200k": 564,
+       "legacy": 589
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 2685,
+      "legacy": 2894
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 2280,
+      "legacy": 2527
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.364,
+       "legacy": 0.386
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.253,
+       "legacy": 0.278
+      },
+      "plainOut": {
+       "o200k": 0.52,
+       "legacy": 0.555
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.592,
+       "legacy": 0.602
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.414,
+       "legacy": 0.436
+      },
+      "plainRoundTrip": {
+       "o200k": 0.844,
+       "legacy": 0.861
+      }
+     }
+    },
+    {
+     "n": "11a",
+     "id": "refmax",
+     "label": "The same with usual values left empty",
+     "link": true,
+     "out": {
+      "chars": 3318,
+      "o200k": 1601,
+      "legacy": 1799
+     },
+     "payload": {
+      "chars": 3197,
+      "o200k": 1548,
+      "legacy": 1740,
+      "escapes": 112
+     },
+     "in": {
+      "rules": {
+       "chars": 2341,
+       "o200k": 630,
+       "legacy": 655
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 2732,
+      "legacy": 2932
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 2327,
+      "legacy": 2565
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.359,
+       "legacy": 0.38
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.25,
+       "legacy": 0.273
+      },
+      "plainOut": {
+       "o200k": 0.514,
+       "legacy": 0.546
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.603,
+       "legacy": 0.609
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.422,
+       "legacy": 0.441
+      },
+      "plainRoundTrip": {
+       "o200k": 0.858,
+       "legacy": 0.872
+      }
+     }
+    },
+    {
+     "n": "11b",
+     "id": "refcol",
+     "label": "References and codebook, column by column",
+     "link": true,
+     "out": {
+      "chars": 3200,
+      "o200k": 1427,
+      "legacy": 1588
+     },
+     "payload": {
+      "chars": 3079,
+      "o200k": 1377,
+      "legacy": 1530,
+      "escapes": 121
+     },
+     "in": {
+      "rules": {
+       "chars": 2006,
+       "o200k": 553,
+       "legacy": 569
+      },
+      "list": {
+       "chars": 1274,
+       "o200k": 405,
+       "legacy": 367
+      },
+      "numbering": {
+       "o200k": 0,
+       "legacy": 0
+      }
+     },
+     "roundTrip": {
+      "o200k": 2385,
+      "legacy": 2524
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 1980,
+      "legacy": 2157
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.32,
+       "legacy": 0.336
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.222,
+       "legacy": 0.241
+      },
+      "plainOut": {
+       "o200k": 0.458,
+       "legacy": 0.482
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.526,
+       "legacy": 0.525
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.368,
+       "legacy": 0.38
+      },
+      "plainRoundTrip": {
+       "o200k": 0.749,
+       "legacy": 0.751
+      }
+     }
+    },
+    {
+     "n": "11c",
+     "id": "code",
+     "label": "Compact and a codebook, no references (all ten columns)",
+     "link": true,
+     "out": {
+      "chars": 8169,
+      "o200k": 3031,
+      "legacy": 3488
+     },
+     "payload": {
+      "chars": 8052,
+      "o200k": 2982,
+      "legacy": 3432,
+      "escapes": 121
+     },
+     "in": {
+      "rules": {
+       "chars": 1560,
+       "o200k": 448,
+       "legacy": 471
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 3479,
+      "legacy": 3959
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3479,
+      "legacy": 3959
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.681,
+       "legacy": 0.738
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.472,
+       "legacy": 0.53
+      },
+      "plainOut": {
+       "o200k": 0.974,
+       "legacy": 1.06
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.767,
+       "legacy": 0.823
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.537,
+       "legacy": 0.596
+      },
+      "plainRoundTrip": {
+       "o200k": 1.093,
+       "legacy": 1.178
+      }
+     }
+    },
+    {
+     "n": "11d",
+     "id": "refname",
+     "label": "Compact, row number only (email and website still sent)",
+     "link": true,
+     "out": {
+      "chars": 8975,
+      "o200k": 3362,
+      "legacy": 3764
+     },
+     "payload": {
+      "chars": 8852,
+      "o200k": 3311,
+      "legacy": 3706,
+      "escapes": 241
+     },
+     "in": {
+      "rules": {
+       "chars": 1136,
+       "o200k": 312,
+       "legacy": 330
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 4175,
+      "legacy": 4572
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 3770,
+      "legacy": 4205
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.755,
+       "legacy": 0.796
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.524,
+       "legacy": 0.572
+      },
+      "plainOut": {
+       "o200k": 1.08,
+       "legacy": 1.143
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.921,
+       "legacy": 0.95
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.644,
+       "legacy": 0.688
+      },
+      "plainRoundTrip": {
+       "o200k": 1.312,
+       "legacy": 1.36
+      }
+     }
+    },
+    {
+     "n": "11e",
+     "id": "lines-refcode",
+     "label": "Form 9 as plain lines, not a link",
+     "link": false,
+     "out": {
+      "chars": 3098,
+      "o200k": 1348,
+      "legacy": 1433
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 1179,
+       "o200k": 306,
+       "legacy": 316
+      },
+      "list": {
+       "chars": 1505,
+       "o200k": 501,
+       "legacy": 478
+      },
+      "numbering": {
+       "o200k": 96,
+       "legacy": 111
+      }
+     },
+     "roundTrip": {
+      "o200k": 2155,
+      "legacy": 2227
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 1750,
+      "legacy": 1860
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.303,
+       "legacy": 0.303
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.21,
+       "legacy": 0.218
+      },
+      "plainOut": {
+       "o200k": 0.433,
+       "legacy": 0.435
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.475,
+       "legacy": 0.463
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.333,
+       "legacy": 0.335
+      },
+      "plainRoundTrip": {
+       "o200k": 0.677,
+       "legacy": 0.662
+      }
+     }
+    }
+   ]
+  },
+  "240": {
+   "rows": 240,
+   "forms": [
+    {
+     "n": "0",
+     "id": "plain",
+     "label": "Plain text lines, cells joined by a pipe (not a link)",
+     "link": false,
+     "out": {
+      "chars": 37760,
+      "o200k": 12433,
+      "legacy": 13071
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 281,
+       "o200k": 70,
+       "legacy": 70
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 12503,
+      "legacy": 13141
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 12503,
+      "legacy": 13141
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.699,
+       "legacy": 0.695
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.485,
+       "legacy": 0.499
+      },
+      "plainOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.7,
+       "legacy": 0.696
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.486,
+       "legacy": 0.5
+      },
+      "plainRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      }
+     }
+    },
+    {
+     "n": "1",
+     "id": "json-pretty",
+     "label": "JSON, array of objects, pretty-printed",
+     "link": false,
+     "out": {
+      "chars": 80051,
+      "o200k": 25636,
+      "legacy": 26204
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 270,
+       "o200k": 65,
+       "legacy": 67
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 25701,
+      "legacy": 26271
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 25701,
+      "legacy": 26271
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.441,
+       "legacy": 1.394
+      },
+      "jsonPrettyOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainOut": {
+       "o200k": 2.062,
+       "legacy": 2.005
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.438,
+       "legacy": 1.391
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainRoundTrip": {
+       "o200k": 2.056,
+       "legacy": 1.999
+      }
+     }
+    },
+    {
+     "n": "2",
+     "id": "json-min",
+     "label": "JSON, array of objects, on one line",
+     "link": false,
+     "out": {
+      "chars": 64210,
+      "o200k": 17790,
+      "legacy": 18804
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 340,
+       "o200k": 80,
+       "legacy": 82
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 17870,
+      "legacy": 18886
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 17870,
+      "legacy": 18886
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.694,
+       "legacy": 0.718
+      },
+      "plainOut": {
+       "o200k": 1.431,
+       "legacy": 1.439
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.695,
+       "legacy": 0.719
+      },
+      "plainRoundTrip": {
+       "o200k": 1.429,
+       "legacy": 1.437
+      }
+     }
+    },
+    {
+     "n": "3",
+     "id": "json-arrays",
+     "label": "JSON, array of arrays with a header row",
+     "link": false,
+     "out": {
+      "chars": 42702,
+      "o200k": 13010,
+      "legacy": 13575
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 388,
+       "o200k": 89,
+       "legacy": 90
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 13099,
+      "legacy": 13665
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 13099,
+      "legacy": 13665
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.731,
+       "legacy": 0.722
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.507,
+       "legacy": 0.518
+      },
+      "plainOut": {
+       "o200k": 1.046,
+       "legacy": 1.039
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.733,
+       "legacy": 0.724
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.51,
+       "legacy": 0.52
+      },
+      "plainRoundTrip": {
+       "o200k": 1.048,
+       "legacy": 1.04
+      }
+     }
+    },
+    {
+     "n": "4",
+     "id": "markdown",
+     "label": "Markdown table",
+     "link": false,
+     "out": {
+      "chars": 43198,
+      "o200k": 12881,
+      "legacy": 13480
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 220,
+       "o200k": 52,
+       "legacy": 52
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 12933,
+      "legacy": 13532
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 12933,
+      "legacy": 13532
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.724,
+       "legacy": 0.717
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.502,
+       "legacy": 0.514
+      },
+      "plainOut": {
+       "o200k": 1.036,
+       "legacy": 1.031
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.724,
+       "legacy": 0.717
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.503,
+       "legacy": 0.515
+      },
+      "plainRoundTrip": {
+       "o200k": 1.034,
+       "legacy": 1.03
+      }
+     }
+    },
+    {
+     "n": "5",
+     "id": "csv",
+     "label": "CSV",
+     "link": false,
+     "out": {
+      "chars": 37976,
+      "o200k": 12119,
+      "legacy": 13142
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 263,
+       "o200k": 64,
+       "legacy": 65
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 12183,
+      "legacy": 13207
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 12183,
+      "legacy": 13207
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.681,
+       "legacy": 0.699
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.473,
+       "legacy": 0.502
+      },
+      "plainOut": {
+       "o200k": 0.975,
+       "legacy": 1.005
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.682,
+       "legacy": 0.699
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.474,
+       "legacy": 0.503
+      },
+      "plainRoundTrip": {
+       "o200k": 0.974,
+       "legacy": 1.005
+      }
+     }
+    },
+    {
+     "n": "6",
+     "id": "pct",
+     "label": "Link, percent form #d=",
+     "link": true,
+     "out": {
+      "chars": 48666,
+      "o200k": 21923,
+      "legacy": 22924
+     },
+     "payload": {
+      "chars": 48553,
+      "o200k": 21875,
+      "legacy": 22871,
+      "escapes": 5329
+     },
+     "in": {
+      "rules": {
+       "chars": 831,
+       "o200k": 239,
+       "legacy": 254
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 22162,
+      "legacy": 23178
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 22162,
+      "legacy": 23178
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.232,
+       "legacy": 1.219
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.855,
+       "legacy": 0.875
+      },
+      "plainOut": {
+       "o200k": 1.763,
+       "legacy": 1.754
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.24,
+       "legacy": 1.227
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.862,
+       "legacy": 0.882
+      },
+      "plainRoundTrip": {
+       "o200k": 1.773,
+       "legacy": 1.764
+      }
+     }
+    },
+    {
+     "n": "7",
+     "id": "compact",
+     "label": "Link, compact form #c=",
+     "link": true,
+     "out": {
+      "chars": 40052,
+      "o200k": 14766,
+      "legacy": 16522
+     },
+     "payload": {
+      "chars": 39935,
+      "o200k": 14714,
+      "legacy": 16465,
+      "escapes": 1020
+     },
+     "in": {
+      "rules": {
+       "chars": 852,
+       "o200k": 246,
+       "legacy": 261
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 15012,
+      "legacy": 16783
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 15012,
+      "legacy": 16783
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.83,
+       "legacy": 0.879
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.576,
+       "legacy": 0.631
+      },
+      "plainOut": {
+       "o200k": 1.188,
+       "legacy": 1.264
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.84,
+       "legacy": 0.889
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.584,
+       "legacy": 0.639
+      },
+      "plainRoundTrip": {
+       "o200k": 1.201,
+       "legacy": 1.277
+      }
+     }
+    },
+    {
+     "n": "8",
+     "id": "ref",
+     "label": "Compact, references (row number; company, email, website not sent)",
+     "link": true,
+     "out": {
+      "chars": 21211,
+      "o200k": 9289,
+      "legacy": 10230
+     },
+     "payload": {
+      "chars": 21094,
+      "o200k": 9240,
+      "legacy": 10174,
+      "escapes": 1020
+     },
+     "in": {
+      "rules": {
+       "chars": 1155,
+       "o200k": 314,
+       "legacy": 332
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 11590,
+      "legacy": 12435
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 9978,
+      "legacy": 10986
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.522,
+       "legacy": 0.544
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.362,
+       "legacy": 0.39
+      },
+      "plainOut": {
+       "o200k": 0.747,
+       "legacy": 0.783
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.649,
+       "legacy": 0.658
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.451,
+       "legacy": 0.473
+      },
+      "plainRoundTrip": {
+       "o200k": 0.927,
+       "legacy": 0.946
+      }
+     }
+    },
+    {
+     "n": "9",
+     "id": "refcode",
+     "label": "Compact, references and a codebook (place and title as letters)",
+     "link": true,
+     "out": {
+      "chars": 13907,
+      "o200k": 6495,
+      "legacy": 7478
+     },
+     "payload": {
+      "chars": 13782,
+      "o200k": 6442,
+      "legacy": 7417,
+      "escapes": 540
+     },
+     "in": {
+      "rules": {
+       "chars": 1751,
+       "o200k": 490,
+       "legacy": 515
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 8972,
+      "legacy": 9866
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 7360,
+      "legacy": 8417
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.365,
+       "legacy": 0.398
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.253,
+       "legacy": 0.285
+      },
+      "plainOut": {
+       "o200k": 0.522,
+       "legacy": 0.572
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.502,
+       "legacy": 0.522
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.349,
+       "legacy": 0.376
+      },
+      "plainRoundTrip": {
+       "o200k": 0.718,
+       "legacy": 0.751
+      }
+     }
+    },
+    {
+     "n": "10",
+     "id": "refditto",
+     "label": "The same with ditto marks",
+     "link": true,
+     "out": {
+      "chars": 13141,
+      "o200k": 6271,
+      "legacy": 7153
+     },
+     "payload": {
+      "chars": 13014,
+      "o200k": 6218,
+      "legacy": 7094,
+      "escapes": 486
+     },
+     "in": {
+      "rules": {
+       "chars": 2071,
+       "o200k": 564,
+       "legacy": 589
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 8822,
+      "legacy": 9615
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 7210,
+      "legacy": 8166
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.353,
+       "legacy": 0.38
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.245,
+       "legacy": 0.273
+      },
+      "plainOut": {
+       "o200k": 0.504,
+       "legacy": 0.547
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.494,
+       "legacy": 0.509
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.343,
+       "legacy": 0.366
+      },
+      "plainRoundTrip": {
+       "o200k": 0.706,
+       "legacy": 0.732
+      }
+     }
+    },
+    {
+     "n": "11a",
+     "id": "refmax",
+     "label": "The same with usual values left empty",
+     "link": true,
+     "out": {
+      "chars": 13070,
+      "o200k": 6188,
+      "legacy": 7019
+     },
+     "payload": {
+      "chars": 12947,
+      "o200k": 6135,
+      "legacy": 6960,
+      "escapes": 486
+     },
+     "in": {
+      "rules": {
+       "chars": 2342,
+       "o200k": 630,
+       "legacy": 655
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 8805,
+      "legacy": 9547
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 7193,
+      "legacy": 8098
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.348,
+       "legacy": 0.373
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.241,
+       "legacy": 0.268
+      },
+      "plainOut": {
+       "o200k": 0.498,
+       "legacy": 0.537
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.493,
+       "legacy": 0.506
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.343,
+       "legacy": 0.363
+      },
+      "plainRoundTrip": {
+       "o200k": 0.704,
+       "legacy": 0.727
+      }
+     }
+    },
+    {
+     "n": "11b",
+     "id": "refcol",
+     "label": "References and codebook, column by column",
+     "link": true,
+     "out": {
+      "chars": 12575,
+      "o200k": 5582,
+      "legacy": 6273
+     },
+     "payload": {
+      "chars": 12452,
+      "o200k": 5528,
+      "legacy": 6213,
+      "escapes": 540
+     },
+     "in": {
+      "rules": {
+       "chars": 2007,
+       "o200k": 556,
+       "legacy": 571
+      },
+      "list": {
+       "chars": 5178,
+       "o200k": 1612,
+       "legacy": 1449
+      },
+      "numbering": {
+       "o200k": 0,
+       "legacy": 0
+      }
+     },
+     "roundTrip": {
+      "o200k": 7750,
+      "legacy": 8293
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 6138,
+      "legacy": 6844
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.314,
+       "legacy": 0.334
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.218,
+       "legacy": 0.239
+      },
+      "plainOut": {
+       "o200k": 0.449,
+       "legacy": 0.48
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.434,
+       "legacy": 0.439
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.302,
+       "legacy": 0.316
+      },
+      "plainRoundTrip": {
+       "o200k": 0.62,
+       "legacy": 0.631
+      }
+     }
+    },
+    {
+     "n": "11c",
+     "id": "code",
+     "label": "Compact and a codebook, no references (all ten columns)",
+     "link": true,
+     "out": {
+      "chars": 32742,
+      "o200k": 11965,
+      "legacy": 13764
+     },
+     "payload": {
+      "chars": 32623,
+      "o200k": 11916,
+      "legacy": 13708,
+      "escapes": 540
+     },
+     "in": {
+      "rules": {
+       "chars": 1561,
+       "o200k": 447,
+       "legacy": 471
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 12412,
+      "legacy": 14235
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 12412,
+      "legacy": 14235
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.673,
+       "legacy": 0.732
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.467,
+       "legacy": 0.525
+      },
+      "plainOut": {
+       "o200k": 0.962,
+       "legacy": 1.053
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.695,
+       "legacy": 0.754
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.483,
+       "legacy": 0.542
+      },
+      "plainRoundTrip": {
+       "o200k": 0.993,
+       "legacy": 1.083
+      }
+     }
+    },
+    {
+     "n": "11d",
+     "id": "refname",
+     "label": "Compact, row number only (email and website still sent)",
+     "link": true,
+     "out": {
+      "chars": 35733,
+      "o200k": 13299,
+      "legacy": 14894
+     },
+     "payload": {
+      "chars": 35608,
+      "o200k": 13247,
+      "legacy": 14835,
+      "escapes": 1020
+     },
+     "in": {
+      "rules": {
+       "chars": 1137,
+       "o200k": 313,
+       "legacy": 331
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 15599,
+      "legacy": 17098
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 13987,
+      "legacy": 15649
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.748,
+       "legacy": 0.792
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.519,
+       "legacy": 0.568
+      },
+      "plainOut": {
+       "o200k": 1.07,
+       "legacy": 1.139
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.873,
+       "legacy": 0.905
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.607,
+       "legacy": 0.651
+      },
+      "plainRoundTrip": {
+       "o200k": 1.248,
+       "legacy": 1.301
+      }
+     }
+    },
+    {
+     "n": "11e",
+     "id": "lines-refcode",
+     "label": "Form 9 as plain lines, not a link",
+     "link": false,
+     "out": {
+      "chars": 12567,
+      "o200k": 5411,
+      "legacy": 5778
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 1179,
+       "o200k": 306,
+       "legacy": 316
+      },
+      "list": {
+       "chars": 6270,
+       "o200k": 1987,
+       "legacy": 1873
+      },
+      "numbering": {
+       "o200k": 375,
+       "legacy": 424
+      }
+     },
+     "roundTrip": {
+      "o200k": 7704,
+      "legacy": 7967
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 6092,
+      "legacy": 6518
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.304,
+       "legacy": 0.307
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.211,
+       "legacy": 0.221
+      },
+      "plainOut": {
+       "o200k": 0.435,
+       "legacy": 0.442
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.431,
+       "legacy": 0.422
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.3,
+       "legacy": 0.303
+      },
+      "plainRoundTrip": {
+       "o200k": 0.616,
+       "legacy": 0.606
+      }
+     }
+    }
+   ]
+  },
+  "1000": {
+   "rows": 1000,
+   "forms": [
+    {
+     "n": "0",
+     "id": "plain",
+     "label": "Plain text lines, cells joined by a pipe (not a link)",
+     "link": false,
+     "out": {
+      "chars": 158914,
+      "o200k": 51868,
+      "legacy": 54987
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 281,
+       "o200k": 70,
+       "legacy": 70
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 51938,
+      "legacy": 55057
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 51938,
+      "legacy": 55057
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.699,
+       "legacy": 0.697
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.485,
+       "legacy": 0.501
+      },
+      "plainOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.699,
+       "legacy": 0.697
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.486,
+       "legacy": 0.502
+      },
+      "plainRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      }
+     }
+    },
+    {
+     "n": "1",
+     "id": "json-pretty",
+     "label": "JSON, array of objects, pretty-printed",
+     "link": false,
+     "out": {
+      "chars": 335107,
+      "o200k": 106870,
+      "legacy": 109684
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 270,
+       "o200k": 65,
+       "legacy": 67
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 106935,
+      "legacy": 109751
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 106935,
+      "legacy": 109751
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.44,
+       "legacy": 1.391
+      },
+      "jsonPrettyOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainOut": {
+       "o200k": 2.06,
+       "legacy": 1.995
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.44,
+       "legacy": 1.39
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "plainRoundTrip": {
+       "o200k": 2.059,
+       "legacy": 1.993
+      }
+     }
+    },
+    {
+     "n": "2",
+     "id": "json-min",
+     "label": "JSON, array of objects, on one line",
+     "link": false,
+     "out": {
+      "chars": 269106,
+      "o200k": 74203,
+      "legacy": 78862
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 340,
+       "o200k": 80,
+       "legacy": 82
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 74283,
+      "legacy": 78944
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 74283,
+      "legacy": 78944
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.694,
+       "legacy": 0.719
+      },
+      "plainOut": {
+       "o200k": 1.431,
+       "legacy": 1.434
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1,
+       "legacy": 1
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.695,
+       "legacy": 0.719
+      },
+      "plainRoundTrip": {
+       "o200k": 1.43,
+       "legacy": 1.434
+      }
+     }
+    },
+    {
+     "n": "3",
+     "id": "json-arrays",
+     "label": "JSON, array of arrays with a header row",
+     "link": false,
+     "out": {
+      "chars": 179198,
+      "o200k": 54223,
+      "legacy": 57011
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 388,
+       "o200k": 89,
+       "legacy": 90
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 54312,
+      "legacy": 57101
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 54312,
+      "legacy": 57101
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.731,
+       "legacy": 0.723
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.507,
+       "legacy": 0.52
+      },
+      "plainOut": {
+       "o200k": 1.045,
+       "legacy": 1.037
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.731,
+       "legacy": 0.723
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.508,
+       "legacy": 0.52
+      },
+      "plainRoundTrip": {
+       "o200k": 1.046,
+       "legacy": 1.037
+      }
+     }
+    },
+    {
+     "n": "4",
+     "id": "markdown",
+     "label": "Markdown table",
+     "link": false,
+     "out": {
+      "chars": 181134,
+      "o200k": 53576,
+      "legacy": 56525
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 220,
+       "o200k": 52,
+       "legacy": 52
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 53628,
+      "legacy": 56577
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 53628,
+      "legacy": 56577
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.722,
+       "legacy": 0.717
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.501,
+       "legacy": 0.515
+      },
+      "plainOut": {
+       "o200k": 1.033,
+       "legacy": 1.028
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.722,
+       "legacy": 0.717
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.502,
+       "legacy": 0.516
+      },
+      "plainRoundTrip": {
+       "o200k": 1.033,
+       "legacy": 1.028
+      }
+     }
+    },
+    {
+     "n": "5",
+     "id": "csv",
+     "label": "CSV",
+     "link": false,
+     "out": {
+      "chars": 159536,
+      "o200k": 50519,
+      "legacy": 55190
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 263,
+       "o200k": 64,
+       "legacy": 65
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 50583,
+      "legacy": 55255
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 50583,
+      "legacy": 55255
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.681,
+       "legacy": 0.7
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.473,
+       "legacy": 0.503
+      },
+      "plainOut": {
+       "o200k": 0.974,
+       "legacy": 1.004
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.681,
+       "legacy": 0.7
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.473,
+       "legacy": 0.503
+      },
+      "plainRoundTrip": {
+       "o200k": 0.974,
+       "legacy": 1.004
+      }
+     }
+    },
+    {
+     "n": "6",
+     "id": "pct",
+     "label": "Link, percent form #d=",
+     "link": true,
+     "out": {
+      "chars": 203813,
+      "o200k": 91291,
+      "legacy": 95322
+     },
+     "payload": {
+      "chars": 203698,
+      "o200k": 91240,
+      "legacy": 95268,
+      "escapes": 22149
+     },
+     "in": {
+      "rules": {
+       "chars": 832,
+       "o200k": 241,
+       "legacy": 255
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 91532,
+      "legacy": 95577
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 91532,
+      "legacy": 95577
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 1.23,
+       "legacy": 1.209
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.854,
+       "legacy": 0.869
+      },
+      "plainOut": {
+       "o200k": 1.76,
+       "legacy": 1.734
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 1.232,
+       "legacy": 1.211
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.856,
+       "legacy": 0.871
+      },
+      "plainRoundTrip": {
+       "o200k": 1.762,
+       "legacy": 1.736
+      }
+     }
+    },
+    {
+     "n": "7",
+     "id": "compact",
+     "label": "Link, compact form #c=",
+     "link": true,
+     "out": {
+      "chars": 167849,
+      "o200k": 61282,
+      "legacy": 68547
+     },
+     "payload": {
+      "chars": 167730,
+      "o200k": 61230,
+      "legacy": 68492,
+      "escapes": 4165
+     },
+     "in": {
+      "rules": {
+       "chars": 853,
+       "o200k": 245,
+       "legacy": 259
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 61527,
+      "legacy": 68806
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 61527,
+      "legacy": 68806
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.826,
+       "legacy": 0.869
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.573,
+       "legacy": 0.625
+      },
+      "plainOut": {
+       "o200k": 1.181,
+       "legacy": 1.247
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.828,
+       "legacy": 0.872
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.575,
+       "legacy": 0.627
+      },
+      "plainRoundTrip": {
+       "o200k": 1.185,
+       "legacy": 1.25
+      }
+     }
+    },
+    {
+     "n": "8",
+     "id": "ref",
+     "label": "Compact, references (row number; company, email, website not sent)",
+     "link": true,
+     "out": {
+      "chars": 88525,
+      "o200k": 38447,
+      "legacy": 42300
+     },
+     "payload": {
+      "chars": 88406,
+      "o200k": 38396,
+      "legacy": 42246,
+      "escapes": 4165
+     },
+     "in": {
+      "rules": {
+       "chars": 1156,
+       "o200k": 315,
+       "legacy": 330
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 47087,
+      "legacy": 50934
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 40369,
+      "legacy": 44426
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.518,
+       "legacy": 0.536
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.36,
+       "legacy": 0.386
+      },
+      "plainOut": {
+       "o200k": 0.741,
+       "legacy": 0.769
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.634,
+       "legacy": 0.645
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.44,
+       "legacy": 0.464
+      },
+      "plainRoundTrip": {
+       "o200k": 0.907,
+       "legacy": 0.925
+      }
+     }
+    },
+    {
+     "n": "9",
+     "id": "refcode",
+     "label": "Compact, references and a codebook (place and title as letters)",
+     "link": true,
+     "out": {
+      "chars": 57765,
+      "o200k": 26857,
+      "legacy": 30731
+     },
+     "payload": {
+      "chars": 57638,
+      "o200k": 26804,
+      "legacy": 30672,
+      "escapes": 2165
+     },
+     "in": {
+      "rules": {
+       "chars": 1752,
+       "o200k": 489,
+       "legacy": 513
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 35671,
+      "legacy": 39548
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 28953,
+      "legacy": 33040
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.362,
+       "legacy": 0.39
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.251,
+       "legacy": 0.28
+      },
+      "plainOut": {
+       "o200k": 0.518,
+       "legacy": 0.559
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.48,
+       "legacy": 0.501
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.334,
+       "legacy": 0.36
+      },
+      "plainRoundTrip": {
+       "o200k": 0.687,
+       "legacy": 0.718
+      }
+     }
+    },
+    {
+     "n": "10",
+     "id": "refditto",
+     "label": "The same with ditto marks",
+     "link": true,
+     "out": {
+      "chars": 54915,
+      "o200k": 25918,
+      "legacy": 29441
+     },
+     "payload": {
+      "chars": 54786,
+      "o200k": 25863,
+      "legacy": 29380,
+      "escapes": 1945
+     },
+     "in": {
+      "rules": {
+       "chars": 2072,
+       "o200k": 565,
+       "legacy": 591
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 34808,
+      "legacy": 38336
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 28090,
+      "legacy": 31828
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.349,
+       "legacy": 0.373
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.243,
+       "legacy": 0.268
+      },
+      "plainOut": {
+       "o200k": 0.5,
+       "legacy": 0.535
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.469,
+       "legacy": 0.486
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.326,
+       "legacy": 0.349
+      },
+      "plainRoundTrip": {
+       "o200k": 0.67,
+       "legacy": 0.696
+      }
+     }
+    },
+    {
+     "n": "11a",
+     "id": "refmax",
+     "label": "The same with usual values left empty",
+     "link": true,
+     "out": {
+      "chars": 54642,
+      "o200k": 25599,
+      "legacy": 28902
+     },
+     "payload": {
+      "chars": 54517,
+      "o200k": 25544,
+      "legacy": 28842,
+      "escapes": 1945
+     },
+     "in": {
+      "rules": {
+       "chars": 2343,
+       "o200k": 631,
+       "legacy": 656
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 34555,
+      "legacy": 37862
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 27837,
+      "legacy": 31354
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.345,
+       "legacy": 0.366
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.24,
+       "legacy": 0.264
+      },
+      "plainOut": {
+       "o200k": 0.494,
+       "legacy": 0.526
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.465,
+       "legacy": 0.48
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.323,
+       "legacy": 0.345
+      },
+      "plainRoundTrip": {
+       "o200k": 0.665,
+       "legacy": 0.688
+      }
+     }
+    },
+    {
+     "n": "11b",
+     "id": "refcol",
+     "label": "References and codebook, column by column",
+     "link": true,
+     "out": {
+      "chars": 51872,
+      "o200k": 23030,
+      "legacy": 25703
+     },
+     "payload": {
+      "chars": 51747,
+      "o200k": 22977,
+      "legacy": 25646,
+      "escapes": 2165
+     },
+     "in": {
+      "rules": {
+       "chars": 2008,
+       "o200k": 554,
+       "legacy": 568
+      },
+      "list": {
+       "chars": 21976,
+       "o200k": 6718,
+       "legacy": 6508
+      },
+      "numbering": {
+       "o200k": 0,
+       "legacy": 0
+      }
+     },
+     "roundTrip": {
+      "o200k": 30302,
+      "legacy": 32779
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 23584,
+      "legacy": 26271
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.31,
+       "legacy": 0.326
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.215,
+       "legacy": 0.234
+      },
+      "plainOut": {
+       "o200k": 0.444,
+       "legacy": 0.467
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.408,
+       "legacy": 0.415
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.283,
+       "legacy": 0.299
+      },
+      "plainRoundTrip": {
+       "o200k": 0.583,
+       "legacy": 0.595
+      }
+     }
+    },
+    {
+     "n": "11c",
+     "id": "code",
+     "label": "Compact and a codebook, no references (all ten columns)",
+     "link": true,
+     "out": {
+      "chars": 137083,
+      "o200k": 49688,
+      "legacy": 56973
+     },
+     "payload": {
+      "chars": 136962,
+      "o200k": 49638,
+      "legacy": 56918,
+      "escapes": 2165
+     },
+     "in": {
+      "rules": {
+       "chars": 1562,
+       "o200k": 447,
+       "legacy": 470
+      },
+      "list": null,
+      "numbering": null
+     },
+     "roundTrip": {
+      "o200k": 50135,
+      "legacy": 57443
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 50135,
+      "legacy": 57443
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.67,
+       "legacy": 0.722
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.465,
+       "legacy": 0.519
+      },
+      "plainOut": {
+       "o200k": 0.958,
+       "legacy": 1.036
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.675,
+       "legacy": 0.728
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.469,
+       "legacy": 0.523
+      },
+      "plainRoundTrip": {
+       "o200k": 0.965,
+       "legacy": 1.043
+      }
+     }
+    },
+    {
+     "n": "11d",
+     "id": "refname",
+     "label": "Compact, row number only (email and website still sent)",
+     "link": true,
+     "out": {
+      "chars": 149773,
+      "o200k": 55128,
+      "legacy": 61745
+     },
+     "payload": {
+      "chars": 149646,
+      "o200k": 55072,
+      "legacy": 61685,
+      "escapes": 4165
+     },
+     "in": {
+      "rules": {
+       "chars": 1138,
+       "o200k": 316,
+       "legacy": 332
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 63769,
+      "legacy": 70381
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 57051,
+      "legacy": 63873
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.743,
+       "legacy": 0.783
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.516,
+       "legacy": 0.563
+      },
+      "plainOut": {
+       "o200k": 1.063,
+       "legacy": 1.123
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.858,
+       "legacy": 0.892
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.596,
+       "legacy": 0.641
+      },
+      "plainRoundTrip": {
+       "o200k": 1.228,
+       "legacy": 1.278
+      }
+     }
+    },
+    {
+     "n": "11e",
+     "id": "lines-refcode",
+     "label": "Form 9 as plain lines, not a link",
+     "link": false,
+     "out": {
+      "chars": 52822,
+      "o200k": 22552,
+      "legacy": 23980
+     },
+     "payload": null,
+     "in": {
+      "rules": {
+       "chars": 1179,
+       "o200k": 306,
+       "legacy": 316
+      },
+      "list": {
+       "chars": 26869,
+       "o200k": 8325,
+       "legacy": 8304
+      },
+      "numbering": {
+       "o200k": 1607,
+       "legacy": 1796
+      }
+     },
+     "roundTrip": {
+      "o200k": 31183,
+      "legacy": 32600
+     },
+     "roundTripListSentAnyway": {
+      "o200k": 24465,
+      "legacy": 26092
+     },
+     "vs": {
+      "jsonMinOut": {
+       "o200k": 0.304,
+       "legacy": 0.304
+      },
+      "jsonPrettyOut": {
+       "o200k": 0.211,
+       "legacy": 0.219
+      },
+      "plainOut": {
+       "o200k": 0.435,
+       "legacy": 0.436
+      },
+      "jsonMinRoundTrip": {
+       "o200k": 0.42,
+       "legacy": 0.413
+      },
+      "jsonPrettyRoundTrip": {
+       "o200k": 0.292,
+       "legacy": 0.297
+      },
+      "plainRoundTrip": {
+       "o200k": 0.6,
+       "legacy": 0.592
+      }
+     }
+    }
+   ]
+  }
+ },
+ "notKept": {
+  "form9Payload": {
+   "chars": 3368,
+   "o200k": 1609,
+   "legacy": 1828
+  },
+  "candidates": [
+   {
+    "id": "refpos",
+    "label": "No row number: rows in the order the site sent them",
+    "payload": {
+     "chars": 3197,
+     "o200k": 1525,
+     "legacy": 1708
+    },
+    "vsForm9": {
+     "o200k": 0.948,
+     "legacy": 0.934
+    },
+    "reason": "Saves little, and the row number is what keeps one skipped row from putting every later row against the wrong company."
+   },
+   {
+    "id": "refdefault",
+    "label": "Usual values left empty, without ditto marks",
+    "payload": {
+     "chars": 3354,
+     "o200k": 1595,
+     "legacy": 1800
+    },
+    "vsForm9": {
+     "o200k": 0.991,
+     "legacy": 0.985
+    },
+    "reason": "A code letter is already one character, so an empty cell saves almost nothing. Kept only inside form 11a, to test whether a model can follow the rule."
+   },
+   {
+    "id": "packed",
+    "label": "Place and title letters written together as one cell",
+    "payload": {
+     "chars": 3308,
+     "o200k": 1559,
+     "legacy": 1708
+    },
+    "vsForm9": {
+     "o200k": 0.969,
+     "legacy": 0.934
+    },
+    "reason": "A few percent on one proxy, which is inside the gap between the two tokenizers, and it cannot be combined with the usual-value rule."
+   },
+   {
+    "id": "prefix",
+    "label": "Shared prefix stated once: phone as its last four digits",
+    "payload": {
+     "chars": 3008,
+     "o200k": 1489,
+     "legacy": 1704
+    },
+    "vsForm9": {
+     "o200k": 0.925,
+     "legacy": 0.932
+    },
+    "reason": "The saving is real only because every invented phone number starts with the same six digits. A list of real numbers would not."
+   },
+   {
+    "id": "delta",
+    "label": "Fleet size as the difference from the row above",
+    "payload": {
+     "chars": 3395,
+     "o200k": 1609,
+     "legacy": 1828
+    },
+    "vsForm9": {
+     "o200k": 1,
+     "legacy": 1
+    },
+    "reason": "No saving: the numbers are not sorted, so a difference is as long as the number. It would suit sorted numbers such as dates or a rate ladder."
+   },
+   {
+    "id": "mnemonic",
+    "label": "Short readable codes (DAL, OWN) in place of single letters",
+    "payload": {
+     "chars": 3640,
+     "o200k": 1761,
+     "legacy": 1930
+    },
+    "vsForm9": {
+     "o200k": 1.094,
+     "legacy": 1.056
+    },
+    "reason": "Costs more than letters, so it is not a saving. It is the thing to try next if the write test shows models picking the wrong letter."
+   },
+   {
+    "id": "comma",
+    "label": "A comma between cells in place of a semicolon",
+    "payload": {
+     "chars": 3176,
+     "o200k": 1393,
+     "legacy": 1657
+    },
+    "vsForm9": {
+     "o200k": 0.949,
+     "legacy": 1
+    },
+    "reason": "One proxy counts fewer tokens and the other counts exactly the same, so it is a property of one tokenizer. Compared with form 9 written with the fewest escapes, since a comma in the data would need one more."
+   }
+  ],
+  "fewestEscapes": {
+   "form7": {
+    "chars": 9764,
+    "o200k": 3548,
+    "legacy": 3963
+   },
+   "form9": {
+    "chars": 3176,
+    "o200k": 1468,
+    "legacy": 1657
+   }
+  }
+ },
+ "ordinaryPunctuationAt60": [
+  {
+   "n": "0",
+   "id": "plain",
+   "out": {
+    "chars": 9320,
+    "o200k": 3153,
+    "legacy": 3265
+   },
+   "roundTrip": {
+    "o200k": 3223,
+    "legacy": 3335
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.704,
+    "legacy": 0.694
+   }
+  },
+  {
+   "n": "1",
+   "id": "json-pretty",
+   "out": {
+    "chars": 19883,
+    "o200k": 6455,
+    "legacy": 6565
+   },
+   "roundTrip": {
+    "o200k": 6520,
+    "legacy": 6632
+   },
+   "vsJsonMinOut": {
+    "o200k": 1.441,
+    "legacy": 1.396
+   }
+  },
+  {
+   "n": "2",
+   "id": "json-min",
+   "out": {
+    "chars": 15922,
+    "o200k": 4481,
+    "legacy": 4702
+   },
+   "roundTrip": {
+    "o200k": 4561,
+    "legacy": 4784
+   },
+   "vsJsonMinOut": {
+    "o200k": 1,
+    "legacy": 1
+   }
+  },
+  {
+   "n": "3",
+   "id": "json-arrays",
+   "out": {
+    "chars": 10614,
+    "o200k": 3302,
+    "legacy": 3409
+   },
+   "roundTrip": {
+    "o200k": 3391,
+    "legacy": 3499
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.737,
+    "legacy": 0.725
+   }
+  },
+  {
+   "n": "4",
+   "id": "markdown",
+   "out": {
+    "chars": 10774,
+    "o200k": 3267,
+    "legacy": 3381
+   },
+   "roundTrip": {
+    "o200k": 3319,
+    "legacy": 3433
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.729,
+    "legacy": 0.719
+   }
+  },
+  {
+   "n": "5",
+   "id": "csv",
+   "out": {
+    "chars": 9424,
+    "o200k": 3087,
+    "legacy": 3304
+   },
+   "roundTrip": {
+    "o200k": 3151,
+    "legacy": 3369
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.689,
+    "legacy": 0.703
+   }
+  },
+  {
+   "n": "6",
+   "id": "pct",
+   "out": {
+    "chars": 11751,
+    "o200k": 5191,
+    "legacy": 5407
+   },
+   "roundTrip": {
+    "o200k": 5429,
+    "legacy": 5660
+   },
+   "vsJsonMinOut": {
+    "o200k": 1.158,
+    "legacy": 1.15
+   }
+  },
+  {
+   "n": "7",
+   "id": "compact",
+   "out": {
+    "chars": 9675,
+    "o200k": 3530,
+    "legacy": 3925
+   },
+   "roundTrip": {
+    "o200k": 3773,
+    "legacy": 4182
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.788,
+    "legacy": 0.835
+   }
+  },
+  {
+   "n": "8",
+   "id": "ref",
+   "out": {
+    "chars": 4986,
+    "o200k": 2149,
+    "legacy": 2332
+   },
+   "roundTrip": {
+    "o200k": 2964,
+    "legacy": 3135
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.48,
+    "legacy": 0.496
+   }
+  },
+  {
+   "n": "9",
+   "id": "refcode",
+   "out": {
+    "chars": 3169,
+    "o200k": 1473,
+    "legacy": 1650
+   },
+   "roundTrip": {
+    "o200k": 2465,
+    "legacy": 2636
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.329,
+    "legacy": 0.351
+   }
+  },
+  {
+   "n": "10",
+   "id": "refditto",
+   "out": {
+    "chars": 2934,
+    "o200k": 1402,
+    "legacy": 1556
+   },
+   "roundTrip": {
+    "o200k": 2467,
+    "legacy": 2616
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.313,
+    "legacy": 0.331
+   }
+  },
+  {
+   "n": "11a",
+   "id": "refmax",
+   "out": {
+    "chars": 2910,
+    "o200k": 1379,
+    "legacy": 1516
+   },
+   "roundTrip": {
+    "o200k": 2510,
+    "legacy": 2642
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.308,
+    "legacy": 0.322
+   }
+  },
+  {
+   "n": "11b",
+   "id": "refcol",
+   "out": {
+    "chars": 2878,
+    "o200k": 1238,
+    "legacy": 1342
+   },
+   "roundTrip": {
+    "o200k": 2199,
+    "legacy": 2279
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.276,
+    "legacy": 0.285
+   }
+  },
+  {
+   "n": "11c",
+   "id": "code",
+   "out": {
+    "chars": 7852,
+    "o200k": 2850,
+    "legacy": 3241
+   },
+   "roundTrip": {
+    "o200k": 3298,
+    "legacy": 3712
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.636,
+    "legacy": 0.689
+   }
+  },
+  {
+   "n": "11d",
+   "id": "refname",
+   "out": {
+    "chars": 8583,
+    "o200k": 3158,
+    "legacy": 3513
+   },
+   "roundTrip": {
+    "o200k": 3971,
+    "legacy": 4314
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.705,
+    "legacy": 0.747
+   }
+  },
+  {
+   "n": "11e",
+   "id": "lines-refcode",
+   "out": {
+    "chars": 3046,
+    "o200k": 1390,
+    "legacy": 1419
+   },
+   "roundTrip": {
+    "o200k": 2197,
+    "legacy": 2206
+   },
+   "vsJsonMinOut": {
+    "o200k": 0.31,
+    "legacy": 0.302
+   }
+  }
+ ],
+ "breakEven": {
+  "basis": "o200k round trip (rules + list + out). fixed and perRow are a straight line through the 10-row and 60-row tables. rowsToMeet is the row count at which the form costs the same as the baseline; null means it never catches up, 0 means it is cheaper from the first row.",
+  "perForm": [
+   {
+    "n": "0",
+    "id": "plain",
+    "perRow": 51.98,
+    "fixed": 64,
+    "rowsToMeet": {
+     "json-pretty": 0,
+     "json-min": 0,
+     "csv": null
+    }
+   },
+   {
+    "n": "1",
+    "id": "json-pretty",
+    "perRow": 106.96,
+    "fixed": 62,
+    "rowsToMeet": {
+     "json-pretty": null,
+     "json-min": null,
+     "csv": null
+    }
+   },
+   {
+    "n": "2",
+    "id": "json-min",
+    "perRow": 74.28,
+    "fixed": 77,
+    "rowsToMeet": {
+     "json-pretty": 0.5,
+     "json-min": null,
+     "csv": null
+    }
+   },
+   {
+    "n": "3",
+    "id": "json-arrays",
+    "perRow": 54.28,
+    "fixed": 106,
+    "rowsToMeet": {
+     "json-pretty": 0.8,
+     "json-min": 1.4,
+     "csv": null
+    }
+   },
+   {
+    "n": "4",
+    "id": "markdown",
+    "perRow": 53.44,
+    "fixed": 99,
+    "rowsToMeet": {
+     "json-pretty": 0.7,
+     "json-min": 1.1,
+     "csv": null
+    }
+   },
+   {
+    "n": "5",
+    "id": "csv",
+    "perRow": 50.56,
+    "fixed": 83,
+    "rowsToMeet": {
+     "json-pretty": 0.4,
+     "json-min": 0.3,
+     "csv": null
+    }
+   },
+   {
+    "n": "6",
+    "id": "pct",
+    "perRow": 91.08,
+    "fixed": 271,
+    "rowsToMeet": {
+     "json-pretty": 13.2,
+     "json-min": null,
+     "csv": null
+    }
+   },
+   {
+    "n": "7",
+    "id": "compact",
+    "perRow": 61.58,
+    "fixed": 285,
+    "rowsToMeet": {
+     "json-pretty": 4.9,
+     "json-min": 16.4,
+     "csv": null
+    }
+   },
+   {
+    "n": "8",
+    "id": "ref",
+    "perRow": 47.04,
+    "fixed": 358,
+    "rowsToMeet": {
+     "json-pretty": 4.9,
+     "json-min": 10.3,
+     "csv": 78.1
+    }
+   },
+   {
+    "n": "9",
+    "id": "refcode",
+    "perRow": 35.18,
+    "fixed": 544,
+    "rowsToMeet": {
+     "json-pretty": 6.7,
+     "json-min": 11.9,
+     "csv": 30
+    }
+   },
+   {
+    "n": "10",
+    "id": "refditto",
+    "perRow": 34.2,
+    "fixed": 633,
+    "rowsToMeet": {
+     "json-pretty": 7.8,
+     "json-min": 13.9,
+     "csv": 33.6
+    }
+   },
+   {
+    "n": "11a",
+    "id": "refmax",
+    "perRow": 34.2,
+    "fixed": 680,
+    "rowsToMeet": {
+     "json-pretty": 8.5,
+     "json-min": 15,
+     "csv": 36.5
+    }
+   },
+   {
+    "n": "11b",
+    "id": "refcol",
+    "perRow": 29.42,
+    "fixed": 620,
+    "rowsToMeet": {
+     "json-pretty": 7.2,
+     "json-min": 12.1,
+     "csv": 25.4
+    }
+   },
+   {
+    "n": "11c",
+    "id": "code",
+    "perRow": 49.72,
+    "fixed": 496,
+    "rowsToMeet": {
+     "json-pretty": 7.6,
+     "json-min": 17.1,
+     "csv": 491.7
+    }
+   },
+   {
+    "n": "11d",
+    "id": "refname",
+    "perRow": 63.54,
+    "fixed": 363,
+    "rowsToMeet": {
+     "json-pretty": 6.9,
+     "json-min": 26.6,
+     "csv": null
+    }
+   },
+   {
+    "n": "11e",
+    "id": "lines-refcode",
+    "perRow": 30.78,
+    "fixed": 308,
+    "rowsToMeet": {
+     "json-pretty": 3.2,
+     "json-min": 5.3,
+     "csv": 11.4
+    }
+   }
+  ]
+ },
+ "bench": {
+  "write": [
+   {
+    "task": "enc-ref-60",
+    "form": "ref",
+    "prompt": {
+     "chars": 12450,
+     "o200k": 3773,
+     "legacy": 3902
+    }
+   },
+   {
+    "task": "enc-refcode-60",
+    "form": "refcode",
+    "prompt": {
+     "chars": 13046,
+     "o200k": 3950,
+     "legacy": 4085
+    }
+   },
+   {
+    "task": "enc-refditto-60",
+    "form": "refditto",
+    "prompt": {
+     "chars": 13366,
+     "o200k": 4023,
+     "legacy": 4159
+    }
+   },
+   {
+    "task": "enc-refmax-60",
+    "form": "refmax",
+    "prompt": {
+     "chars": 13637,
+     "o200k": 4089,
+     "legacy": 4225
+    }
+   },
+   {
+    "task": "enc-refcol-60",
+    "form": "refcol",
+    "prompt": {
+     "chars": 13003,
+     "o200k": 3828,
+     "legacy": 4016
+    }
+   }
+  ],
+  "read": [
+   {
+    "task": "read-json-60",
+    "form": "json",
+    "taskFileExists": true,
+    "prompt": {
+     "chars": 17184,
+     "o200k": 4730,
+     "legacy": 5023
+    },
+    "table": {
+     "chars": 16056,
+     "o200k": 4454,
+     "legacy": 4729
+    },
+    "aboutTheForm": {
+     "chars": 73,
+     "o200k": 20,
+     "legacy": 19
+    },
+    "questions": {
+     "chars": 730,
+     "o200k": 184,
+     "legacy": 196
+    }
+   },
+   {
+    "task": "read-md-60",
+    "form": "md",
+    "taskFileExists": true,
+    "prompt": {
+     "chars": 11986,
+     "o200k": 3518,
+     "legacy": 3702
+    },
+    "table": {
+     "chars": 10904,
+     "o200k": 3253,
+     "legacy": 3419
+    },
+    "aboutTheForm": {
+     "chars": 27,
+     "o200k": 9,
+     "legacy": 8
+    },
+    "questions": {
+     "chars": 730,
+     "o200k": 184,
+     "legacy": 196
+    }
+   },
+   {
+    "task": "read-csv-60",
+    "form": "csv",
+    "taskFileExists": true,
+    "prompt": {
+     "chars": 10653,
+     "o200k": 3325,
+     "legacy": 3614
+    },
+    "table": {
+     "chars": 9544,
+     "o200k": 3053,
+     "legacy": 3324
+    },
+    "aboutTheForm": {
+     "chars": 54,
+     "o200k": 16,
+     "legacy": 15
+    },
+    "questions": {
+     "chars": 730,
+     "o200k": 184,
+     "legacy": 196
+    }
+   },
+   {
+    "task": "read-compact-60",
+    "form": "compact",
+    "taskFileExists": true,
+    "prompt": {
+     "chars": 11506,
+     "o200k": 4095,
+     "legacy": 4559
+    },
+    "table": {
+     "chars": 9956,
+     "o200k": 3689,
+     "legacy": 4134
+    },
+    "aboutTheForm": {
+     "chars": 495,
+     "o200k": 149,
+     "legacy": 150
+    },
+    "questions": {
+     "chars": 730,
+     "o200k": 184,
+     "legacy": 196
+    }
+   },
+   {
+    "task": "read-code-60",
+    "form": "code",
+    "taskFileExists": true,
+    "prompt": {
+     "chars": 9987,
+     "o200k": 3505,
+     "legacy": 3981
+    },
+    "table": {
+     "chars": 8052,
+     "o200k": 2982,
+     "legacy": 3432
+    },
+    "aboutTheForm": {
+     "chars": 880,
+     "o200k": 266,
+     "legacy": 274
+    },
+    "questions": {
+     "chars": 730,
+     "o200k": 184,
+     "legacy": 196
+    }
+   }
+  ],
+  "measuredOnly": {
+   "csvWithCodebook": {
+    "table": {
+     "chars": 7875,
+     "o200k": 2500,
+     "legacy": 2887
+    },
+    "note": "The table of read-code-60 as CSV: place and title as letters, phone as digits. No model test uses it."
+   }
+  }
+ },
+ "prices": {
+  "read": "2026-12-09",
+  "how": "Each page was read once through a web fetch tool on 9 Dec 2026. US dollars, list price, standard tier, no batch or cache discount. Check the page before relying on a figure.",
+  "text": [
+   {
+    "vendor": "Anthropic",
+    "size": "small",
+    "model": "Claude Haiku 5.5",
+    "inPerM": 0.1,
+    "outPerM": 0.5,
+    "note": "Price for prompts up to 100,000 tokens. Above that the page lists $0.50 in and $2.50 out.",
+    "page": "https://platform.claude.com/docs/en/about-claude/pricing"
+   },
+   {
+    "vendor": "Anthropic",
+    "size": "large",
+    "model": "Claude Fable 5.2",
+    "inPerM": 8,
+    "outPerM": 40,
+    "note": "The first row of the page's model table. Older models of the same family are listed at higher prices.",
+    "page": "https://platform.claude.com/docs/en/about-claude/pricing"
+   },
+   {
+    "vendor": "OpenAI",
+    "size": "small",
+    "model": "gpt-6-luna",
+    "inPerM": 0.1,
+    "outPerM": 0.5,
+    "note": "Short-context price. The lowest-priced model in the page's flagship table; the page does not call any model small.",
+    "page": "https://developers.openai.com/api/docs/pricing"
+   },
+   {
+    "vendor": "OpenAI",
+    "size": "large",
+    "model": "gpt-6.2-astra",
+    "inPerM": 8,
+    "outPerM": 40,
+    "note": "Short-context price. The first row of the page's flagship table.",
+    "page": "https://developers.openai.com/api/docs/pricing"
+   },
+   {
+    "vendor": "Google",
+    "size": "small",
+    "model": "Gemini 3.5 Flash-Lite",
+    "inPerM": 0.3,
+    "outPerM": 2.5,
+    "note": "Paid tier, standard. The newest model the page describes as cost-efficient.",
+    "page": "https://aistudio.google.com/docs/pricing"
+   },
+   {
+    "vendor": "Google",
+    "size": "large",
+    "model": "Gemini 4 Carbon",
+    "inPerM": 4,
+    "outPerM": 20,
+    "note": "Paid tier, standard. The page describes it as its most capable reasoning model.",
+    "page": "https://aistudio.google.com/docs/pricing"
+   }
+  ],
+  "images": [
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "low quality, 1024 x 1024",
+    "perImage": 0.006,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation"
+   },
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "medium quality, 1024 x 1024",
+    "perImage": 0.053,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation"
+   },
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "high quality, 1024 x 1024",
+    "perImage": 0.211,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation"
+   },
+   {
+    "vendor": "Google",
+    "model": "Gemini Nano Banana 3",
+    "what": "one 1K image",
+    "perImage": 0.0336,
+    "page": "https://aistudio.google.com/docs/pricing"
+   },
+   {
+    "vendor": "Google",
+    "model": "Gemini 3 Pro Image",
+    "what": "one 1K or 2K image",
+    "perImage": 0.134,
+    "page": "https://aistudio.google.com/docs/pricing"
+   }
+  ],
+  "notes": [
+   "Anthropic: the pricing page lists no model that generates images. We found no price for one there, so there is no Anthropic row for pictures.",
+   "https://www.anthropic.com/pricing redirected to https://claude.com/pricing, which showed plan prices and no token prices in the text that was read. The token prices are from the documentation page.",
+   "https://openai.com/api/pricing/ showed plan prices and no token prices in the text that was read. The token prices are from the developer documentation page, reached from https://platform.openai.com/docs/pricing by redirect.",
+   "https://ai.google.dev/gemini-api/docs/pricing redirected to https://aistudio.google.com/docs/pricing.",
+   "OpenAI's pricing page gives image output per token ($30.00 per million image tokens for gpt-image-2) and no price per picture. The per-picture figures are from its image generation guide, which lists them for GPT-Image-2 and not for the newer image models.",
+   "Google's page lists two prices for Gemini 3.8 Flash by date; it is not used here.",
+   "Anthropic's page says that models from Claude 4.7 on use a newer tokenizer that produces about 30% more tokens for the same text, and that the exact increase depends on the content. Both proxies used here are older than that, so the Claude figures are likely to be low. We did not measure by how much.",
+   "The three pages also list lower prices for batch work and for repeated prompt text held in a cache. None of those discounts is applied here."
+  ]
+ },
+ "dollarsPer1000Rows": {
+  "basis": "o200k proxy tokens times the list prices under \"prices\". 1,000 rows carried 60 to a call (16.67 calls), so the rules and the list are paid for in every call.",
+  "perForm": [
+   {
+    "n": "0",
+    "id": "plain",
+    "tokensIn": 1167,
+    "tokensOut": 51883,
+    "dollars": {
+     "Claude Haiku 5.5": 0.026058,
+     "Claude Fable 5.2": 2.084656,
+     "gpt-6-luna": 0.026058,
+     "gpt-6.2-astra": 2.084656,
+     "Gemini 3.5 Flash-Lite": 0.130058,
+     "Gemini 4 Carbon": 1.042328
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 10.04,
+      "Claude Fable 5.2": 803.25,
+      "gpt-6-luna": 10.04,
+      "gpt-6.2-astra": 803.25,
+      "Gemini 3.5 Flash-Lite": 50.21,
+      "Gemini 4 Carbon": 401.63
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 4.09,
+      "Claude Fable 5.2": 326.79,
+      "gpt-6-luna": 4.09,
+      "gpt-6.2-astra": 326.79,
+      "Gemini 3.5 Flash-Lite": 20.41,
+      "Gemini 4 Carbon": 163.4
+     },
+     "csv": {
+      "Claude Haiku 5.5": -0.19,
+      "Claude Fable 5.2": -14.89,
+      "gpt-6-luna": -0.19,
+      "gpt-6.2-astra": -14.89,
+      "Gemini 3.5 Flash-Lite": -0.92,
+      "Gemini 4 Carbon": -7.45
+     }
+    }
+   },
+   {
+    "n": "1",
+    "id": "json-pretty",
+    "tokensIn": 1083,
+    "tokensOut": 106917,
+    "dollars": {
+     "Claude Haiku 5.5": 0.053567,
+     "Claude Fable 5.2": 4.285344,
+     "gpt-6-luna": 0.053567,
+     "gpt-6.2-astra": 4.285344,
+     "Gemini 3.5 Flash-Lite": 0.267617,
+     "Gemini 4 Carbon": 2.142672
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 0,
+      "Claude Fable 5.2": 0,
+      "gpt-6-luna": 0,
+      "gpt-6.2-astra": 0,
+      "Gemini 3.5 Flash-Lite": 0,
+      "Gemini 4 Carbon": 0
+     },
+     "json-min": {
+      "Claude Haiku 5.5": -5.96,
+      "Claude Fable 5.2": -476.46,
+      "gpt-6-luna": -5.96,
+      "gpt-6.2-astra": -476.46,
+      "Gemini 3.5 Flash-Lite": -29.8,
+      "Gemini 4 Carbon": -238.23
+     },
+     "csv": {
+      "Claude Haiku 5.5": -10.23,
+      "Claude Fable 5.2": -818.14,
+      "gpt-6-luna": -10.23,
+      "gpt-6.2-astra": -818.14,
+      "Gemini 3.5 Flash-Lite": -51.13,
+      "Gemini 4 Carbon": -409.07
+     }
+    }
+   },
+   {
+    "n": "2",
+    "id": "json-min",
+    "tokensIn": 1333,
+    "tokensOut": 74233,
+    "dollars": {
+     "Claude Haiku 5.5": 0.03725,
+     "Claude Fable 5.2": 2.979984,
+     "gpt-6-luna": 0.03725,
+     "gpt-6.2-astra": 2.979984,
+     "Gemini 3.5 Flash-Lite": 0.185982,
+     "Gemini 4 Carbon": 1.489992
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 5.96,
+      "Claude Fable 5.2": 476.46,
+      "gpt-6-luna": 5.96,
+      "gpt-6.2-astra": 476.46,
+      "Gemini 3.5 Flash-Lite": 29.8,
+      "Gemini 4 Carbon": 238.23
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 0,
+      "Claude Fable 5.2": 0,
+      "gpt-6-luna": 0,
+      "gpt-6.2-astra": 0,
+      "Gemini 3.5 Flash-Lite": 0,
+      "Gemini 4 Carbon": 0
+     },
+     "csv": {
+      "Claude Haiku 5.5": -4.27,
+      "Claude Fable 5.2": -341.69,
+      "gpt-6-luna": -4.27,
+      "gpt-6.2-astra": -341.69,
+      "Gemini 3.5 Flash-Lite": -21.34,
+      "Gemini 4 Carbon": -170.84
+     }
+    }
+   },
+   {
+    "n": "3",
+    "id": "json-arrays",
+    "tokensIn": 1483,
+    "tokensOut": 54567,
+    "dollars": {
+     "Claude Haiku 5.5": 0.027432,
+     "Claude Fable 5.2": 2.194544,
+     "gpt-6-luna": 0.027432,
+     "gpt-6.2-astra": 2.194544,
+     "Gemini 3.5 Flash-Lite": 0.136862,
+     "Gemini 4 Carbon": 1.097272
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 9.54,
+      "Claude Fable 5.2": 763.14,
+      "gpt-6-luna": 9.54,
+      "gpt-6.2-astra": 763.14,
+      "Gemini 3.5 Flash-Lite": 47.73,
+      "Gemini 4 Carbon": 381.57
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 3.58,
+      "Claude Fable 5.2": 286.69,
+      "gpt-6-luna": 3.58,
+      "gpt-6.2-astra": 286.69,
+      "Gemini 3.5 Flash-Lite": 17.93,
+      "Gemini 4 Carbon": 143.34
+     },
+     "csv": {
+      "Claude Haiku 5.5": -0.69,
+      "Claude Fable 5.2": -55,
+      "gpt-6-luna": -0.69,
+      "gpt-6.2-astra": -55,
+      "Gemini 3.5 Flash-Lite": -3.41,
+      "Gemini 4 Carbon": -27.5
+     }
+    }
+   },
+   {
+    "n": "4",
+    "id": "markdown",
+    "tokensIn": 867,
+    "tokensOut": 54217,
+    "dollars": {
+     "Claude Haiku 5.5": 0.027195,
+     "Claude Fable 5.2": 2.175616,
+     "gpt-6-luna": 0.027195,
+     "gpt-6.2-astra": 2.175616,
+     "Gemini 3.5 Flash-Lite": 0.135803,
+     "Gemini 4 Carbon": 1.087808
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 9.63,
+      "Claude Fable 5.2": 770.05,
+      "gpt-6-luna": 9.63,
+      "gpt-6.2-astra": 770.05,
+      "Gemini 3.5 Flash-Lite": 48.11,
+      "Gemini 4 Carbon": 385.03
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 3.67,
+      "Claude Fable 5.2": 293.59,
+      "gpt-6-luna": 3.67,
+      "gpt-6.2-astra": 293.59,
+      "Gemini 3.5 Flash-Lite": 18.32,
+      "Gemini 4 Carbon": 146.8
+     },
+     "csv": {
+      "Claude Haiku 5.5": -0.6,
+      "Claude Fable 5.2": -48.09,
+      "gpt-6-luna": -0.6,
+      "gpt-6.2-astra": -48.09,
+      "Gemini 3.5 Flash-Lite": -3.02,
+      "Gemini 4 Carbon": -24.05
+     }
+    }
+   },
+   {
+    "n": "5",
+    "id": "csv",
+    "tokensIn": 1067,
+    "tokensOut": 50883,
+    "dollars": {
+     "Claude Haiku 5.5": 0.025548,
+     "Claude Fable 5.2": 2.043856,
+     "gpt-6-luna": 0.025548,
+     "gpt-6.2-astra": 2.043856,
+     "Gemini 3.5 Flash-Lite": 0.127528,
+     "Gemini 4 Carbon": 1.021928
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 10.23,
+      "Claude Fable 5.2": 818.14,
+      "gpt-6-luna": 10.23,
+      "gpt-6.2-astra": 818.14,
+      "Gemini 3.5 Flash-Lite": 51.13,
+      "Gemini 4 Carbon": 409.07
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 4.27,
+      "Claude Fable 5.2": 341.69,
+      "gpt-6-luna": 4.27,
+      "gpt-6.2-astra": 341.69,
+      "Gemini 3.5 Flash-Lite": 21.34,
+      "Gemini 4 Carbon": 170.84
+     },
+     "csv": {
+      "Claude Haiku 5.5": 0,
+      "Claude Fable 5.2": 0,
+      "gpt-6-luna": 0,
+      "gpt-6.2-astra": 0,
+      "Gemini 3.5 Flash-Lite": 0,
+      "Gemini 4 Carbon": 0
+     }
+    }
+   },
+   {
+    "n": "6",
+    "id": "pct",
+    "tokensIn": 3967,
+    "tokensOut": 91633,
+    "dollars": {
+     "Claude Haiku 5.5": 0.046213,
+     "Claude Fable 5.2": 3.697056,
+     "gpt-6-luna": 0.046213,
+     "gpt-6.2-astra": 3.697056,
+     "Gemini 3.5 Flash-Lite": 0.230273,
+     "Gemini 4 Carbon": 1.848528
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 2.68,
+      "Claude Fable 5.2": 214.73,
+      "gpt-6-luna": 2.68,
+      "gpt-6.2-astra": 214.73,
+      "Gemini 3.5 Flash-Lite": 13.63,
+      "Gemini 4 Carbon": 107.36
+     },
+     "json-min": {
+      "Claude Haiku 5.5": -3.27,
+      "Claude Fable 5.2": -261.73,
+      "gpt-6-luna": -3.27,
+      "gpt-6.2-astra": -261.73,
+      "Gemini 3.5 Flash-Lite": -16.17,
+      "Gemini 4 Carbon": -130.87
+     },
+     "csv": {
+      "Claude Haiku 5.5": -7.54,
+      "Claude Fable 5.2": -603.42,
+      "gpt-6-luna": -7.54,
+      "gpt-6.2-astra": -603.42,
+      "Gemini 3.5 Flash-Lite": -37.5,
+      "Gemini 4 Carbon": -301.71
+     }
+    }
+   },
+   {
+    "n": "7",
+    "id": "compact",
+    "tokensIn": 4050,
+    "tokensOut": 62283,
+    "dollars": {
+     "Claude Haiku 5.5": 0.031546,
+     "Claude Fable 5.2": 2.52372,
+     "gpt-6-luna": 0.031546,
+     "gpt-6.2-astra": 2.52372,
+     "Gemini 3.5 Flash-Lite": 0.156922,
+     "Gemini 4 Carbon": 1.26186
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 8.04,
+      "Claude Fable 5.2": 642.99,
+      "gpt-6-luna": 8.04,
+      "gpt-6.2-astra": 642.99,
+      "Gemini 3.5 Flash-Lite": 40.4,
+      "Gemini 4 Carbon": 321.5
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 2.08,
+      "Claude Fable 5.2": 166.54,
+      "gpt-6-luna": 2.08,
+      "gpt-6.2-astra": 166.54,
+      "Gemini 3.5 Flash-Lite": 10.61,
+      "Gemini 4 Carbon": 83.27
+     },
+     "csv": {
+      "Claude Haiku 5.5": -2.19,
+      "Claude Fable 5.2": -175.15,
+      "gpt-6-luna": -2.19,
+      "gpt-6.2-astra": -175.15,
+      "Gemini 3.5 Flash-Lite": -10.73,
+      "Gemini 4 Carbon": -87.58
+     }
+    }
+   },
+   {
+    "n": "8",
+    "id": "ref",
+    "tokensIn": 13583,
+    "tokensOut": 39417,
+    "dollars": {
+     "Claude Haiku 5.5": 0.021067,
+     "Claude Fable 5.2": 1.685344,
+     "gpt-6-luna": 0.021067,
+     "gpt-6.2-astra": 1.685344,
+     "Gemini 3.5 Flash-Lite": 0.102617,
+     "Gemini 4 Carbon": 0.842672
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 11.86,
+      "Claude Fable 5.2": 949,
+      "gpt-6-luna": 11.86,
+      "gpt-6.2-astra": 949,
+      "Gemini 3.5 Flash-Lite": 60.22,
+      "Gemini 4 Carbon": 474.5
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 5.91,
+      "Claude Fable 5.2": 472.54,
+      "gpt-6-luna": 5.91,
+      "gpt-6.2-astra": 472.54,
+      "Gemini 3.5 Flash-Lite": 30.43,
+      "Gemini 4 Carbon": 236.27
+     },
+     "csv": {
+      "Claude Haiku 5.5": 1.64,
+      "Claude Fable 5.2": 130.86,
+      "gpt-6-luna": 1.64,
+      "gpt-6.2-astra": 130.86,
+      "Gemini 3.5 Flash-Lite": 9.09,
+      "Gemini 4 Carbon": 65.43
+     }
+    }
+   },
+   {
+    "n": "9",
+    "id": "refcode",
+    "tokensIn": 16533,
+    "tokensOut": 27717,
+    "dollars": {
+     "Claude Haiku 5.5": 0.015512,
+     "Claude Fable 5.2": 1.240944,
+     "gpt-6-luna": 0.015512,
+     "gpt-6.2-astra": 1.240944,
+     "Gemini 3.5 Flash-Lite": 0.074252,
+     "Gemini 4 Carbon": 0.620472
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 13.89,
+      "Claude Fable 5.2": 1111.21,
+      "gpt-6-luna": 13.89,
+      "gpt-6.2-astra": 1111.21,
+      "Gemini 3.5 Flash-Lite": 70.58,
+      "Gemini 4 Carbon": 555.6
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 7.93,
+      "Claude Fable 5.2": 634.75,
+      "gpt-6-luna": 7.93,
+      "gpt-6.2-astra": 634.75,
+      "Gemini 3.5 Flash-Lite": 40.78,
+      "Gemini 4 Carbon": 317.37
+     },
+     "csv": {
+      "Claude Haiku 5.5": 3.66,
+      "Claude Fable 5.2": 293.06,
+      "gpt-6-luna": 3.66,
+      "gpt-6.2-astra": 293.06,
+      "Gemini 3.5 Flash-Lite": 19.45,
+      "Gemini 4 Carbon": 146.53
+     }
+    }
+   },
+   {
+    "n": "10",
+    "id": "refditto",
+    "tokensIn": 17750,
+    "tokensOut": 27000,
+    "dollars": {
+     "Claude Haiku 5.5": 0.015275,
+     "Claude Fable 5.2": 1.222,
+     "gpt-6-luna": 0.015275,
+     "gpt-6.2-astra": 1.222,
+     "Gemini 3.5 Flash-Lite": 0.072825,
+     "Gemini 4 Carbon": 0.611
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 13.98,
+      "Claude Fable 5.2": 1118.12,
+      "gpt-6-luna": 13.98,
+      "gpt-6.2-astra": 1118.12,
+      "Gemini 3.5 Flash-Lite": 71.1,
+      "Gemini 4 Carbon": 559.06
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 8.02,
+      "Claude Fable 5.2": 641.66,
+      "gpt-6-luna": 8.02,
+      "gpt-6.2-astra": 641.66,
+      "Gemini 3.5 Flash-Lite": 41.3,
+      "Gemini 4 Carbon": 320.83
+     },
+     "csv": {
+      "Claude Haiku 5.5": 3.75,
+      "Claude Fable 5.2": 299.98,
+      "gpt-6-luna": 3.75,
+      "gpt-6.2-astra": 299.98,
+      "Gemini 3.5 Flash-Lite": 19.97,
+      "Gemini 4 Carbon": 149.99
+     }
+    }
+   },
+   {
+    "n": "11a",
+    "id": "refmax",
+    "tokensIn": 18850,
+    "tokensOut": 26683,
+    "dollars": {
+     "Claude Haiku 5.5": 0.015227,
+     "Claude Fable 5.2": 1.21812,
+     "gpt-6-luna": 0.015227,
+     "gpt-6.2-astra": 1.21812,
+     "Gemini 3.5 Flash-Lite": 0.072362,
+     "Gemini 4 Carbon": 0.60906
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 13.99,
+      "Claude Fable 5.2": 1119.54,
+      "gpt-6-luna": 13.99,
+      "gpt-6.2-astra": 1119.54,
+      "Gemini 3.5 Flash-Lite": 71.27,
+      "Gemini 4 Carbon": 559.77
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 8.04,
+      "Claude Fable 5.2": 643.08,
+      "gpt-6-luna": 8.04,
+      "gpt-6.2-astra": 643.08,
+      "Gemini 3.5 Flash-Lite": 41.47,
+      "Gemini 4 Carbon": 321.54
+     },
+     "csv": {
+      "Claude Haiku 5.5": 3.77,
+      "Claude Fable 5.2": 301.39,
+      "gpt-6-luna": 3.77,
+      "gpt-6.2-astra": 301.39,
+      "Gemini 3.5 Flash-Lite": 20.14,
+      "Gemini 4 Carbon": 150.7
+     }
+    }
+   },
+   {
+    "n": "11b",
+    "id": "refcol",
+    "tokensIn": 15967,
+    "tokensOut": 23783,
+    "dollars": {
+     "Claude Haiku 5.5": 0.013488,
+     "Claude Fable 5.2": 1.079056,
+     "gpt-6-luna": 0.013488,
+     "gpt-6.2-astra": 1.079056,
+     "Gemini 3.5 Flash-Lite": 0.064248,
+     "Gemini 4 Carbon": 0.539528
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 14.63,
+      "Claude Fable 5.2": 1170.3,
+      "gpt-6-luna": 14.63,
+      "gpt-6.2-astra": 1170.3,
+      "Gemini 3.5 Flash-Lite": 74.23,
+      "Gemini 4 Carbon": 585.15
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 8.67,
+      "Claude Fable 5.2": 693.84,
+      "gpt-6-luna": 8.67,
+      "gpt-6.2-astra": 693.84,
+      "Gemini 3.5 Flash-Lite": 44.43,
+      "Gemini 4 Carbon": 346.92
+     },
+     "csv": {
+      "Claude Haiku 5.5": 4.4,
+      "Claude Fable 5.2": 352.15,
+      "gpt-6-luna": 4.4,
+      "gpt-6.2-astra": 352.15,
+      "Gemini 3.5 Flash-Lite": 23.1,
+      "Gemini 4 Carbon": 176.08
+     }
+    }
+   },
+   {
+    "n": "11c",
+    "id": "code",
+    "tokensIn": 7467,
+    "tokensOut": 50517,
+    "dollars": {
+     "Claude Haiku 5.5": 0.026005,
+     "Claude Fable 5.2": 2.080416,
+     "gpt-6-luna": 0.026005,
+     "gpt-6.2-astra": 2.080416,
+     "Gemini 3.5 Flash-Lite": 0.128533,
+     "Gemini 4 Carbon": 1.040208
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 10.06,
+      "Claude Fable 5.2": 804.8,
+      "gpt-6-luna": 10.06,
+      "gpt-6.2-astra": 804.8,
+      "Gemini 3.5 Flash-Lite": 50.77,
+      "Gemini 4 Carbon": 402.4
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 4.1,
+      "Claude Fable 5.2": 328.34,
+      "gpt-6-luna": 4.1,
+      "gpt-6.2-astra": 328.34,
+      "Gemini 3.5 Flash-Lite": 20.97,
+      "Gemini 4 Carbon": 164.17
+     },
+     "csv": {
+      "Claude Haiku 5.5": -0.17,
+      "Claude Fable 5.2": -13.34,
+      "gpt-6-luna": -0.17,
+      "gpt-6.2-astra": -13.34,
+      "Gemini 3.5 Flash-Lite": -0.37,
+      "Gemini 4 Carbon": -6.67
+     }
+    }
+   },
+   {
+    "n": "11d",
+    "id": "refname",
+    "tokensIn": 13550,
+    "tokensOut": 56033,
+    "dollars": {
+     "Claude Haiku 5.5": 0.029371,
+     "Claude Fable 5.2": 2.34972,
+     "gpt-6-luna": 0.029371,
+     "gpt-6.2-astra": 2.34972,
+     "Gemini 3.5 Flash-Lite": 0.144148,
+     "Gemini 4 Carbon": 1.17486
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 8.83,
+      "Claude Fable 5.2": 706.5,
+      "gpt-6-luna": 8.83,
+      "gpt-6.2-astra": 706.5,
+      "Gemini 3.5 Flash-Lite": 45.07,
+      "Gemini 4 Carbon": 353.25
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 2.88,
+      "Claude Fable 5.2": 230.05,
+      "gpt-6-luna": 2.88,
+      "gpt-6.2-astra": 230.05,
+      "Gemini 3.5 Flash-Lite": 15.27,
+      "Gemini 4 Carbon": 115.02
+     },
+     "csv": {
+      "Claude Haiku 5.5": -1.4,
+      "Claude Fable 5.2": -111.64,
+      "gpt-6-luna": -1.4,
+      "gpt-6.2-astra": -111.64,
+      "Gemini 3.5 Flash-Lite": -6.07,
+      "Gemini 4 Carbon": -55.82
+     }
+    }
+   },
+   {
+    "n": "11e",
+    "id": "lines-refcode",
+    "tokensIn": 13450,
+    "tokensOut": 22467,
+    "dollars": {
+     "Claude Haiku 5.5": 0.012578,
+     "Claude Fable 5.2": 1.00628,
+     "gpt-6-luna": 0.012578,
+     "gpt-6.2-astra": 1.00628,
+     "Gemini 3.5 Flash-Lite": 0.060202,
+     "Gemini 4 Carbon": 0.50314
+    },
+    "savedPerYearAt1000RowsADay": {
+     "json-pretty": {
+      "Claude Haiku 5.5": 14.96,
+      "Claude Fable 5.2": 1196.86,
+      "gpt-6-luna": 14.96,
+      "gpt-6.2-astra": 1196.86,
+      "Gemini 3.5 Flash-Lite": 75.71,
+      "Gemini 4 Carbon": 598.43
+     },
+     "json-min": {
+      "Claude Haiku 5.5": 9.01,
+      "Claude Fable 5.2": 720.4,
+      "gpt-6-luna": 9.01,
+      "gpt-6.2-astra": 720.4,
+      "Gemini 3.5 Flash-Lite": 45.91,
+      "Gemini 4 Carbon": 360.2
+     },
+     "csv": {
+      "Claude Haiku 5.5": 4.73,
+      "Claude Fable 5.2": 378.72,
+      "gpt-6-luna": 4.73,
+      "gpt-6.2-astra": 378.72,
+      "Gemini 3.5 Flash-Lite": 24.57,
+      "Gemini 4 Carbon": 189.36
+     }
+    }
+   }
+  ],
+  "oneCallOf1000Rows": [
+   {
+    "n": "0",
+    "id": "plain",
+    "tokensIn": 70,
+    "tokensOut": 51868,
+    "dollars": {
+     "Claude Haiku 5.5": 0.025941,
+     "Claude Fable 5.2": 2.07528,
+     "gpt-6-luna": 0.025941,
+     "gpt-6.2-astra": 2.07528,
+     "Gemini 3.5 Flash-Lite": 0.129691,
+     "Gemini 4 Carbon": 1.03764
+    }
+   },
+   {
+    "n": "1",
+    "id": "json-pretty",
+    "tokensIn": 65,
+    "tokensOut": 106870,
+    "dollars": {
+     "Claude Haiku 5.5": 0.053442,
+     "Claude Fable 5.2": 4.27532,
+     "gpt-6-luna": 0.053442,
+     "gpt-6.2-astra": 4.27532,
+     "Gemini 3.5 Flash-Lite": 0.267195,
+     "Gemini 4 Carbon": 2.13766
+    }
+   },
+   {
+    "n": "2",
+    "id": "json-min",
+    "tokensIn": 80,
+    "tokensOut": 74203,
+    "dollars": {
+     "Claude Haiku 5.5": 0.037109,
+     "Claude Fable 5.2": 2.96876,
+     "gpt-6-luna": 0.037109,
+     "gpt-6.2-astra": 2.96876,
+     "Gemini 3.5 Flash-Lite": 0.185531,
+     "Gemini 4 Carbon": 1.48438
+    }
+   },
+   {
+    "n": "3",
+    "id": "json-arrays",
+    "tokensIn": 89,
+    "tokensOut": 54223,
+    "dollars": {
+     "Claude Haiku 5.5": 0.02712,
+     "Claude Fable 5.2": 2.169632,
+     "gpt-6-luna": 0.02712,
+     "gpt-6.2-astra": 2.169632,
+     "Gemini 3.5 Flash-Lite": 0.135584,
+     "Gemini 4 Carbon": 1.084816
+    }
+   },
+   {
+    "n": "4",
+    "id": "markdown",
+    "tokensIn": 52,
+    "tokensOut": 53576,
+    "dollars": {
+     "Claude Haiku 5.5": 0.026793,
+     "Claude Fable 5.2": 2.143456,
+     "gpt-6-luna": 0.026793,
+     "gpt-6.2-astra": 2.143456,
+     "Gemini 3.5 Flash-Lite": 0.133956,
+     "Gemini 4 Carbon": 1.071728
+    }
+   },
+   {
+    "n": "5",
+    "id": "csv",
+    "tokensIn": 64,
+    "tokensOut": 50519,
+    "dollars": {
+     "Claude Haiku 5.5": 0.025266,
+     "Claude Fable 5.2": 2.021272,
+     "gpt-6-luna": 0.025266,
+     "gpt-6.2-astra": 2.021272,
+     "Gemini 3.5 Flash-Lite": 0.126317,
+     "Gemini 4 Carbon": 1.010636
+    }
+   },
+   {
+    "n": "6",
+    "id": "pct",
+    "tokensIn": 241,
+    "tokensOut": 91291,
+    "dollars": {
+     "Claude Haiku 5.5": 0.04567,
+     "Claude Fable 5.2": 3.653568,
+     "gpt-6-luna": 0.04567,
+     "gpt-6.2-astra": 3.653568,
+     "Gemini 3.5 Flash-Lite": 0.2283,
+     "Gemini 4 Carbon": 1.826784
+    }
+   },
+   {
+    "n": "7",
+    "id": "compact",
+    "tokensIn": 245,
+    "tokensOut": 61282,
+    "dollars": {
+     "Claude Haiku 5.5": 0.030665,
+     "Claude Fable 5.2": 2.45324,
+     "gpt-6-luna": 0.030665,
+     "gpt-6.2-astra": 2.45324,
+     "Gemini 3.5 Flash-Lite": 0.153279,
+     "Gemini 4 Carbon": 1.22662
+    }
+   },
+   {
+    "n": "8",
+    "id": "ref",
+    "tokensIn": 8640,
+    "tokensOut": 38447,
+    "dollars": {
+     "Claude Haiku 5.5": 0.020088,
+     "Claude Fable 5.2": 1.607,
+     "gpt-6-luna": 0.020088,
+     "gpt-6.2-astra": 1.607,
+     "Gemini 3.5 Flash-Lite": 0.09871,
+     "Gemini 4 Carbon": 0.8035
+    }
+   },
+   {
+    "n": "9",
+    "id": "refcode",
+    "tokensIn": 8814,
+    "tokensOut": 26857,
+    "dollars": {
+     "Claude Haiku 5.5": 0.01431,
+     "Claude Fable 5.2": 1.144792,
+     "gpt-6-luna": 0.01431,
+     "gpt-6.2-astra": 1.144792,
+     "Gemini 3.5 Flash-Lite": 0.069787,
+     "Gemini 4 Carbon": 0.572396
+    }
+   },
+   {
+    "n": "10",
+    "id": "refditto",
+    "tokensIn": 8890,
+    "tokensOut": 25918,
+    "dollars": {
+     "Claude Haiku 5.5": 0.013848,
+     "Claude Fable 5.2": 1.10784,
+     "gpt-6-luna": 0.013848,
+     "gpt-6.2-astra": 1.10784,
+     "Gemini 3.5 Flash-Lite": 0.067462,
+     "Gemini 4 Carbon": 0.55392
+    }
+   },
+   {
+    "n": "11a",
+    "id": "refmax",
+    "tokensIn": 8956,
+    "tokensOut": 25599,
+    "dollars": {
+     "Claude Haiku 5.5": 0.013695,
+     "Claude Fable 5.2": 1.095608,
+     "gpt-6-luna": 0.013695,
+     "gpt-6.2-astra": 1.095608,
+     "Gemini 3.5 Flash-Lite": 0.066684,
+     "Gemini 4 Carbon": 0.547804
+    }
+   },
+   {
+    "n": "11b",
+    "id": "refcol",
+    "tokensIn": 7272,
+    "tokensOut": 23030,
+    "dollars": {
+     "Claude Haiku 5.5": 0.012242,
+     "Claude Fable 5.2": 0.979376,
+     "gpt-6-luna": 0.012242,
+     "gpt-6.2-astra": 0.979376,
+     "Gemini 3.5 Flash-Lite": 0.059757,
+     "Gemini 4 Carbon": 0.489688
+    }
+   },
+   {
+    "n": "11c",
+    "id": "code",
+    "tokensIn": 447,
+    "tokensOut": 49688,
+    "dollars": {
+     "Claude Haiku 5.5": 0.024889,
+     "Claude Fable 5.2": 1.991096,
+     "gpt-6-luna": 0.024889,
+     "gpt-6.2-astra": 1.991096,
+     "Gemini 3.5 Flash-Lite": 0.124354,
+     "Gemini 4 Carbon": 0.995548
+    }
+   },
+   {
+    "n": "11d",
+    "id": "refname",
+    "tokensIn": 8641,
+    "tokensOut": 55128,
+    "dollars": {
+     "Claude Haiku 5.5": 0.028428,
+     "Claude Fable 5.2": 2.274248,
+     "gpt-6-luna": 0.028428,
+     "gpt-6.2-astra": 2.274248,
+     "Gemini 3.5 Flash-Lite": 0.140412,
+     "Gemini 4 Carbon": 1.137124
+    }
+   },
+   {
+    "n": "11e",
+    "id": "lines-refcode",
+    "tokensIn": 8631,
+    "tokensOut": 22552,
+    "dollars": {
+     "Claude Haiku 5.5": 0.012139,
+     "Claude Fable 5.2": 0.971128,
+     "gpt-6-luna": 0.012139,
+     "gpt-6.2-astra": 0.971128,
+     "Gemini 3.5 Flash-Lite": 0.058969,
+     "Gemini 4 Carbon": 0.485564
+    }
+   }
+  ],
+  "readSide": {
+   "basis": "Tokens in for the table alone, in each read form, 60 rows to a prompt, scaled to 1,000 rows. Output is a few lines and is left out.",
+   "perForm": [
+    {
+     "task": "read-json-60",
+     "tokensInPer1000Rows": 74233,
+     "dollars": {
+      "Claude Haiku 5.5": 0.007423,
+      "Claude Fable 5.2": 0.593867,
+      "gpt-6-luna": 0.007423,
+      "gpt-6.2-astra": 0.593867,
+      "Gemini 3.5 Flash-Lite": 0.02227,
+      "Gemini 4 Carbon": 0.296933
+     }
+    },
+    {
+     "task": "read-md-60",
+     "tokensInPer1000Rows": 54217,
+     "dollars": {
+      "Claude Haiku 5.5": 0.005422,
+      "Claude Fable 5.2": 0.433733,
+      "gpt-6-luna": 0.005422,
+      "gpt-6.2-astra": 0.433733,
+      "Gemini 3.5 Flash-Lite": 0.016265,
+      "Gemini 4 Carbon": 0.216867
+     }
+    },
+    {
+     "task": "read-csv-60",
+     "tokensInPer1000Rows": 50883,
+     "dollars": {
+      "Claude Haiku 5.5": 0.005088,
+      "Claude Fable 5.2": 0.407067,
+      "gpt-6-luna": 0.005088,
+      "gpt-6.2-astra": 0.407067,
+      "Gemini 3.5 Flash-Lite": 0.015265,
+      "Gemini 4 Carbon": 0.203533
+     }
+    },
+    {
+     "task": "read-compact-60",
+     "tokensInPer1000Rows": 61483,
+     "dollars": {
+      "Claude Haiku 5.5": 0.006148,
+      "Claude Fable 5.2": 0.491867,
+      "gpt-6-luna": 0.006148,
+      "gpt-6.2-astra": 0.491867,
+      "Gemini 3.5 Flash-Lite": 0.018445,
+      "Gemini 4 Carbon": 0.245933
+     }
+    },
+    {
+     "task": "read-code-60",
+     "tokensInPer1000Rows": 49700,
+     "dollars": {
+      "Claude Haiku 5.5": 0.00497,
+      "Claude Fable 5.2": 0.3976,
+      "gpt-6-luna": 0.00497,
+      "gpt-6.2-astra": 0.3976,
+      "Gemini 3.5 Flash-Lite": 0.01491,
+      "Gemini 4 Carbon": 0.1988
+     }
+    }
+   ]
+  }
+ },
+ "pictures": {
+  "note": "A drawing code is a drawing, not a photo. See FINDINGS F23 and F24 for how far a hand-written code falls short.",
+  "prompt": {
+   "level1": {
+    "chars": 1092,
+    "o200k": 316,
+    "legacy": 341
+   },
+   "level3": {
+    "chars": 2306,
+    "o200k": 673,
+    "legacy": 726
+   }
+  },
+  "codes": [
+   {
+    "name": "Lighthouse, 19 flat shapes, written by a model",
+    "source": "FINDINGS F14 (the code itself is not in the repo, so the count is quoted)",
+    "writtenByAModel": true,
+    "quality": "A flat drawing. No likeness score: it copies no photo.",
+    "promptLevel": 1,
+    "tokensIn": 316,
+    "tokensOut": 233,
+    "chars": 364,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.000148,
+     "Claude Fable 5.2": 0.011848,
+     "gpt-6-luna": 0.000148,
+     "gpt-6.2-astra": 0.011848,
+     "Gemini 3.5 Flash-Lite": 0.000677,
+     "Gemini 4 Carbon": 0.005924
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.000498,
+     "Claude Fable 5.2": 0.039808,
+     "gpt-6-luna": 0.000498,
+     "gpt-6.2-astra": 0.039808,
+     "Gemini 3.5 Flash-Lite": 0.002425,
+     "Gemini 4 Carbon": 0.019904
+    }
+   },
+   {
+    "name": "Misty lake, 55 shapes and a small grid, written by a model",
+    "source": "FINDINGS F20, drawings/lake-v2.txt",
+    "writtenByAModel": true,
+    "quality": "A soft painted scene, second try. No likeness score: it copies no photo.",
+    "promptLevel": 3,
+    "tokensIn": 673,
+    "tokensOut": 1372,
+    "chars": 1971,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.000753,
+     "Claude Fable 5.2": 0.060264,
+     "gpt-6-luna": 0.000753,
+     "gpt-6.2-astra": 0.060264,
+     "Gemini 3.5 Flash-Lite": 0.003632,
+     "Gemini 4 Carbon": 0.030132
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.002811,
+     "Claude Fable 5.2": 0.224904,
+     "gpt-6-luna": 0.002811,
+     "gpt-6.2-astra": 0.224904,
+     "Gemini 3.5 Flash-Lite": 0.013922,
+     "Gemini 4 Carbon": 0.112452
+    }
+   },
+   {
+    "name": "Yosemite photo redrawn as shapes by a model",
+    "source": "FINDINGS F24, drawings/yosemite-hand-v1.txt",
+    "writtenByAModel": true,
+    "quality": "Likeness to the photo 0.36 (SSIM, 1.00 is identical).",
+    "promptLevel": 3,
+    "tokensIn": 673,
+    "tokensOut": 1063,
+    "chars": 1625,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.000599,
+     "Claude Fable 5.2": 0.047904,
+     "gpt-6-luna": 0.000599,
+     "gpt-6.2-astra": 0.047904,
+     "Gemini 3.5 Flash-Lite": 0.002859,
+     "Gemini 4 Carbon": 0.023952
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.002193,
+     "Claude Fable 5.2": 0.175464,
+     "gpt-6-luna": 0.002193,
+     "gpt-6.2-astra": 0.175464,
+     "Gemini 3.5 Flash-Lite": 0.010832,
+     "Gemini 4 Carbon": 0.087732
+    }
+   },
+   {
+    "name": "Yosemite photo as a 24 x 24 grid copied by eye by a model",
+    "source": "FINDINGS F24 and F25, drawings/yosemite-eye-24-b3.txt",
+    "writtenByAModel": true,
+    "quality": "Likeness 0.33 sharp, 0.46 blurred (SSIM).",
+    "promptLevel": 3,
+    "tokensIn": 673,
+    "tokensOut": 265,
+    "chars": 670,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.0002,
+     "Claude Fable 5.2": 0.015984,
+     "gpt-6-luna": 0.0002,
+     "gpt-6.2-astra": 0.015984,
+     "Gemini 3.5 Flash-Lite": 0.000864,
+     "Gemini 4 Carbon": 0.007992
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.000597,
+     "Claude Fable 5.2": 0.047784,
+     "gpt-6-luna": 0.000597,
+     "gpt-6.2-astra": 0.047784,
+     "Gemini 3.5 Flash-Lite": 0.002852,
+     "Gemini 4 Carbon": 0.023892
+    }
+   },
+   {
+    "name": "Yosemite photo as a 64 x 64 grid fitted by a program, not written by a model",
+    "source": "FINDINGS F23 and F25",
+    "writtenByAModel": false,
+    "quality": "Likeness 0.84 (SSIM).",
+    "promptLevel": 3,
+    "tokensIn": 673,
+    "tokensOut": 2265,
+    "chars": 4540,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.0012,
+     "Claude Fable 5.2": 0.095984,
+     "gpt-6-luna": 0.0012,
+     "gpt-6.2-astra": 0.095984,
+     "Gemini 3.5 Flash-Lite": 0.005864,
+     "Gemini 4 Carbon": 0.047992
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.004597,
+     "Claude Fable 5.2": 0.367784,
+     "gpt-6-luna": 0.004597,
+     "gpt-6.2-astra": 0.367784,
+     "Gemini 3.5 Flash-Lite": 0.022852,
+     "Gemini 4 Carbon": 0.183892
+    }
+   },
+   {
+    "name": "Yosemite photo as a 120 x 120 grid fitted by a program, not written by a model",
+    "source": "FINDINGS F23 and F25",
+    "writtenByAModel": false,
+    "quality": "Likeness 0.94 to 0.99 across three photos (SSIM): it looks like the photo.",
+    "promptLevel": 3,
+    "tokensIn": 673,
+    "tokensOut": 7180,
+    "chars": 14846,
+    "dollarsEach": {
+     "Claude Haiku 5.5": 0.003657,
+     "Claude Fable 5.2": 0.292584,
+     "gpt-6-luna": 0.003657,
+     "gpt-6.2-astra": 0.292584,
+     "Gemini 3.5 Flash-Lite": 0.018152,
+     "Gemini 4 Carbon": 0.146292
+    },
+    "dollarsForFourInOneCall": {
+     "Claude Haiku 5.5": 0.014427,
+     "Claude Fable 5.2": 1.154184,
+     "gpt-6-luna": 0.014427,
+     "gpt-6.2-astra": 1.154184,
+     "Gemini 3.5 Flash-Lite": 0.072002,
+     "Gemini 4 Carbon": 0.577092
+    }
+   }
+  ],
+  "generated": [
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "low quality, 1024 x 1024",
+    "perImage": 0.006,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation",
+    "fourImages": 0.024
+   },
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "medium quality, 1024 x 1024",
+    "perImage": 0.053,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation",
+    "fourImages": 0.212
+   },
+   {
+    "vendor": "OpenAI",
+    "model": "GPT-Image-2",
+    "what": "high quality, 1024 x 1024",
+    "perImage": 0.211,
+    "page": "https://developers.openai.com/api/docs/guides/image-generation",
+    "fourImages": 0.844
+   },
+   {
+    "vendor": "Google",
+    "model": "Gemini Nano Banana 3",
+    "what": "one 1K image",
+    "perImage": 0.0336,
+    "page": "https://aistudio.google.com/docs/pricing",
+    "fourImages": 0.1344
+   },
+   {
+    "vendor": "Google",
+    "model": "Gemini 3 Pro Image",
+    "what": "one 1K or 2K image",
+    "perImage": 0.134,
+    "page": "https://aistudio.google.com/docs/pricing",
+    "fourImages": 0.536
+   }
+  ]
+ }
+}

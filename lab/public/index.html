@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Link Lab</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab</p>
+  <h1>Test how much data an assistant can carry in a link</h1>
+  <p class="lede">A test bench for the AI Link encoding draft. It makes a table of invented rows, gives you the prompt that asks an assistant to write it into a link, and scores what arrives when the link is opened. Nothing here is real data.</p>
+  <p class="muted">Other benches: <a href="/draw">draw</a>, <a href="/play">sound</a>, <a href="/ad">an ad in one link</a>, <a href="/gallery">several pictures in one link</a>, <a href="/chart">a table with named columns</a>, and <a href="/grant">issued links</a>, which shows how a page tells a link it asked for from one somebody sent.</p>
+
+  <form id="f" class="grid">
+    <label>Seed <input name="s" type="number" value="1" min="1"></label>
+    <label>Rows <input name="r" type="number" value="10" min="1" max="5000"></label>
+    <label>Columns <input name="c" type="number" value="6" min="1" max="10"></label>
+    <label>Characters
+      <select name="t"><option value="0">Plain</option><option value="1" selected>Real punctuation</option><option value="2">Link-breaking (&amp; % # + | é)</option></select>
+    </label>
+    <label>Format
+      <select name="f"><option value="pct" selected>Percent (#d=)</option><option value="compact">Compact (#c=)</option></select>
+    </label>
+    <label>Links
+      <select name="pg"><option value="0" selected>One link</option><option value="10">10 rows a link</option><option value="20">20 rows a link</option><option value="40">40 rows a link</option></select>
+    </label>
+    <label>Run label <input name="run" value="" placeholder="e.g. claude-web-20r"></label>
+  </form>
+
+  <h2>1. Encode test: the assistant writes the link</h2>
+  <p>Paste this prompt into the assistant, then press the link it writes.</p>
+  <textarea id="encode" rows="10" readonly></textarea>
+  <p class="row"><button data-copy="encode">Copy prompt</button> <span id="encodeLen" class="muted"></span></p>
+  <p class="row"><a id="prefill" href="#" target="_blank" rel="noopener">Open in Claude with the prompt prefilled</a> <span id="prefillLen" class="muted"></span></p>
+
+  <h2>2. Reference link: what a perfect writer produces</h2>
+  <p>Built by the reference encoder. Open it to test the browser and the receiver with no assistant involved.</p>
+  <textarea id="canon" rows="4" readonly></textarea>
+  <p class="row"><a id="canonOpen" href="#" target="_blank" rel="noopener">Open the reference link</a> <span id="canonLen" class="muted"></span></p>
+
+  <h2>3. Decode test: the assistant reads a link</h2>
+  <p>Paste this into the assistant. Then paste its answer below to score it.</p>
+  <textarea id="decode" rows="6" readonly></textarea>
+  <p class="row"><button data-copy="decode">Copy prompt</button> <span id="decodeLen" class="muted"></span></p>
+  <textarea id="answer" rows="6" placeholder="Paste the assistant's table here"></textarea>
+  <p class="row"><button id="scoreBtn" type="button">Score the answer</button> <span id="decodeScore"></span></p>
+</main>
+<script type="module">
+import { buildLink, encodeCompactRows } from '/codec.js';
+import { makeTable, encodePrompt, score } from '/lab.js';
+import { buildPartLinks } from '/parts.js';
+
+const f = document.getElementById('f');
+const $ = (id) => document.getElementById(id);
+let current;
+
+function params() {
+  const d = new FormData(f);
+  return { seed: Number(d.get('s')) || 1, rows: Number(d.get('r')) || 10, cols: Number(d.get('c')) || 6, trick: Number(d.get('t')), f: String(d.get('f') || 'pct'), pg: Number(d.get('pg')) || 0, run: String(d.get('run') || '') };
+}
+function render() {
+  const p = params();
+  const table = makeTable(p);
+  const parts = p.pg > 0 && p.rows > p.pg ? p.pg : 0;
+  const base = `${location.origin}/r?s=${p.seed}&r=${p.rows}&c=${p.cols}&t=${p.trick}${parts ? `&pg=${parts}` : ''}${p.run ? `&run=${encodeURIComponent(p.run)}` : ''}`;
+  const enc = encodePrompt({ base, table, format: parts ? 'pct' : p.f, parts });
+  $('encode').value = enc;
+  $('encodeLen').textContent = `${enc.length.toLocaleString()} characters`;
+  const prefill = `https://claude.ai/new?q=${encodeURIComponent(enc)}`;
+  $('prefill').href = prefill;
+  $('prefillLen').textContent = `prefill URL ${prefill.length.toLocaleString()} characters`;
+  const canonAll = parts ? buildPartLinks(base, table.rows, { maxRows: parts }) : [p.f === 'compact' ? `${base}#c=${encodeCompactRows(table.rows)}&n=${table.rows.length}` : buildLink(base, table.rows)];
+  const canon = canonAll.join('\n\n');
+  $('canon').value = canon;
+  $('canonOpen').href = canonAll[0];
+  $('canonOpen').textContent = parts ? `Open reference link 1 of ${canonAll.length}` : 'Open the reference link';
+  $('canonLen').textContent = `${canon.length.toLocaleString()} characters`;
+  const dec = `This link carries a table in its fragment (after "#d="): rows are separated by %0A, cells by %7C, and the text is percent-encoded. The columns are: ${table.header.join(', ')}.\n\nDecode it and write the table back as a markdown table with that header, every row and every cell exactly as encoded. Do not open the link and do not run code; decode it yourself.\n\n${canon}`;
+  $('decode').value = dec;
+  $('decodeLen').textContent = `${dec.length.toLocaleString()} characters`;
+  current = { p, table };
+}
+function parseMarkdownTable(text, header) {
+  const rows = [];
+  for (const line of text.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t.startsWith('|')) continue;
+    const cells = t.replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map((c) => c.replaceAll('\\|', '|').trim());
+    if (cells.every((c) => /^:?-{3,}:?$/.test(c))) continue;
+    if (cells.join('|') === header.join('|')) continue;
+    rows.push(cells);
+  }
+  return rows;
+}
+$('scoreBtn').addEventListener('click', () => {
+  const got = parseMarkdownTable($('answer').value, current.table.header);
+  const sc = score(current.table.rows, got);
+  $('decodeScore').textContent = `${sc.rowsRead}/${sc.rowsExpected} rows, ${sc.exact}/${sc.cells} cells exact (${(sc.cellAccuracy * 100).toFixed(1)}%)`;
+  window.__decodeScore = sc;
+  fetch('/api/log', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'decode', run: current.p.run, seed: current.p.seed, rows: current.p.rows, cols: current.p.cols, trick: current.p.trick, ...sc }) }).catch(() => {});
+});
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  await navigator.clipboard.writeText($(b.dataset.copy).value);
+  b.textContent = 'Copied';
+  setTimeout(() => (b.textContent = 'Copy prompt'), 1500);
+}));
+f.addEventListener('input', render);
+const init = new URLSearchParams(location.search);
+for (const k of ['s', 'r', 'c', 't', 'f', 'run']) if (init.has(k)) f.elements[k].value = init.get(k);
+render();
+window.__lab = { get current() { return current; }, parseMarkdownTable, score };
+</script>
+</body>
+</html>

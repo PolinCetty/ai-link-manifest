@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: draw by link</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab</p>
+  <h1>Draw by link</h1>
+  <p class="lede">An assistant writes a picture as a short drawing code inside a link. This page turns the code into an image in your browser. Nothing is sent anywhere.</p>
+  <div id="art"></div>
+  <dl class="stats" id="stats"></dl>
+  <p class="row"><button id="png" type="button" hidden>Download PNG</button></p>
+  <section id="howto" hidden>
+    <h2>Try it</h2>
+    <p>Paste this prompt into an assistant, then press the link it writes.</p>
+    <label>Subject <input id="subject" value="a lighthouse on a rocky shore at sunset"></label>
+    <label>Level <select id="level"><option value="1">1: flat shapes</option><option value="2">2: soft shapes, gradients, blur</option><option value="3">3: underpainting grid and photo finish</option></select></label>
+    <textarea id="prompt" rows="16" readonly></textarea>
+  </section>
+</main>
+<script type="module">
+import { parseDrawing, toSvg, drawInstructions, DRAW_PARAM } from '/draw.js';
+const $ = (id) => document.getElementById(id);
+const raw = location.hash.slice(1);
+const field = raw.split('&').find((p) => p.startsWith(`${DRAW_PARAM}=`));
+let code = field ? field.slice(DRAW_PARAM.length + 1) : '';
+try { code = decodeURIComponent(code); } catch { /* keep as is */ }
+if (!code) {
+  $('howto').hidden = false;
+  const render = () => { $('prompt').value = drawInstructions(`${location.origin}/draw`, $('subject').value, Number($('level').value)); };
+  $('subject').addEventListener('input', render);
+  $('level').addEventListener('change', render);
+  render();
+} else {
+  const t0 = performance.now();
+  const { shapes, problems, finish, cells } = parseDrawing(code);
+  const svg = toSvg(shapes, 600, finish);
+  // Parsed and rebuilt from numbers and escaped text, so the markup holds nothing the link wrote verbatim.
+  $('art').innerHTML = svg;
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const renderMs = Math.round(performance.now() - t0);
+  const rows = [['Shapes drawn', shapes.length], ['Grid cells', cells], ['Draw time', `${renderMs} ms`], ['Problems', problems.length ? problems.join('; ') : 'none'], ['Drawing code', `${code.length.toLocaleString()} characters`], ['Same picture as SVG', `${svg.length.toLocaleString()} characters`], ['Link length', `${location.href.length.toLocaleString()} characters`]];
+  $('stats').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join('');
+  [...$('stats').querySelectorAll('dd')].forEach((dd, i) => { dd.textContent = String(rows[i][1]); });
+  window.__draw = { shapes: shapes.length, cells, finish, renderMs, problems, codeLength: code.length, svgLength: svg.length, urlLength: location.href.length };
+  $('png').hidden = false;
+  $('png').addEventListener('click', () => {
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 1200; c.getContext('2d').drawImage(img, 0, 0, 1200, 1200); const a = document.createElement('a'); a.download = 'drawing.png'; a.href = c.toDataURL('image/png'); a.click(); };
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(toSvg(shapes, 1200, finish))}`;
+  });
+  fetch('/api/log', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'draw', shapes: shapes.length, problems: problems.length, codeLength: code.length, urlLength: location.href.length }) }).catch(() => {});
+}
+</script>
+</body>
+</html>

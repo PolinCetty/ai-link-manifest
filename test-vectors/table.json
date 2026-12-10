@@ -1,0 +1,637 @@
+{
+  "description": "Table vectors: how a link says which column each cell belongs in, and what a conforming reader returns (ENCODING.md 6). Each case pins one rule. The packs, kinds, modes and shapes at the top are what every case is read with. All names and data are invented.",
+  "packs": [
+    { "id": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "required": ["name"], "display": ["name", "website", "city", "makes", "contact", "phone", "email", "note"] },
+    { "id": "contacts-v1", "columns": ["person", "role", "email", "phone", "profile", "company_page"], "labels": ["Person", "Role", "Email", "Phone", "Profile", "Company page"], "shapes": { "profile": "profile", "company_page": "company_page" } },
+    { "id": "messages-v1", "columns": ["to", "subject", "body"], "labels": ["To", "Subject", "Body"], "multiline": ["body"] },
+    { "id": "plain-v1", "columns": ["name", "city", "note"], "labels": ["Name", "City", "Note"] }
+  ],
+  "shapes": { "profile": { "host": "social.example", "path": "/in/" }, "company_page": { "host": "social.example", "path": "/company/" } },
+  "options": {
+    "kinds": [{ "id": "supplier", "pack": "suppliers-v1" }, { "id": "message", "pack": "messages-v1" }, { "id": "plain", "pack": "plain-v1" }],
+    "defaultKind": "supplier",
+    "modes": [{ "id": "account", "second": "contacts-v1" }, { "id": "fill" }],
+    "knownExtras": [{ "key": "x_units", "label": "Units on site" }, { "key": "x_vendor", "label": "Current vendor" }]
+  },
+  "shape": [
+    {
+      "name": "kind-pack-extras-mode",
+      "rule": "ENCODING.md 6.1: the address carries the kind, the pack id, the extra columns and the mode",
+      "query": "k=supplier&p=suppliers-v1&x=x_units,x_vendor&mode=account",
+      "expect": { "kind": "supplier", "mode": "account", "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units", "x_vendor"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Units on site", "Current vendor"], "minCells": 10, "second": ["person", "role", "email", "phone", "profile", "company_page"], "exact": true, "problems": [] }
+    },
+    {
+      "name": "kind-alone-uses-its-pack",
+      "rule": "ENCODING.md 6.1: a link that names no pack is read against the pack its kind declares",
+      "query": "k=message",
+      "expect": { "kind": "message", "mode": null, "pack": "messages-v1", "columns": ["to", "subject", "body"], "labels": ["To", "Subject", "Body"], "minCells": 3, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "extras-keep-the-link-order",
+      "rule": "ENCODING.md 6.4: the link's order wins for reading; the site supplies the labels",
+      "query": "k=supplier&p=suppliers-v1&x=x_vendor,x_units",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_vendor", "x_units"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Current vendor", "Units on site"], "minCells": 10, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "unknown-extra-key-gets-a-label-from-the-key",
+      "rule": "ENCODING.md 6.4: a key the site has never seen gets a label made from the key",
+      "query": "k=supplier&p=suppliers-v1&x=x_dock_doors",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_dock_doors"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Dock doors"], "minCells": 9, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "extras-written-with-an-encoded-comma",
+      "rule": "ENCODING.md 6.1: the query is form-decoded once",
+      "query": "k=supplier&p=suppliers-v1&x=x_units%2Cx_vendor",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units", "x_vendor"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Units on site", "Current vendor"], "minCells": 10, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "stray-commas-name-nothing",
+      "rule": "ENCODING.md 6.4: an empty piece of the list is not a column",
+      "query": "k=supplier&p=suppliers-v1&x=,x_units,,",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Units on site"], "minCells": 9, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "bad-extra-key-stops-the-list",
+      "rule": "ENCODING.md 6.4: the list is taken up to the first key that breaks the rule, and no further",
+      "query": "k=supplier&p=suppliers-v1&x=x_units,Bad%20Key,x_vendor",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Units on site"], "minCells": 9, "second": null, "exact": false, "problems": ["bad_extra"] }
+    },
+    {
+      "name": "proto-is-not-an-extra-key",
+      "rule": "ENCODING.md 6.4: a key must match ^x_[a-z0-9_]{1,24}$",
+      "query": "k=supplier&p=suppliers-v1&x=__proto__,constructor",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "minCells": 8, "second": null, "exact": false, "problems": ["bad_extra"] }
+    },
+    {
+      "name": "repeated-extra-key-stops-the-list",
+      "rule": "ENCODING.md 6.4: a key that repeats cannot be used",
+      "query": "k=supplier&p=suppliers-v1&x=x_units,x_units,x_vendor",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "Units on site"], "minCells": 9, "second": null, "exact": false, "problems": ["bad_extra"] }
+    },
+    {
+      "name": "ninth-extra-is-refused",
+      "rule": "ENCODING.md 6.4: at most 8 extra columns",
+      "query": "k=supplier&p=suppliers-v1&x=x_a,x_b,x_c,x_d,x_e,x_f,x_g,x_h,x_i",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_a", "x_b", "x_c", "x_d", "x_e", "x_f", "x_g", "x_h"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note", "A", "B", "C", "D", "E", "F", "G", "H"], "minCells": 16, "second": null, "exact": false, "problems": ["too_many_extras"] }
+    },
+    {
+      "name": "unknown-kind-reads-as-the-default",
+      "rule": "ENCODING.md 6.1: an unknown kind reads as the site's default, and is reported",
+      "query": "k=Robots",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "minCells": 8, "second": null, "exact": true, "problems": ["unknown_kind"] }
+    },
+    {
+      "name": "unknown-mode-reads-as-none",
+      "rule": "ENCODING.md 6.1: an unknown mode reads as no mode, and is reported",
+      "query": "k=supplier&p=suppliers-v1&mode=delete-everything",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "minCells": 8, "second": null, "exact": true, "problems": ["unknown_mode"] }
+    },
+    {
+      "name": "unknown-pack-has-no-columns",
+      "rule": "ENCODING.md 6.1: an unknown pack id is never read against another pack",
+      "query": "k=supplier&p=suppliers-v9&x=x_units",
+      "expect": { "kind": "supplier", "mode": null, "pack": null, "columns": [], "labels": [], "minCells": 0, "second": null, "exact": true, "problems": ["unknown_pack"] }
+    },
+    {
+      "name": "first-of-a-repeated-field-wins",
+      "rule": "ENCODING.md 6.1: a repeated field is read once, the first time",
+      "query": "p=suppliers-v1&p=plain-v1&k=supplier",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "minCells": 8, "second": null, "exact": true, "problems": [] }
+    },
+    {
+      "name": "overlong-extras-field-is-not-read",
+      "rule": "ENCODING.md 6.14: a shape field longer than 1,024 characters is not read",
+      "query": "k=supplier&p=suppliers-v1&x=x_k0,x_k1,x_k2,x_k3,x_k4,x_k5,x_k6,x_k7,x_k8,x_k9,x_k10,x_k11,x_k12,x_k13,x_k14,x_k15,x_k16,x_k17,x_k18,x_k19,x_k20,x_k21,x_k22,x_k23,x_k24,x_k25,x_k26,x_k27,x_k28,x_k29,x_k30,x_k31,x_k32,x_k33,x_k34,x_k35,x_k36,x_k37,x_k38,x_k39,x_k40,x_k41,x_k42,x_k43,x_k44,x_k45,x_k46,x_k47,x_k48,x_k49,x_k50,x_k51,x_k52,x_k53,x_k54,x_k55,x_k56,x_k57,x_k58,x_k59,x_k60,x_k61,x_k62,x_k63,x_k64,x_k65,x_k66,x_k67,x_k68,x_k69,x_k70,x_k71,x_k72,x_k73,x_k74,x_k75,x_k76,x_k77,x_k78,x_k79,x_k80,x_k81,x_k82,x_k83,x_k84,x_k85,x_k86,x_k87,x_k88,x_k89,x_k90,x_k91,x_k92,x_k93,x_k94,x_k95,x_k96,x_k97,x_k98,x_k99,x_k100,x_k101,x_k102,x_k103,x_k104,x_k105,x_k106,x_k107,x_k108,x_k109,x_k110,x_k111,x_k112,x_k113,x_k114,x_k115,x_k116,x_k117,x_k118,x_k119,x_k120,x_k121,x_k122,x_k123,x_k124,x_k125,x_k126,x_k127,x_k128,x_k129,x_k130,x_k131,x_k132,x_k133,x_k134,x_k135,x_k136,x_k137,x_k138,x_k139,x_k140,x_k141,x_k142,x_k143,x_k144,x_k145,x_k146,x_k147,x_k148,x_k149,x_k150,x_k151,x_k152,x_k153,x_k154,x_k155,x_k156,x_k157,x_k158,x_k159,x_k160,x_k161,x_k162,x_k163,x_k164,x_k165,x_k166,x_k167,x_k168,x_k169,x_k170,x_k171,x_k172,x_k173,x_k174,x_k175,x_k176,x_k177,x_k178,x_k179,x_k180,x_k181,x_k182,x_k183,x_k184,x_k185,x_k186,x_k187,x_k188,x_k189,x_k190,x_k191,x_k192,x_k193,x_k194,x_k195,x_k196,x_k197,x_k198,x_k199",
+      "expect": { "kind": "supplier", "mode": null, "pack": "suppliers-v1", "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note"], "labels": ["Supplier", "City", "What they make", "Who to ask for", "Phone", "Email", "Website", "Note"], "minCells": 8, "second": null, "exact": false, "problems": ["query_value_too_long"] }
+    },
+    {
+      "name": "broken-escape-is-an-unknown-value",
+      "rule": "ENCODING.md 6.1: a reader never throws on a value in the address",
+      "query": "k=%E0%A4%A&p=%ZZ&mode=%",
+      "expect": { "kind": "supplier", "mode": null, "pack": null, "columns": [], "labels": [], "minCells": 0, "second": null, "exact": true, "problems": ["unknown_kind", "unknown_mode", "unknown_pack"] }
+    }
+  ],
+  "read": [
+    {
+      "name": "link-clean",
+      "rule": "ENCODING.md 6.1: the address names the columns, the fragment carries the cells",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts",
+        "Bluebonnet Castings|Waco, TX|Iron castings|Purchasing lead|(254) 555-0101|buy@bluebonnet.example|bluebonnet.example|Ships weekly"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%0ABluebonnet%20Castings%7CWaco,%20TX%7CIron%20castings%7CPurchasing%20lead%7C%28254%29%20555-0101%7Cbuy@bluebonnet.example%7Cbluebonnet.example%7CShips%20weekly&n=2",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-extras-read-in-link-order",
+      "rule": "ENCODING.md 6.4: extra columns follow the pack's own, in the order the link lists them",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts|Acme Supply|40"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&x=x_vendor,x_units#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%7CAcme%20Supply%7C40&n=1",
+      "expect": { "ok": true, "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_vendor", "x_units"], "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts", "x_vendor": "Acme Supply", "x_units": "40" } }], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-older-link-arrives-short",
+      "rule": "ENCODING.md 6.3: a link written before a column was appended is short, and every cell is still in its place",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "short", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "", "note": "" } }], "repairs": [], "problems": ["short_row"] }
+    },
+    {
+      "name": "link-named-extra-without-its-cell",
+      "rule": "ENCODING.md 6.4: a row without a cell for an extra the link names is short",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&x=x_units#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "short", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts", "x_units": "" } }], "repairs": [], "problems": ["short_row"] }
+    },
+    {
+      "name": "link-escaped-pipe-becomes-a-slash",
+      "rule": "ENCODING.md 6.6: an escaped pipe is part of the value and is stored as \"/\"",
+      "payload": [
+        "A\\|B Steel|Tulsa, OK|Beams|Buyer|(918) 555-0102|sales@absteel.example|absteel.example|Family owned"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=A%5C%7CB%20Steel%7CTulsa,%20OK%7CBeams%7CBuyer%7C%28918%29%20555-0102%7Csales@absteel.example%7Cabsteel.example%7CFamily%20owned",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "A/B Steel", "city": "Tulsa, OK", "makes": "Beams", "contact": "Buyer", "phone": "(918) 555-0102", "email": "sales@absteel.example", "website": "absteel.example", "note": "Family owned" } }], "repairs": ["escaped_pipe"], "problems": [] }
+    },
+    {
+      "name": "link-bare-pipe-rejoined-by-shape",
+      "rule": "ENCODING.md 6.7: a row one cell too long is rejoined where its cells best fit their columns",
+      "payload": [
+        "A|B Steel|Tulsa, OK|Beams|Buyer|(918) 555-0102|sales@absteel.example|absteel.example|Family owned"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=A%7CB%20Steel%7CTulsa,%20OK%7CBeams%7CBuyer%7C%28918%29%20555-0102%7Csales@absteel.example%7Cabsteel.example%7CFamily%20owned",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "repaired", "values": { "name": "A/B Steel", "city": "Tulsa, OK", "makes": "Beams", "contact": "Buyer", "phone": "(918) 555-0102", "email": "sales@absteel.example", "website": "absteel.example", "note": "Family owned" }, "repaired": ["name"] }], "repairs": ["rejoined_cells"], "problems": [] }
+    },
+    {
+      "name": "link-two-bare-pipes-in-one-value",
+      "rule": "ENCODING.md 6.7: each extra cell is one more join",
+      "payload": [
+        "A|B|C Steel|Tulsa, OK|Beams|Buyer|(918) 555-0102|sales@absteel.example|absteel.example|Family owned"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=A%7CB%7CC%20Steel%7CTulsa,%20OK%7CBeams%7CBuyer%7C%28918%29%20555-0102%7Csales@absteel.example%7Cabsteel.example%7CFamily%20owned",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "repaired", "values": { "name": "A/B/C Steel", "city": "Tulsa, OK", "makes": "Beams", "contact": "Buyer", "phone": "(918) 555-0102", "email": "sales@absteel.example", "website": "absteel.example", "note": "Family owned" }, "repaired": ["name"] }], "repairs": ["rejoined_cells"], "problems": [] }
+    },
+    {
+      "name": "link-bare-pipe-after-the-shaped-columns",
+      "rule": "ENCODING.md 6.7: the join that keeps the phone, email and website in their columns wins",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Open Mon|Fri"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7COpen%20Mon%7CFri",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "repaired", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Open Mon/Fri" }, "repaired": ["note"] }], "repairs": ["rejoined_cells"], "problems": [] }
+    },
+    {
+      "name": "link-bare-pipe-tie-keeps-the-earliest-join",
+      "rule": "ENCODING.md 6.7: joins that score the same are settled by position, earliest first, even when the pipe was elsewhere",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Buyer|Planner|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CBuyer%7CPlanner%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "repaired", "values": { "name": "Northwind Fabrication/Tulsa, OK", "city": "Steel frames", "makes": "Buyer", "contact": "Planner", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" }, "repaired": ["name"] }], "repairs": ["rejoined_cells"], "problems": [] }
+    },
+    {
+      "name": "link-long-row-with-no-shape-to-go-by",
+      "rule": "ENCODING.md 6.7: with no cell that fits a shape, nothing is joined and the row is held back",
+      "payload": [
+        "A|B Steel|Tulsa, OK|Family owned"
+      ],
+      "link": "https://example.com/add?k=plain&p=plain-v1#d=A%7CB%20Steel%7CTulsa,%20OK%7CFamily%20owned",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "long", "values": {} }], "repairs": [], "problems": ["long_row"] }
+    },
+    {
+      "name": "link-long-row-past-the-rejoin-limit",
+      "rule": "ENCODING.md 6.7: a row more than 4 cells too long is not rejoined",
+      "payload": [
+        "A|B|C|D|E|F Steel|Tulsa, OK|Beams|Buyer|(918) 555-0102|sales@absteel.example|absteel.example|Family owned"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=A%7CB%7CC%7CD%7CE%7CF%20Steel%7CTulsa,%20OK%7CBeams%7CBuyer%7C%28918%29%20555-0102%7Csales@absteel.example%7Cabsteel.example%7CFamily%20owned",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "long", "values": {} }], "repairs": [], "problems": ["long_row"] }
+    },
+    {
+      "name": "link-bad-extras-mean-no-rejoin",
+      "rule": "ENCODING.md 6.4: when the link's column list could not be taken whole, a long row is never repaired",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts|40|Acme Supply"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&x=x_units,Bad%20Key,x_vendor#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%7C40%7CAcme%20Supply",
+      "expect": { "ok": true, "columns": ["name", "city", "makes", "contact", "phone", "email", "website", "note", "x_units"], "rows": [{ "section": 0, "status": "long", "values": {} }], "repairs": [], "problems": ["bad_extra", "long_row"] }
+    },
+    {
+      "name": "link-not-found-forms",
+      "rule": "ENCODING.md 6.9: marks, case, a final stop and a short reason in brackets still mean not found; a reason that carries a value is kept",
+      "payload": [
+        "Northwind Fabrication|**not found**|N/A|Not found.|not found (no public number)|not found (try info@northwind.example)|-|unknown"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7C**not%20found**%7CN/A%7CNot%20found.%7Cnot%20found%20%28no%20public%20number%29%7Cnot%20found%20%28try%20info@northwind.example%29%7C-%7Cunknown",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "", "makes": "", "contact": "", "phone": "", "email": "not found (try info@northwind.example)", "website": "", "note": "" }, "notFound": ["city", "makes", "contact", "phone", "website", "note"] }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "link-markdown-marks-around-values",
+      "rule": "ENCODING.md 6.8: marks around a value come off; an underscore inside a word, and everything inside a link, stays",
+      "payload": [
+        "**Northwind Fabrication**|_Tulsa, OK_|`Steel frames`|\"Plant manager\"|(918) 555-0100|first_last@northwind.example|northwind.example|**https://northwind.example/job_board/_open**"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=**Northwind%20Fabrication**%7C_Tulsa,%20OK_%7C%60Steel%20frames%60%7C%22Plant%20manager%22%7C%28918%29%20555-0100%7Cfirst_last@northwind.example%7Cnorthwind.example%7C**https://northwind.example/job_board/_open**",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "first_last@northwind.example", "website": "northwind.example", "note": "https://northwind.example/job_board/_open" } }], "repairs": ["markdown_marks"], "problems": [] }
+    },
+    {
+      "name": "link-section-separator",
+      "rule": "ENCODING.md 6.11: a line of three dashes ends the main table; the rows after it have the second table's columns, and the end marker counts the line",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts",
+        "---",
+        "Avery Cole|Plant manager|avery@northwind.example|(918) 555-0103|https://social.example/in/avery-cole|https://social.example/company/northwind",
+        "Jordan Reyes|Buyer|jordan@northwind.example|not found|not found|not found"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&mode=account#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%0A---%0AAvery%20Cole%7CPlant%20manager%7Cavery@northwind.example%7C%28918%29%20555-0103%7Chttps://social.example/in/avery-cole%7Chttps://social.example/company/northwind%0AJordan%20Reyes%7CBuyer%7Cjordan@northwind.example%7Cnot%20found%7Cnot%20found%7Cnot%20found&n=4",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 1, "status": "ok", "values": { "person": "Avery Cole", "role": "Plant manager", "email": "avery@northwind.example", "phone": "(918) 555-0103", "profile": "https://social.example/in/avery-cole", "company_page": "https://social.example/company/northwind" } }, { "section": 1, "status": "ok", "values": { "person": "Jordan Reyes", "role": "Buyer", "email": "jordan@northwind.example", "phone": "", "profile": "", "company_page": "" }, "notFound": ["phone", "profile", "company_page"] }], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-section-separator-between-markdown-rows",
+      "rule": "ENCODING.md 6.11: the separator is a line of dashes on its own, so it is still read between rows written as markdown table rows",
+      "payload": [
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "---",
+        "| Avery Cole | Plant manager | avery@northwind.example | (918) 555-0103 | https://social.example/in/avery-cole | https://social.example/company/northwind |"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&mode=account#d=%7C%20Northwind%20Fabrication%20%7C%20Tulsa,%20OK%20%7C%20Steel%20frames%20%7C%20Plant%20manager%20%7C%20%28918%29%20555-0100%20%7C%20info@northwind.example%20%7C%20northwind.example%20%7C%20Runs%20two%20shifts%20%7C%0A---%0A%7C%20Avery%20Cole%20%7C%20Plant%20manager%20%7C%20avery@northwind.example%20%7C%20%28918%29%20555-0103%20%7C%20https://social.example/in/avery-cole%20%7C%20https://social.example/company/northwind%20%7C&n=3",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 1, "status": "ok", "values": { "person": "Avery Cole", "role": "Plant manager", "email": "avery@northwind.example", "phone": "(918) 555-0103", "profile": "https://social.example/in/avery-cole", "company_page": "https://social.example/company/northwind" } }], "repairs": ["markdown_table_row"], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-separator-where-none-is-declared",
+      "rule": "ENCODING.md 6.11: without a mode that declares a second table, a line of dashes carries nothing and is reported",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts",
+        "---",
+        "Bluebonnet Castings|Waco, TX|Iron castings|Purchasing lead|(254) 555-0101|buy@bluebonnet.example|bluebonnet.example|Ships weekly"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%0A---%0ABluebonnet%20Castings%7CWaco,%20TX%7CIron%20castings%7CPurchasing%20lead%7C%28254%29%20555-0101%7Cbuy@bluebonnet.example%7Cbluebonnet.example%7CShips%20weekly",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": ["unexpected_separator"] }
+    },
+    {
+      "name": "link-multiline-cell",
+      "rule": "ENCODING.md 6.10: a literal backslash-n is a line break only in a column the pack marks multiline",
+      "payload": [
+        "avery@northwind.example|Dock hours \\n note|Hi Avery,\\n\\nThanks for the tour.\\nJordan"
+      ],
+      "link": "https://example.com/add?k=message&p=messages-v1#d=avery@northwind.example%7CDock%20hours%20%5Cn%20note%7CHi%20Avery,%5Cn%5CnThanks%20for%20the%20tour.%5CnJordan",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "to": "avery@northwind.example", "subject": "Dock hours \\n note", "body": "Hi Avery,\n\nThanks for the tour.\nJordan" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "link-required-column-not-found",
+      "rule": "ENCODING.md 6.2: a row that leaves a required column empty is reported, not dropped",
+      "payload": [
+        "not found|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=not%20found%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" }, "notFound": ["name"], "missing": ["name"] }], "repairs": [], "problems": ["required_missing"] }
+    },
+    {
+      "name": "link-header-row-among-the-rows",
+      "rule": "ENCODING.md 6.12: a header row in a link is not data; the rows under it are held to its width",
+      "payload": [
+        "Supplier|City|What they make|Who to ask for|Phone|Email|Website|Note",
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts",
+        "Bluebonnet Castings|Waco, TX|Iron castings|Purchasing lead|(254) 555-0101|buy@bluebonnet.example|bluebonnet.example|Ships weekly"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Supplier%7CCity%7CWhat%20they%20make%7CWho%20to%20ask%20for%7CPhone%7CEmail%7CWebsite%7CNote%0ANorthwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%0ABluebonnet%20Castings%7CWaco,%20TX%7CIron%20castings%7CPurchasing%20lead%7C%28254%29%20555-0101%7Cbuy@bluebonnet.example%7Cbluebonnet.example%7CShips%20weekly&n=3",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": ["header_row"], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-markdown-table-with-header",
+      "rule": "ENCODING.md 6.12: a whole markdown table in the fragment is read under its own header; a row that disagrees with it is skipped, not repaired",
+      "payload": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "| A|B Steel | Tulsa, OK | Beams | Buyer | (918) 555-0102 | sales@absteel.example | absteel.example | Family owned |"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=%7C%20Supplier%20%7C%20City%20%7C%20What%20they%20make%20%7C%20Who%20to%20ask%20for%20%7C%20Phone%20%7C%20Email%20%7C%20Website%20%7C%20Note%20%7C%0A%7C---%7C---%7C---%7C---%7C---%7C---%7C---%7C---%7C%0A%7C%20Northwind%20Fabrication%20%7C%20Tulsa,%20OK%20%7C%20Steel%20frames%20%7C%20Plant%20manager%20%7C%20%28918%29%20555-0100%20%7C%20info@northwind.example%20%7C%20northwind.example%20%7C%20Runs%20two%20shifts%20%7C%0A%7C%20A%7CB%20Steel%20%7C%20Tulsa,%20OK%20%7C%20Beams%20%7C%20Buyer%20%7C%20%28918%29%20555-0102%20%7C%20sales@absteel.example%20%7C%20absteel.example%20%7C%20Family%20owned%20%7C",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }], "skipped": [{ "line": 3, "cells": 9, "expected": 8 }], "repairs": ["markdown_table_row", "header_row"], "problems": ["row_disagrees_with_header"] }
+    },
+    {
+      "name": "link-header-and-delimiter-row-without-outer-pipes",
+      "rule": "ENCODING.md 6.12: a delimiter row carries nothing and is not counted; the row above it is a header, whatever its labels say",
+      "payload": [
+        "Supplier name|Town|Products|Contact|Phone|Email|Website|Note",
+        "---|---|---|---|---|---|---|---",
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Supplier%20name%7CTown%7CProducts%7CContact%7CPhone%7CEmail%7CWebsite%7CNote%0A---%7C---%7C---%7C---%7C---%7C---%7C---%7C---%0ANorthwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts&n=2",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }], "repairs": ["header_row"], "problems": ["header_labels"], "complete": true }
+    },
+    {
+      "name": "link-rows-joined-with-pipes",
+      "rule": "ENCODING.md 5.2 and 6.13: every row on one line is split by the column count, and the end marker is judged after the split",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts|Bluebonnet Castings|Waco, TX|Iron castings|Purchasing lead|(254) 555-0101|buy@bluebonnet.example|bluebonnet.example|Ships weekly"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%7CBluebonnet%20Castings%7CWaco,%20TX%7CIron%20castings%7CPurchasing%20lead%7C%28254%29%20555-0101%7Cbuy@bluebonnet.example%7Cbluebonnet.example%7CShips%20weekly&n=2",
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": ["rows_joined_with_pipes"], "problems": [], "complete": true }
+    },
+    {
+      "name": "link-unknown-pack-reads-nothing",
+      "rule": "ENCODING.md 6.1: rows whose pack is unknown are not given another pack's columns",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v9#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts",
+      "expect": { "ok": false, "rows": [], "repairs": [], "problems": ["unknown_pack"] }
+    },
+    {
+      "name": "link-rows-in-the-query-are-not-read",
+      "rule": "ENCODING.md 2: data rides in the fragment, never the query",
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1&d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts",
+      "expect": { "ok": true, "rows": [], "repairs": [], "problems": ["empty_payload"] }
+    },
+    {
+      "name": "link-count-mismatch",
+      "rule": "ENCODING.md 5.4: the end marker disagrees with the lines read",
+      "payload": [
+        "Northwind Fabrication|Tulsa, OK|Steel frames|Plant manager|(918) 555-0100|info@northwind.example|northwind.example|Runs two shifts",
+        "Bluebonnet Castings|Waco, TX|Iron castings|Purchasing lead|(254) 555-0101|buy@bluebonnet.example|bluebonnet.example|Ships weekly"
+      ],
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#d=Northwind%20Fabrication%7CTulsa,%20OK%7CSteel%20frames%7CPlant%20manager%7C%28918%29%20555-0100%7Cinfo@northwind.example%7Cnorthwind.example%7CRuns%20two%20shifts%0ABluebonnet%20Castings%7CWaco,%20TX%7CIron%20castings%7CPurchasing%20lead%7C%28254%29%20555-0101%7Cbuy@bluebonnet.example%7Cbluebonnet.example%7CShips%20weekly&n=5",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": ["count_mismatch"], "complete": false }
+    },
+    {
+      "name": "link-compact-alphabet",
+      "rule": "ENCODING.md 7: the compact alphabet carries the same cells for the same columns",
+      "link": "https://example.com/add?k=supplier&p=suppliers-v1#c=Northwind_Fabrication;Tulsa,_OK;Steel_frames;Plant_manager;%28918%29_555-0100;info@northwind.example;northwind.example;Runs_two_shifts&n=1",
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "text-markdown-table-with-header",
+      "rule": "ENCODING.md 6.12: a pasted markdown table is read under its own header",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "Here are two suppliers.",
+        "",
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "| Bluebonnet Castings | Waco, TX | Iron castings | Purchasing lead | (254) 555-0101 | buy@bluebonnet.example | bluebonnet.example | Ships weekly |",
+        "",
+        "Tell me if you want more."
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-row-that-disagrees-with-its-header",
+      "rule": "ENCODING.md 6.12: a row with a different cell count from its header is skipped and reported, never repaired",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "| A|B Steel | Tulsa, OK | Beams | Buyer | (918) 555-0102 | sales@absteel.example | absteel.example | Family owned |",
+        "| Bluebonnet Castings | Waco, TX | Iron castings | Purchasing lead | (254) 555-0101 | buy@bluebonnet.example | bluebonnet.example | Ships weekly |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "skipped": [{ "line": 4, "cells": 9, "expected": 8 }], "repairs": [], "problems": ["row_disagrees_with_header"] }
+    },
+    {
+      "name": "text-escaped-pipe-in-a-table",
+      "rule": "ENCODING.md 6.6: the escaped pipe a careful assistant writes agrees with its header and is stored as \"/\"",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| A\\|B Steel | Tulsa, OK | Beams | Buyer | (918) 555-0102 | sales@absteel.example | absteel.example | Family owned |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "A/B Steel", "city": "Tulsa, OK", "makes": "Beams", "contact": "Buyer", "phone": "(918) 555-0102", "email": "sales@absteel.example", "website": "absteel.example", "note": "Family owned" } }], "repairs": ["escaped_pipe"], "problems": [] }
+    },
+    {
+      "name": "text-header-narrower-than-the-pack",
+      "rule": "ENCODING.md 6.12: a header with fewer columns than the pack is reported; its rows are short",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website |",
+        "|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "short", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "" } }], "repairs": [], "problems": ["header_width", "short_row"] }
+    },
+    {
+      "name": "text-header-with-other-labels",
+      "rule": "ENCODING.md 6.12: a header that does not carry the pack's labels is reported",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Supplier | City | Products | Contact | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }], "repairs": [], "problems": ["header_labels"] }
+    },
+    {
+      "name": "text-table-rows-with-no-header",
+      "rule": "ENCODING.md 6.12: rows with no header to count against are read like a link's rows, repairs included",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "| A|B Steel | Tulsa, OK | Beams | Buyer | (918) 555-0102 | sales@absteel.example | absteel.example | Family owned |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "repaired", "values": { "name": "A/B Steel", "city": "Tulsa, OK", "makes": "Beams", "contact": "Buyer", "phone": "(918) 555-0102", "email": "sales@absteel.example", "website": "absteel.example", "note": "Family owned" }, "repaired": ["name"] }], "repairs": ["rejoined_cells"], "problems": [] }
+    },
+    {
+      "name": "text-bare-pipe-rows-among-prose",
+      "rule": "ENCODING.md 6.12: with no markdown table in the answer, every line with a pipe is a row and prose is not",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "Sure, here they are:",
+        "Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts",
+        "Bluebonnet Castings | Waco, TX | Iron castings | Purchasing lead | (254) 555-0101 | buy@bluebonnet.example | bluebonnet.example | Ships weekly",
+        "Hope that helps."
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-horizontal-rules-around-a-table",
+      "rule": "ENCODING.md 6.11: a line of dashes before the first row, or with no row after it, is only a rule",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "Two suppliers.",
+        "---",
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "| Bluebonnet Castings | Waco, TX | Iron castings | Purchasing lead | (254) 555-0101 | buy@bluebonnet.example | bluebonnet.example | Ships weekly |",
+        "---",
+        "Sources on request."
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 0, "status": "ok", "values": { "name": "Bluebonnet Castings", "city": "Waco, TX", "makes": "Iron castings", "contact": "Purchasing lead", "phone": "(254) 555-0101", "email": "buy@bluebonnet.example", "website": "bluebonnet.example", "note": "Ships weekly" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-two-tables",
+      "rule": "ENCODING.md 6.11: in a pasted answer the same line of dashes splits the main table from the second",
+      "query": "k=supplier&p=suppliers-v1&mode=account",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "",
+        "---",
+        "",
+        "| Person | Role | Email | Phone | Profile | Company page |",
+        "|---|---|---|---|---|---|",
+        "| Avery Cole | Plant manager | avery@northwind.example | (918) 555-0103 | https://social.example/in/avery-cole | https://social.example/company/northwind |"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 1, "status": "ok", "values": { "person": "Avery Cole", "role": "Plant manager", "email": "avery@northwind.example", "phone": "(918) 555-0103", "profile": "https://social.example/in/avery-cole", "company_page": "https://social.example/company/northwind" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-second-table-without-outer-pipes",
+      "rule": "ENCODING.md 6.12: each part of the answer, divided at a line of dashes, is judged on its own: a markdown table above, bare rows below",
+      "query": "k=supplier&p=suppliers-v1&mode=account",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts |",
+        "Contacts for | these suppliers are below.",
+        "---",
+        "Avery Cole | Plant manager | avery@northwind.example | (918) 555-0103 | https://social.example/in/avery-cole | https://social.example/company/northwind",
+        "That is everyone I found."
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }, { "section": 1, "status": "ok", "values": { "person": "Avery Cole", "role": "Plant manager", "email": "avery@northwind.example", "phone": "(918) 555-0103", "profile": "https://social.example/in/avery-cole", "company_page": "https://social.example/company/northwind" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-doubled-closing-pipe",
+      "rule": "ENCODING.md 6.12: an empty cell past the end carries nothing and is not a reason to lose the row",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "| Supplier | City | What they make | Who to ask for | Phone | Email | Website | Note |",
+        "|---|---|---|---|---|---|---|---|",
+        "| Northwind Fabrication | Tulsa, OK | Steel frames | Plant manager | (918) 555-0100 | info@northwind.example | northwind.example | Runs two shifts ||"
+      ],
+      "expect": { "ok": true, "rows": [{ "section": 0, "status": "ok", "values": { "name": "Northwind Fabrication", "city": "Tulsa, OK", "makes": "Steel frames", "contact": "Plant manager", "phone": "(918) 555-0100", "email": "info@northwind.example", "website": "northwind.example", "note": "Runs two shifts" } }], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "text-with-no-rows",
+      "rule": "ENCODING.md 6.13: an answer with no rows is reported as empty",
+      "query": "k=supplier&p=suppliers-v1",
+      "text": [
+        "I could not find any suppliers that fit."
+      ],
+      "expect": { "ok": true, "rows": [], "repairs": [], "problems": ["empty_payload"] }
+    }
+  ],
+  "cells": [
+    { "name": "plain", "line": "a|b|c", "expect": ["a", "b", "c"] },
+    { "name": "escaped-pipe", "line": "A\\|B Steel|Tulsa", "expect": ["A/B Steel", "Tulsa"] },
+    { "name": "empty-cells", "line": "a||b|", "expect": ["a", "", "b", ""] },
+    { "name": "empty-line", "line": "", "expect": [""] },
+    { "name": "not-trimmed", "line": " a | b ", "expect": [" a ", " b "] },
+    { "name": "backslash-alone", "line": "C:\\parts|x", "expect": ["C:\\parts", "x"] },
+    { "name": "two-backslashes-then-pipe", "line": "a\\\\|b", "expect": ["a\\/b"] }
+  ],
+  "rejoin": [
+    {
+      "name": "pipe-in-the-name",
+      "rule": "ENCODING.md 6.7: the join that puts the email and phone back in their columns",
+      "columns": ["name", "city", "phone", "email"],
+      "cells": ["A", "B Steel", "Tulsa, OK", "(918) 555-0102", "sales@absteel.example"],
+      "expect": { "repaired": true, "cells": ["A/B Steel", "Tulsa, OK", "(918) 555-0102", "sales@absteel.example"], "joinedAt": [0], "score": 2 }
+    },
+    {
+      "name": "pipe-in-the-last-column",
+      "rule": "ENCODING.md 6.7: joining earlier would put an email in the phone column, which counts against",
+      "columns": ["name", "phone", "email", "note"],
+      "cells": ["Northwind Fabrication", "(918) 555-0100", "info@northwind.example", "Open Mon", "Fri"],
+      "expect": { "repaired": true, "cells": ["Northwind Fabrication", "(918) 555-0100", "info@northwind.example", "Open Mon/Fri"], "joinedAt": [3], "score": 2 }
+    },
+    {
+      "name": "phone-with-an-extension",
+      "rule": "ENCODING.md 6.7: a phone number with an extension is still a phone number",
+      "columns": ["name", "phone", "email"],
+      "cells": ["A", "B Steel", "(918) 555-0100 x246", "sales@absteel.example"],
+      "expect": { "repaired": true, "cells": ["A/B Steel", "(918) 555-0100 x246", "sales@absteel.example"], "joinedAt": [0], "score": 2 }
+    },
+    {
+      "name": "two-link-columns-told-apart",
+      "rule": "ENCODING.md 6.7: a site registers its own shapes, here a profile link and a company page link",
+      "columns": ["person", "profile", "company_page", "note"],
+      "shapes": { "profile": "profile", "company_page": "company_page" },
+      "cells": ["Avery Cole", "https://social.example/in/avery-cole", "https://social.example/company/northwind", "Met at the fair", "Tulsa"],
+      "expect": { "repaired": true, "cells": ["Avery Cole", "https://social.example/in/avery-cole", "https://social.example/company/northwind", "Met at the fair/Tulsa"], "joinedAt": [3], "score": 2 }
+    },
+    {
+      "name": "not-found-counts-neither-way",
+      "rule": "ENCODING.md 6.7: a not-found cell fits nothing and offends nothing",
+      "columns": ["name", "phone", "email"],
+      "cells": ["A", "B Steel", "not found", "sales@absteel.example"],
+      "expect": { "repaired": true, "cells": ["A/B Steel", "not found", "sales@absteel.example"], "joinedAt": [0], "score": 1 }
+    },
+    {
+      "name": "nothing-to-go-by",
+      "rule": "ENCODING.md 6.7: with no shaped column that fits, nothing is joined",
+      "columns": ["name", "city", "note"],
+      "cells": ["A", "B Steel", "Tulsa, OK", "Family owned"],
+      "expect": { "repaired": false, "cells": ["A", "B Steel", "Tulsa, OK", "Family owned"], "joinedAt": [], "score": 0 }
+    },
+    {
+      "name": "two-joins",
+      "rule": "ENCODING.md 6.7: two cells too long is two joins",
+      "columns": ["name", "phone", "email"],
+      "cells": ["A", "B", "C Steel", "(918) 555-0102", "sales@absteel.example"],
+      "expect": { "repaired": true, "cells": ["A/B/C Steel", "(918) 555-0102", "sales@absteel.example"], "joinedAt": [0], "score": 2 }
+    },
+    {
+      "name": "past-the-limit",
+      "rule": "ENCODING.md 6.7: more than 4 cells too long is left alone",
+      "columns": ["name", "email"],
+      "cells": ["A", "B", "C", "D", "E", "F Steel", "sales@absteel.example"],
+      "expect": { "repaired": false, "cells": ["A", "B", "C", "D", "E", "F Steel", "sales@absteel.example"], "joinedAt": [], "score": 0 }
+    },
+    {
+      "name": "row-that-is-not-too-long",
+      "rule": "ENCODING.md 6.7: a row of the right length, or a short one, is never touched",
+      "columns": ["name", "phone", "email"],
+      "cells": ["Northwind Fabrication", "(918) 555-0100"],
+      "expect": { "repaired": false, "cells": ["Northwind Fabrication", "(918) 555-0100"], "joinedAt": [], "score": 0 }
+    }
+  ],
+  "values": [
+    { "value": "**not found**", "stripped": "not found", "notFound": true },
+    { "value": "`n/a`", "stripped": "n/a", "notFound": true },
+    { "value": "\"Not found.\"", "stripped": "Not found.", "notFound": true },
+    { "value": "_Unknown_", "stripped": "Unknown", "notFound": true },
+    { "value": "Not found (no public email)", "stripped": "Not found (no public email)", "notFound": true },
+    { "value": "not found (call 918 555 0100)", "stripped": "not found (call 918 555 0100)", "notFound": false },
+    { "value": "Not found, but their site lists a fleet", "stripped": "Not found, but their site lists a fleet", "notFound": false },
+    { "value": "None of the above", "stripped": "None of the above", "notFound": false },
+    { "value": "-", "stripped": "-", "notFound": true },
+    { "value": "\u2014", "stripped": "\u2014", "notFound": true },
+    { "value": "", "stripped": "", "notFound": false },
+    { "value": "   ", "stripped": "", "notFound": false },
+    { "value": "***", "stripped": "", "notFound": false },
+    { "value": "**Northwind Fabrication**", "stripped": "Northwind Fabrication", "notFound": false },
+    { "value": "_Tulsa, OK_", "stripped": "Tulsa, OK", "notFound": false },
+    { "value": "**Avery Cole** (site, 2026)", "stripped": "Avery Cole (site, 2026)", "notFound": false },
+    { "value": "first_last@northwind.example", "stripped": "first_last@northwind.example", "notFound": false },
+    { "value": "snake_case_name", "stripped": "snake_case_name", "notFound": false },
+    { "value": "_private", "stripped": "private", "notFound": false },
+    { "value": "**https://northwind.example/job_board/_open**", "stripped": "https://northwind.example/job_board/_open", "notFound": false },
+    { "value": "\"Northwind Fabrication\"", "stripped": "Northwind Fabrication", "notFound": false },
+    { "value": "“Northwind Fabrication”", "stripped": "Northwind Fabrication", "notFound": false },
+    { "value": "\"Preferred\" vendor", "stripped": "\"Preferred\" vendor", "notFound": false },
+    { "value": "\"A\" and \"B\"", "stripped": "\"A\" and \"B\"", "notFound": false }
+  ],
+  "appendOnly": [
+    { "name": "appended-at-the-end", "old": ["name", "city", "phone"], "new": ["name", "city", "phone", "email"], "expect": true },
+    { "name": "unchanged", "old": ["name", "city"], "new": ["name", "city"], "expect": true },
+    { "name": "inserted-in-the-middle", "old": ["name", "city", "phone"], "new": ["name", "email", "city", "phone"], "expect": false },
+    { "name": "reordered", "old": ["name", "city", "phone"], "new": ["name", "phone", "city"], "expect": false },
+    { "name": "removed", "old": ["name", "city", "phone"], "new": ["name", "city"], "expect": false },
+    { "name": "renamed-key", "old": ["name", "city"], "new": ["name", "town"], "expect": false },
+    { "name": "appended-a-repeat", "old": ["name", "city"], "new": ["name", "city", "name"], "expect": false }
+  ]
+}

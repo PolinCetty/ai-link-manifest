@@ -1,0 +1,298 @@
+{
+  "description": "Encoding vectors: payload fragments as an assistant might write them, and what a conforming reader returns. Each case pins one rule or one known model mistake from ENCODING.md. All data is invented.",
+  "decode": [
+    {
+      "name": "clean-with-end-marker",
+      "rule": "ENCODING.md 4: the canonical shape",
+      "fragment": "#d=Acme%20Freight%7CDallas%7CTX%0ABeta%20Co%7CAustin%7CTX&n=2",
+      "columns": 3,
+      "expect": { "ok": true, "rows": [["Acme Freight", "Dallas", "TX"], ["Beta Co", "Austin", "TX"]], "status": ["ok", "ok"], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "no-end-marker-not-expected",
+      "rule": "ENCODING.md 4.3: the end marker is optional unless the site asks for it",
+      "fragment": "#d=Acme%7CDallas",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"]], "repairs": [], "problems": [], "complete": null }
+    },
+    {
+      "name": "no-end-marker-expected",
+      "rule": "ENCODING.md 5.4: a missing end marker means the link may have been cut short",
+      "fragment": "#d=Acme%7CDallas%0ABeta%7CAus",
+      "columns": 2,
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Aus"]], "repairs": [], "problems": ["count_missing"], "complete": false }
+    },
+    {
+      "name": "count-mismatch",
+      "rule": "ENCODING.md 5.4: the count disagrees with the rows read",
+      "fragment": "#d=Acme%7CDallas%0ABeta%7CAustin&n=3",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"]], "repairs": [], "problems": ["count_mismatch"], "complete": false }
+    },
+    {
+      "name": "double-encoded",
+      "rule": "ENCODING.md 5.2: encoded twice, seen in production",
+      "fragment": "#d=Acme%2520Freight%257CDallas%250ABeta%257CAustin",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme Freight", "Dallas"], ["Beta", "Austin"]], "repairs": ["double_encoded"], "problems": [] }
+    },
+    {
+      "name": "double-encoded-repair-off",
+      "rule": "ENCODING.md 5.1: with repairs off, the payload is read as written",
+      "fragment": "#d=Acme%2520Freight%257CDallas%250ABeta%257CAustin",
+      "repair": false,
+      "expect": { "ok": true, "rows": [["Acme%20Freight%7CDallas%0ABeta%7CAustin"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "rows-joined-with-pipes",
+      "rule": "ENCODING.md 5.2: every row on one line, the most common mistake seen in production",
+      "fragment": "#d=Acme%7CDallas%7CBeta%7CAustin%7CGamma%7CTulsa",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"], ["Gamma", "Tulsa"]], "repairs": ["rows_joined_with_pipes"], "problems": [] }
+    },
+    {
+      "name": "raw-ampersand-in-data",
+      "rule": "ENCODING.md 5.2: an unencoded & inside a value is rejoined",
+      "fragment": "#d=W&W%20Steel%7COklahoma%20City&n=1",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["W&W Steel", "Oklahoma City"]], "repairs": ["raw_ampersand"], "problems": [], "complete": true }
+    },
+    {
+      "name": "literal-percent",
+      "rule": "ENCODING.md 5.2: a % not followed by two hex digits is kept",
+      "fragment": "#d=Save%2050%%20today%7Cyes",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Save 50% today", "yes"]], "repairs": ["literal_percent"], "problems": [] }
+    },
+    {
+      "name": "plus-for-space",
+      "rule": "ENCODING.md 5.2: form-style + for spaces, only when no real space exists",
+      "fragment": "#d=Acme+Freight%7CDallas+TX",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme Freight", "Dallas TX"]], "repairs": ["plus_for_space"], "problems": [] }
+    },
+    {
+      "name": "encoded-plus-is-a-plus",
+      "rule": "ENCODING.md 4.2: %2B is a literal plus and is never turned into a space",
+      "fragment": "#d=A%2B%20credit%7CA%2B%2B",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["A+ credit", "A++"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "raw-plus-beside-spaces",
+      "rule": "ENCODING.md 5.2: a raw + beside real spaces stays a plus",
+      "fragment": "#d=A+%20credit%7Cyes",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["A+ credit", "yes"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "markdown-table-rows",
+      "rule": "ENCODING.md 5.2: the table copied whole, separator row included",
+      "fragment": "#d=%7C%20Acme%20%7C%20Dallas%20%7C%0A%7C---%7C---%7C%0A%7C%20Beta%20%7C%20Austin%20%7C",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"]], "repairs": ["markdown_table_row"], "problems": [] }
+    },
+    {
+      "name": "escaped-pipe-in-cell",
+      "rule": "ENCODING.md 5.2: a markdown-escaped pipe is kept inside its cell",
+      "fragment": "#d=W%5C%7CW%20Steel%7COklahoma%20City",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["W|W Steel", "Oklahoma City"]], "repairs": ["escaped_pipe"], "problems": [] }
+    },
+    {
+      "name": "short-row",
+      "rule": "ENCODING.md 5.3: a short row keeps its cells; the trailing ones are empty",
+      "fragment": "#d=Acme%7CDallas%0ABeta%7CAustin%7CTX",
+      "columns": 3,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin", "TX"]], "status": ["short", "ok"], "repairs": [], "problems": ["short_row"] }
+    },
+    {
+      "name": "long-row",
+      "rule": "ENCODING.md 5.3: a long row's cells have shifted and cannot be trusted",
+      "fragment": "#d=Acme%7CDallas%7CTX",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas", "TX"]], "status": ["long"], "repairs": [], "problems": ["long_row"] }
+    },
+    {
+      "name": "not-utf8",
+      "rule": "ENCODING.md 5.1: bytes that are not UTF-8 are fatal",
+      "fragment": "#d=%FF%FE%7Cx",
+      "expect": { "ok": false, "rows": [], "repairs": [], "problems": ["not_utf8"] }
+    },
+    {
+      "name": "non-ascii-encoded",
+      "rule": "ENCODING.md 4.2: non-ASCII as UTF-8 percent escapes",
+      "fragment": "#d=Caf%C3%A9%20Norte%7CK%C3%B6ln",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Café Norte", "Köln"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "non-ascii-raw",
+      "rule": "ENCODING.md 4.2: non-ASCII left raw is read the same way",
+      "fragment": "#d=Café%20Norte%7CKöln",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Café Norte", "Köln"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "crlf-line-breaks",
+      "rule": "ENCODING.md 4.1: CRLF is a line break",
+      "fragment": "#d=Acme%7CDallas%0D%0ABeta%7CAustin",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"]], "repairs": [], "problems": [] }
+    },
+    {
+      "name": "control-character-line-dropped",
+      "rule": "ENCODING.md 4.1: no control characters; that line is dropped and reported",
+      "fragment": "#d=Acme%7CDallas%0ABeta%07%7CAustin",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"]], "repairs": [], "problems": ["control_character"] }
+    },
+    {
+      "name": "empty-payload",
+      "rule": "ENCODING.md 4.1: an empty payload holds zero rows",
+      "fragment": "#d=",
+      "expect": { "ok": true, "rows": [], "repairs": [], "problems": ["empty_payload"] }
+    },
+    {
+      "name": "template-echo-after-data",
+      "rule": "ENCODING.md 5.2: the link's own address copied after the data is dropped; the end marker after it still counts",
+      "fragment": "#d=Acme%20Freight%7CLane%20%234%20only%0ABeta%20Co%7CDock%202&run=a1&g=k3x9.abcdefghijklmnop#d=ENCODED_TEXT&n=2",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme Freight", "Lane #4 only"], ["Beta Co", "Dock 2"]], "status": ["ok", "ok"], "repairs": ["template_echo"], "problems": [], "complete": true }
+    },
+    {
+      "name": "template-echo-keeps-the-end-marker-before-it",
+      "rule": "ENCODING.md 5.2: an end marker written before the copied address belongs to the data",
+      "fragment": "#d=Acme%7CDallas%0ABeta%7CAustin&n=2&run=a1#d=THE_TEXT&n=NUMBER_OF_ROWS",
+      "columns": 2,
+      "expectCount": true,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"]], "repairs": ["template_echo"], "problems": [], "complete": true }
+    },
+    {
+      "name": "template-echo-leaves-a-query-in-a-cell",
+      "rule": "ENCODING.md 5.2: only \"&name=value\" fields before the second payload field are dropped; a \"?\" in a cell is data",
+      "fragment": "#d=Acme%7Chttps://acme.example/p?ref=1&g=k3x9.abcdefghijklmnop#d=ENCODED_TEXT&n=1",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "https://acme.example/p?ref=1"]], "repairs": ["template_echo"], "problems": [], "complete": true }
+    },
+    {
+      "name": "template-echo-repair-off",
+      "rule": "ENCODING.md 5.2: with repairs off the payload ends at the first unencoded &, as before",
+      "fragment": "#d=Acme%7CDallas&g=k3x9.abcdefghijklmnop#d=ENCODED_TEXT&n=1",
+      "columns": 2,
+      "repair": false,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"]], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "html-ampersand-before-the-end-marker",
+      "rule": "ENCODING.md 5.2: \"&amp;\" where a field begins is read as \"&\"",
+      "fragment": "#d=Acme%7CDallas%0ABeta%7CAustin&amp;n=2",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Acme", "Dallas"], ["Beta", "Austin"]], "repairs": ["html_ampersand"], "problems": [], "complete": true }
+    },
+    {
+      "name": "html-ampersand-inside-data-stays",
+      "rule": "ENCODING.md 5.2: \"&amp;\" not followed by a field name is data, and is reported as an unencoded &",
+      "fragment": "#d=Smith%20&amp;%20Sons%7CTulsa&n=1",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Smith &amp; Sons", "Tulsa"]], "repairs": ["raw_ampersand"], "problems": [], "complete": true }
+    },
+    {
+      "name": "escaped-slash",
+      "rule": "ENCODING.md 5.2: \"\\/\" inside a cell is read as the \"/\" it stands for",
+      "fragment": "#d=Pipe%20\\/%20in%20name%7CTulsa&n=1",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Pipe / in name", "Tulsa"]], "repairs": ["escaped_slash"], "problems": [], "complete": true }
+    },
+    {
+      "name": "escaped-slash-repair-off",
+      "rule": "ENCODING.md 5.2: with repairs off the backslash stays",
+      "fragment": "#d=Pipe%20\\/%20in%20name%7CTulsa&n=1",
+      "columns": 2,
+      "repair": false,
+      "expect": { "ok": true, "rows": [["Pipe \\/ in name", "Tulsa"]], "repairs": [], "problems": [], "complete": true }
+    },
+    {
+      "name": "compact-escaped-slash",
+      "rule": "ENCODING.md 5.2 and 7: the same repair in the compact form",
+      "fragment": "#c=Pipe_\\/_in_name;Tulsa&n=1",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Pipe / in name", "Tulsa"]], "repairs": ["escaped_slash"], "problems": [], "complete": true }
+    },
+    {
+      "name": "compact-underscores-for-spaces",
+      "rule": "ENCODING.md 7: \"%5F\" for every space is reported and not changed",
+      "fragment": "#c=Northwind%5FFreight%5F1;Little%5FRock!Brazos%5FHaulers%5F2;Tulsa&n=2",
+      "columns": 2,
+      "expect": { "ok": true, "rows": [["Northwind_Freight_1", "Little_Rock"], ["Brazos_Haulers_2", "Tulsa"]], "repairs": [], "problems": ["suspect_underscores"], "complete": true }
+    },
+    {
+      "name": "compact-underscores-beside-real-spaces",
+      "rule": "ENCODING.md 7: a payload that also holds a space is not suspect",
+      "fragment": "#c=first%5Flast%5Fx;a%5Fb%5Fc;two_words&n=1",
+      "columns": 3,
+      "expect": { "ok": true, "rows": [["first_last_x", "a_b_c", "two words"]], "repairs": [], "problems": [], "complete": true }
+    }
+  ],
+  "extract": [
+    {
+      "name": "bold-markdown-link",
+      "answer": "## Press here\n\n**[Bring these back](https://example.com/add?k=a#d=Acme%7CDallas&n=1)**\n",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add?k=a#d=Acme%7CDallas&n=1", "notes": [] }]
+    },
+    {
+      "name": "balanced-raw-brackets-survive",
+      "answer": "[Save](https://example.com/add#d=Acme%7C(956)%20555-0100&n=1) then done",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add#d=Acme%7C(956)%20555-0100&n=1", "notes": [] }]
+    },
+    {
+      "name": "bare-link-trailing-period",
+      "answer": "Open https://example.com/add#d=Acme%7CDallas%20Inc. to save.",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add#d=Acme%7CDallas%20Inc", "notes": ["trailing_markup"] }]
+    },
+    {
+      "name": "end-marker-protects-the-tail",
+      "answer": "Open https://example.com/add#d=Acme%7CDallas%20Inc.&n=1 to save.",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add#d=Acme%7CDallas%20Inc.&n=1", "notes": [] }]
+    },
+    {
+      "name": "google-search-wrapper",
+      "answer": "[Save](https://www.google.com/search?q=https%3A%2F%2Fexample.com%2Fadd%23d%3DAcme%257CDallas%26n%3D1)",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add#d=Acme%7CDallas&n=1", "notes": ["google_search_wrapper"] }]
+    },
+    {
+      "name": "angle-bracket-autolink",
+      "answer": "<https://example.com/add#d=Acme%7CDallas&n=1>",
+      "origin": "https://example.com",
+      "expect": [{ "url": "https://example.com/add#d=Acme%7CDallas&n=1", "notes": ["angle_brackets"] }]
+    },
+    {
+      "name": "lookalike-host-ignored",
+      "answer": "https://example.com.attacker.test/add#d=Acme%7CDallas&n=1 and https://example.community/add#d=x",
+      "origin": "https://example.com",
+      "expect": []
+    }
+  ],
+  "roundtrip": [
+    {
+      "name": "every-character-class",
+      "rows": [
+        ["Acme & Sons (Texas)", "50% off", "A+ credit", "#1 carrier"],
+        ["Café Norte", "O'Brien, Inc.", "a@b.example", "x/y:z"],
+        ["Pipe|Inside", "line\nbreak", "  padded  ", ""]
+      ],
+      "expectRows": [
+        ["Acme & Sons (Texas)", "50% off", "A+ credit", "#1 carrier"],
+        ["Café Norte", "O'Brien, Inc.", "a@b.example", "x/y:z"],
+        ["Pipe/Inside", "line break", "padded", ""]
+      ],
+      "expectEncodeProblems": ["pipe_in_cell", "line_break_in_cell"]
+    }
+  ]
+}

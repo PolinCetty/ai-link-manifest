@@ -1,0 +1,187 @@
+{
+  "note": "Issued-link grants (docs/decisions/0003). Key bytes are 00 to 1f: a test key, not a secret. HMAC-SHA-256, 80-bit tag, base32.",
+  "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "issued": {
+    "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor#d=",
+    "expires": 1800003600,
+    "minted": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d="
+  },
+  "cases": [
+    {
+      "name": "as issued, with rows written into the fragment",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "name": "parameters reordered and a comma percent-encoded",
+      "url": "https://example.com/add?g=trobo0.ptggwsumnls4kaq3&x=x_units%2Cx_vendor&p=general&k=shipper#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "name": "tag written in capitals",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.PTGGWSUMNLS4KAQ3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "name": "no grant",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "missing"
+      }
+    },
+    {
+      "name": "grant given twice",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "repeated"
+      }
+    },
+    {
+      "name": "one character of the tag changed",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaqa#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "tag one character short",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "tag with no expiry part",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "expiry pushed later",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trq6c0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "kind changed",
+      "url": "https://example.com/add?k=carrier&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "an extra column dropped",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "a row target added",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&for=another-lead&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "a parameter repeated",
+      "url": "https://example.com/add?k=shipper&k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "same grant on another path",
+      "url": "https://example.com/profile?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "same grant on another origin",
+      "url": "https://example.org/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "expect": {
+        "ok": false,
+        "reason": "mismatch"
+      }
+    },
+    {
+      "name": "arrives after the expiry",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800003600,
+      "expect": {
+        "ok": false,
+        "reason": "expired"
+      }
+    },
+    {
+      "name": "arrives a second time",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "used": [
+        "ptggwsumnls4kaq3"
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "used"
+      }
+    },
+    {
+      "name": "read with the wrong alphabet",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "alphabet": "hex",
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "read with the wrong tag length",
+      "url": "https://example.com/add?k=shipper&p=general&x=x_units,x_vendor&g=trobo0.ptggwsumnls4kaq3#d=Northwind%20Fabrication%7CTulsa%2C%20OK%0AA%2FB%20Steel%7CDayton%2C%20TX",
+      "now": 1800000000,
+      "bits": 128,
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    }
+  ]
+}

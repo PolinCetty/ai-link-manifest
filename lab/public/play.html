@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: sound by link</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab</p>
+  <h1>Sound by link</h1>
+  <p class="lede">An assistant writes music as a short code inside a link. This page turns the code into sound in your browser. Nothing is sent anywhere.</p>
+  <div id="roll"></div>
+  <p class="row"><button id="play" type="button" hidden>Play</button> <button id="wav" type="button" hidden>Download WAV</button></p>
+  <dl class="stats" id="stats"></dl>
+  <section id="howto" hidden>
+    <h2>Try it</h2>
+    <p>Paste this prompt into an assistant, then press the link it writes.</p>
+    <label>Subject <input id="subject" value="a cheerful 10-second jingle for a coffee shop"></label>
+    <textarea id="prompt" rows="18" readonly></textarea>
+  </section>
+</main>
+<script type="module">
+import { parseMusic, renderMusic, toWav, rollSvg, musicInstructions, MUSIC_PARAM } from '/play.js';
+const $ = (id) => document.getElementById(id);
+const field = location.hash.slice(1).split('&').find((p) => p.startsWith(`${MUSIC_PARAM}=`));
+let code = field ? field.slice(MUSIC_PARAM.length + 1) : '';
+try { code = decodeURIComponent(code); } catch { /* keep as is */ }
+if (!code) {
+  $('howto').hidden = false;
+  const render = () => { $('prompt').value = musicInstructions(`${location.origin}/play`, $('subject').value); };
+  $('subject').addEventListener('input', render);
+  render();
+} else {
+  const music = parseMusic(code);
+  $('roll').innerHTML = rollSvg(music);
+  const buffer = await renderMusic(music);
+  const wav = toWav(buffer);
+  const rows = [['Tracks', music.tracks.length], ['Notes', music.notes], ['Length', `${music.seconds.toFixed(1)} s at ${music.bpm} bpm`], ['Problems', music.problems.length ? music.problems.join('; ') : 'none'], ['Music code', `${code.length.toLocaleString()} characters`], ['Same sound as WAV', `${wav.size.toLocaleString()} bytes`], ['Link length', `${location.href.length.toLocaleString()} characters`]];
+  $('stats').innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join('');
+  [...$('stats').querySelectorAll('dd')].forEach((dd, i) => { dd.textContent = String(rows[i][1]); });
+  window.__play = { tracks: music.tracks.length, notes: music.notes, seconds: music.seconds, bpm: music.bpm, problems: music.problems, codeLength: code.length, wavBytes: wav.size, urlLength: location.href.length };
+  let ctx;
+  $('play').hidden = false; $('wav').hidden = false;
+  $('play').addEventListener('click', () => {
+    ctx ||= new AudioContext();
+    const s = ctx.createBufferSource(); s.buffer = buffer; s.connect(ctx.destination); s.start();
+  });
+  $('wav').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'music.wav'; a.href = URL.createObjectURL(wav); a.click(); });
+  fetch('/api/log', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'play', notes: music.notes, problems: music.problems.length, codeLength: code.length, urlLength: location.href.length }) }).catch(() => {});
+}
+</script>
+</body>
+</html>

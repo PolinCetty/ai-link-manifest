@@ -1,0 +1,198 @@
+{
+  "description": "Links that must match their manifest. For each case, verify(url, manifest, keys) must return exactly \"expect\". Paths in \"manifest\" and \"keys\" are relative to this folder.",
+  "cases": [
+    {
+      "id": "pass-two-rows",
+      "description": "The SPEC example link: one query field and two rows in the fragment.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%20Freight%7Cacme.example%7CDallas%0ABeta%20Logistics%7Cbeta.example%7CFort%20Worth",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 71 }
+    },
+    {
+      "id": "pass-all-query-fields",
+      "description": "Every declared query field, each with an allowed value.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=carrier&v=dfw-2026&mode=people#d=Acme%20Freight%7Cacme.example",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 25 }
+    },
+    {
+      "id": "pass-query-order-is-free",
+      "description": "Query fields may come in any order, not only the template's.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?mode=people&k=general#d=Acme%20Freight",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 12 }
+    },
+    {
+      "id": "pass-no-query",
+      "description": "Every query field is optional.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add#d=Acme%20Freight",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 12 }
+    },
+    {
+      "id": "pass-empty-query",
+      "description": "A \"?\" with nothing after it is no query at all.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?#d=Acme",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 4 }
+    },
+    {
+      "id": "pass-no-fragment",
+      "description": "A link may carry no payload; it then carries 0 bytes.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-empty-payload",
+      "description": "An empty payload field is zero rows.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-encoded-query-value",
+      "description": "Query values are compared after percent-decoding: \"ship%70er\" is \"shipper\".",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=ship%70er#d=Acme",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 4 }
+    },
+    {
+      "id": "pass-raw-pipes",
+      "description": "A field separator may be written as a raw \"|\" or as %7C.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%20Freight|acme.example|Dallas",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 32 }
+    },
+    {
+      "id": "pass-raw-space-and-accent",
+      "description": "Raw spaces and non-ASCII text in the fragment are percent-encoded by the URL parser, then counted as UTF-8 bytes: \"é\" is 2.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Café Nord|cafe.example",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 23 }
+    },
+    {
+      "id": "pass-encoded-multibyte",
+      "description": "Percent-encoded UTF-8, including an encoded \"&\", counts as its decoded bytes.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=general#d=M%C3%BCller%20%26%20S%C3%B6hne%7Cmueller.example",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 32 }
+    },
+    {
+      "id": "pass-crlf-and-trailing-line-break",
+      "description": "CRLF works as a row break, and one trailing line break is allowed.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%0D%0ABeta%0A",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 11 }
+    },
+    {
+      "id": "pass-uneven-rows",
+      "description": "Rows may have different numbers of fields, and fields may be empty.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%7C%7CDallas%0ABeta",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 17 }
+    },
+    {
+      "id": "pass-encoded-ampersand-and-equals",
+      "description": "An encoded \"&\" or \"=\" is data inside the payload field.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Smith%20%26%20Sons%7Crate%3D5",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 19 }
+    },
+    {
+      "id": "pass-raw-equals-in-value",
+      "description": "Only the first \"=\" ends the field name; a later raw \"=\" is data.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add#d=rate=5",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 6 }
+    },
+    {
+      "id": "pass-payload-at-cap",
+      "description": "A payload of exactly max_bytes (16) is allowed.",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/save?list=team#rows=Acme|a.example|X",
+      "expect": { "ok": true, "reason": null, "linkId": "save-short-list", "effect": "confirm", "payloadBytes": 16 }
+    },
+    {
+      "id": "pass-cap-counts-decoded-bytes",
+      "description": "The cap counts bytes after percent-decoding: 48 encoded characters here decode to 16 bytes.",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/save?list=team#rows=%41%63%6D%65%7C%61%2E%65%78%61%6D%70%6C%65%7C%58",
+      "expect": { "ok": true, "reason": null, "linkId": "save-short-list", "effect": "confirm", "payloadBytes": 16 }
+    },
+    {
+      "id": "pass-read-only-link",
+      "description": "A link with no query and no payload, declared with effect \"none\".",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/lists",
+      "expect": { "ok": true, "reason": null, "linkId": "open-lists", "effect": "none", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-path-ends-in-slash",
+      "description": "A declared path that ends in a slash, written exactly as declared.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/",
+      "expect": { "ok": true, "reason": null, "linkId": "open-folder", "effect": "none", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-root-path",
+      "description": "A link to the root path.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/",
+      "expect": { "ok": true, "reason": null, "linkId": "open-home", "effect": "none", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-pattern-repeat-inside-repeat",
+      "description": "tab must match (?:[a-z]+-)*[a-z]+, a repeat inside a repeat. The pattern is in the subset of decision 0004 (PROPOSED), which is matched without backtracking.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/?tab=north-texas",
+      "expect": { "ok": true, "reason": null, "linkId": "open-folder", "effect": "none", "payloadBytes": 0 }
+    },
+    {
+      "id": "pass-directory-shaped-key-set",
+      "description": "A key set shaped like the Web Bot Auth directory: kid, use, nbf and exp members, plus an EC key that is skipped.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1-directory.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%20Freight%7Cacme.example%7CDallas%0ABeta%20Logistics%7Cbeta.example%7CFort%20Worth",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 71 }
+    },
+    {
+      "id": "pass-manifest-inside-its-window",
+      "description": "A manifest with signed \"issued\" (1 January 2000) and \"expires\" (1 January 2100).",
+      "manifest": "manifests/prospects-fyi-window-2000-2100.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 4 }
+    },
+    {
+      "id": "pass-manifest-as-text",
+      "description": "Text case. The plain signed manifest and key set, read as text.",
+      "read": "text",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": true, "reason": null, "linkId": "save-list", "effect": "write-with-undo", "payloadBytes": 4 }
+    }
+  ]
+}

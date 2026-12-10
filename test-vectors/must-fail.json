@@ -1,0 +1,551 @@
+{
+  "description": "Links that must not match their manifest, each breaking one rule. For each case, verify(url, manifest, keys) must return exactly \"expect\"; a case with \"read\": \"text\" is run with verifyText on the two files as text. Paths in \"manifest\" and \"keys\" are relative to this folder.",
+  "cases": [
+    {
+      "id": "fail-manifest-not-an-object",
+      "description": "The manifest must be a JSON object.",
+      "manifest": "manifests/not-an-object.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_manifest", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-manifest-redirects-true",
+      "description": "Every link must declare redirects: false. The manifest is correctly signed; only this rule is broken.",
+      "manifest": "manifests/prospects-fyi-redirects-true.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_manifest", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-manifest-keys-elsewhere",
+      "description": "The key directory must be on the manifest's own origin, at the Web Bot Auth well-known path.",
+      "manifest": "manifests/prospects-fyi-keys-elsewhere.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_manifest", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-manifest-pattern-outside-subset",
+      "description": "A query pattern with a lookahead. A pattern must be in the subset of decision 0004 (PROPOSED); test-vectors/patterns.json has more. The manifest is correctly signed; only this rule is broken.",
+      "manifest": "manifests/files-example-lookahead-pattern.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/?tab=north",
+      "expect": { "ok": false, "reason": "bad_manifest", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-unsupported-version",
+      "description": "The verifier implements version \"0.1\" only.",
+      "manifest": "manifests/prospects-fyi-version-0.2.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "unsupported_version", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-unsigned-manifest",
+      "description": "The manifest must carry a signature.",
+      "manifest": "manifests/prospects-fyi-unsigned.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "missing_signature", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-widened-after-signing",
+      "description": "max_bytes was raised from 60000 to 600000 after signing, so the signature no longer covers the manifest.",
+      "manifest": "manifests/prospects-fyi-widened-after-signing.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_signature", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-alg-none",
+      "description": "The JWS header must say \"alg\": \"EdDSA\". This one says \"none\", over a real 64-byte signature.",
+      "manifest": "manifests/prospects-fyi-alg-none.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_signature", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-key-set-not-a-jwks",
+      "description": "The key set's \"keys\" member must be an array.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/not-a-jwks.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_key_set", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-unknown-key",
+      "description": "The key set holds only RFC 8032 TEST 2, and the manifest was signed with TEST 1.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test2.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "unknown_key", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-key-expired",
+      "description": "The signing key's exp is 1 January 2000.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1-expired.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "key_not_valid_now", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-key-not-yet-valid",
+      "description": "The signing key's nbf is 1 January 2100.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1-not-yet-valid.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "key_not_valid_now", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-manifest-expired",
+      "description": "The manifest's signed \"expires\" is 1 January 2000. An old signed manifest is not good for as long as its key is.",
+      "manifest": "manifests/prospects-fyi-expired.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "manifest_not_valid_now", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-manifest-not-yet-issued",
+      "description": "The manifest's signed \"issued\" is 1 January 2100, far past the five minutes of clock leeway.",
+      "manifest": "manifests/prospects-fyi-not-yet-issued.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "manifest_not_valid_now", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-duplicate-origin-in-manifest-text",
+      "description": "Text case. A second \"origin\" sits in front of the signed one. JSON.parse keeps the last, so the parsed value still verifies; a parser that keeps the first would act on the unsigned origin. verifyText refuses the text.",
+      "read": "text",
+      "manifest": "manifests/prospects-fyi-duplicate-origin.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "duplicate_json_member", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-duplicate-member-in-key-set-text",
+      "description": "Text case. The key has \"kty\" twice.",
+      "read": "text",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1-duplicate-kty.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "duplicate_json_member", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-unsupported-template",
+      "description": "The template uses form-style continuation, {&k,v,mode}, which is outside the v0 subset.",
+      "manifest": "manifests/prospects-fyi-and-operator-template.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "unsupported_template", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-relative-url",
+      "description": "The link must be an absolute URL.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-tab-in-url",
+      "description": "A tab is dropped silently by the URL parser, so \"ship<tab>per\" would be checked as \"shipper\".",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=ship\tper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-line-break-in-url",
+      "description": "A raw line break is dropped silently by the URL parser, joining two rows into one.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme\nBeta",
+      "expect": { "ok": false, "reason": "bad_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-leading-space",
+      "description": "A leading space is trimmed silently by the URL parser.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": " https://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "bad_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-http",
+      "description": "The link must use https.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "http://prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "not_https", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-userinfo",
+      "description": "The link must not carry a user name before the host.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://assistant@prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "userinfo_not_allowed", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-upper-case-host",
+      "description": "The scheme and host must be written in the lower case a browser requests.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "HTTPS://PROSPECTS.FYI/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-default-port",
+      "description": "The default port must be left out, as a browser writes it.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi:443/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-dot-segments",
+      "description": "Dot segments make the path read as something other than what a browser requests.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/x/../add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-dot-segments-after-path",
+      "description": "Dot segments after the whole declared path. A browser requests /dir/, so the link begins with what it requests and then goes on; the text before the query must be the origin and path and nothing more.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/x/..",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-dot-segment-after-root",
+      "description": "One dot segment after the root path.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/.",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-encoded-dot-segments",
+      "description": "Dot segments written as %2e%2e are dot segments to a browser too.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/%2e%2e/dir/",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-backslash",
+      "description": "A browser reads a backslash as a slash, so the path reads as something other than what it requests.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi\\add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "non_canonical_url", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-subdomain",
+      "description": "One manifest covers one origin; beta.prospects.fyi needs its own.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://beta.prospects.fyi/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "origin_mismatch", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-lookalike-host",
+      "description": "A host that starts with the manifest's host is a different origin.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi.evil.example/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "origin_mismatch", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-other-port",
+      "description": "A different port is a different origin.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi:8443/add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "origin_mismatch", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-trailing-slash",
+      "description": "Paths match exactly: /add/ is not /add.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add/?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "no_template_match", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-path-case",
+      "description": "Paths match exactly, including case.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/Add?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "no_template_match", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-undeclared-path",
+      "description": "The path is not the path of any template.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/export?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "no_template_match", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-encoded-path",
+      "description": "Paths are compared as written: /ad%64 is not /add.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/ad%64?k=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "no_template_match", "linkId": null, "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-empty-query-part",
+      "description": "Each query part must be name=value; \"&&\" leaves an empty one.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&&mode=people#d=Acme",
+      "expect": { "ok": false, "reason": "malformed_query", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-query-part-without-equals",
+      "description": "Each query part must be name=value.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k#d=Acme",
+      "expect": { "ok": false, "reason": "malformed_query", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-plus-in-query-value",
+      "description": "A \"+\" in a query value is a space to a form parser and a plus to RFC 3986, so it is refused. Write %20 or %2B.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=dfw+2026#d=Acme",
+      "expect": { "ok": false, "reason": "malformed_query", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-bad-escape-in-query",
+      "description": "Each \"%\" in a query value must start a two-digit hex escape.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=dfw%2G#d=Acme",
+      "expect": { "ok": false, "reason": "malformed_query", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-query-value-not-utf8",
+      "description": "A query value must decode to UTF-8; %E2%82 is a cut-off character.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=%E2%82#d=Acme",
+      "expect": { "ok": false, "reason": "malformed_query", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-payload-in-query",
+      "description": "The rows ride in the query string, where the server would receive them.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&d=Acme%20Freight",
+      "expect": { "ok": false, "reason": "payload_not_in_fragment", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-tracking-field",
+      "description": "Only declared query fields may appear.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&utm_source=chat#d=Acme",
+      "expect": { "ok": false, "reason": "undeclared_query_field", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-encoded-field-name",
+      "description": "Field names are compared as written: %6B is not k.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?%6B=shipper#d=Acme",
+      "expect": { "ok": false, "reason": "undeclared_query_field", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-repeated-field",
+      "description": "A declared field may appear once.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&k=carrier#d=Acme",
+      "expect": { "ok": false, "reason": "duplicate_query_field", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-value-not-in-enum",
+      "description": "k must be one of shipper, carrier or general.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=broker#d=Acme",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-empty-value-not-in-enum",
+      "description": "An empty value is still a value, and \"\" is not in the enum.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=#d=Acme",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-value-breaks-pattern",
+      "description": "v must match ^[a-z0-9-]{1,24}$; upper case does not.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=DFW#d=Acme",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-value-too-long-for-pattern",
+      "description": "v allows 24 characters; this one has 25.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=aaaaaaaaaaaaaaaaaaaaaaaaa#d=Acme",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-pattern-must-match-whole-value",
+      "description": "A pattern must match the whole decoded value. In some regex engines \"$\" also matches before a final line break; here it must not.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper&v=dfw%0A#d=Acme",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-value-breaks-pattern-with-nested-repeat",
+      "description": "tab must match (?:[a-z]+-)*[a-z]+; two hyphens in a row do not.",
+      "manifest": "manifests/files-example.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://files.example/dir/?tab=north--texas",
+      "expect": { "ok": false, "reason": "query_value_not_allowed", "linkId": "open-folder", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-payload-twice",
+      "description": "The payload field may appear once in the fragment.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme&d=Beta",
+      "expect": { "ok": false, "reason": "malformed_fragment", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-fragment-without-equals",
+      "description": "The fragment must be name=value.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d",
+      "expect": { "ok": false, "reason": "malformed_fragment", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-empty-fragment-part",
+      "description": "A trailing \"&\" leaves an empty part in the fragment.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme&",
+      "expect": { "ok": false, "reason": "malformed_fragment", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-raw-ampersand-in-payload",
+      "description": "An unencoded \"&\" splits the fragment the way a page's URLSearchParams would, cutting the rows short. Write it as %26.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Smith & Sons|smith.example",
+      "expect": { "ok": false, "reason": "malformed_fragment", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-extra-fragment-field",
+      "description": "Data may ride only under the declared payload field.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme&note=hello",
+      "expect": { "ok": false, "reason": "undeclared_fragment_field", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-wrong-payload-name",
+      "description": "The payload field is d, not rows.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#rows=Acme",
+      "expect": { "ok": false, "reason": "undeclared_fragment_field", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-fragment-on-link-without-payload",
+      "description": "The matched link declares no payload, so its fragment must be empty.",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/lists#rows=Acme",
+      "expect": { "ok": false, "reason": "undeclared_fragment_field", "linkId": "open-lists", "effect": null, "payloadBytes": null }
+    },
+    {
+      "id": "fail-one-byte-over-cap",
+      "description": "17 bytes against a max_bytes of 16.",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/save?list=team#rows=Acme|a.example|XY",
+      "expect": { "ok": false, "reason": "payload_too_large", "linkId": "save-short-list", "effect": null, "payloadBytes": 17 }
+    },
+    {
+      "id": "fail-cap-counts-bytes-not-characters",
+      "description": "Six \"€\" characters are 18 UTF-8 bytes, over a max_bytes of 16.",
+      "manifest": "manifests/example-com.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://example.com/save?list=team#rows=%E2%82%AC%E2%82%AC%E2%82%AC%E2%82%AC%E2%82%AC%E2%82%AC",
+      "expect": { "ok": false, "reason": "payload_too_large", "linkId": "save-short-list", "effect": null, "payloadBytes": 18 }
+    },
+    {
+      "id": "fail-tab-in-payload",
+      "description": "pipe-rows allows no control characters except line breaks; %09 is a tab.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%09Freight",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 12 }
+    },
+    {
+      "id": "fail-nul-in-payload",
+      "description": "pipe-rows allows no NUL character.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%00",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 5 }
+    },
+    {
+      "id": "fail-lone-carriage-return",
+      "description": "A carriage return is part of a line break only directly before a line feed.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%0DBeta",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 9 }
+    },
+    {
+      "id": "fail-payload-not-utf8",
+      "description": "The payload must decode to UTF-8; a lone %FF byte cannot.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Acme%FF",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 5 }
+    },
+    {
+      "id": "fail-overlong-utf8",
+      "description": "%C0%AF is an overlong spelling of \"/\" and is not well-formed UTF-8.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=%C0%AF",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 2 }
+    },
+    {
+      "id": "fail-encoded-surrogate",
+      "description": "%ED%A0%80 encodes a UTF-16 surrogate, which is not well-formed UTF-8.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=%ED%A0%80",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": 3 }
+    },
+    {
+      "id": "fail-bad-escape-in-payload",
+      "description": "Each \"%\" in the payload must start a two-digit hex escape; write a percent sign as %25.",
+      "manifest": "manifests/prospects-fyi.json",
+      "keys": "key-sets/rfc8032-test1.json",
+      "url": "https://prospects.fyi/add?k=shipper#d=Up%20100%",
+      "expect": { "ok": false, "reason": "payload_bad_format", "linkId": "save-list", "effect": null, "payloadBytes": null }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"task": "read-json-60", "model": "haiku", "trial": 1, "reply": "saved", "tool_uses": 2, "subagent_tokens": 119959, "duration_ms": 15586, "file_exists": true}
+{"task": "read-json-60", "model": "haiku", "trial": 2, "reply": "saved", "tool_uses": 2, "subagent_tokens": 120778, "duration_ms": 18118, "file_exists": true}

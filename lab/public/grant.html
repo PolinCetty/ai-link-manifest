@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: issued links</title>
+<link rel="stylesheet" href="/lab.css">
+<style>
+  .box { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 14px 16px; margin: 12px 0; }
+  .verdict { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .quiet { background: #fff; color: var(--accent); }
+  .mono { font: 12px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; }
+  .row label { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); }
+  ul.plain { padding-left: 18px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab · issued links</p>
+  <h1>Did you ask for this link?</h1>
+  <p class="lede">A page that saves what a link carries has to know whether the person in front of it just asked for that, or somebody sent them a link. This page issues a link with a short tag that only this browser can check, then shows what it does when the link, or a changed copy, comes back. All data here is invented and nothing leaves this browser.</p>
+
+  <h2>1. Issue a link</h2>
+  <div class="row">
+    <label>Good for
+      <select id="life">
+        <option value="600">10 minutes</option>
+        <option value="60">1 minute</option>
+        <option value="5">5 seconds</option>
+      </select>
+    </label>
+    <button id="issue">Issue a link</button>
+  </div>
+  <div class="box">
+    <p class="muted" style="margin:0 0 4px">The link this site hands out. The part after <code>g=</code> is the expiry and the tag.</p>
+    <p id="issued" class="mono">Nothing issued yet.</p>
+  </div>
+  <p class="muted">The prompt a site would give an assistant. Paste it into one to try a real round trip, or use the buttons below to stand in for the assistant.</p>
+  <textarea id="prompt" rows="7" readonly></textarea>
+
+  <h2>2. The link comes back</h2>
+  <div class="row">
+    <button id="asWritten">As the assistant wrote it</button>
+    <button id="changeKind" class="quiet">Change the table kind</button>
+    <button id="addParam" class="quiet">Add a parameter</button>
+    <button id="stripTag" class="quiet">Strip the tag</button>
+  </div>
+  <textarea id="link" rows="5" spellcheck="false" placeholder="A link ending in #d=... appears here. You can edit it by hand."></textarea>
+  <div class="row" style="margin-top:8px">
+    <label><input type="checkbox" id="otherBrowser"> It was issued in another browser</label>
+    <label><input type="checkbox" id="fromEmail"> It was opened from an email</label>
+    <label><input type="checkbox" id="later"> Its time has run out</label>
+    <button id="open">Open it</button>
+  </div>
+
+  <h2>3. What this page does with it</h2>
+  <div class="box">
+    <p id="verdict" class="verdict">Waiting for a link.</p>
+    <p id="why" class="muted" style="margin:0"></p>
+    <dl id="facts" class="stats"></dl>
+    <table id="rows"><thead></thead><tbody></tbody></table>
+    <div class="row" style="margin-top:10px">
+      <button id="save" hidden>Save these rows</button>
+      <button id="undo" class="quiet" hidden>Undo</button>
+    </div>
+  </div>
+
+  <h2>Saved in this browser</h2>
+  <ul id="saved" class="plain"></ul>
+  <div class="row"><button id="forget" class="quiet">Forget the key and everything saved</button></div>
+
+  <h2>What to notice</h2>
+  <ul class="plain">
+    <li>The tag covers the site, the path, the expiry and every setting in the link's address. Change any of them and it stops matching.</li>
+    <li>The tag does not cover the rows. The assistant writes those after the tag was made, so the page checks them against the table the address names.</li>
+    <li>A link with no tag, or a bad one, still works. It costs one press, on a screen that shows the rows first.</li>
+    <li>A link that already saved once only asks the second time.</li>
+  </ul>
+  <p class="muted">The checking code is the reference code from the repository (<code>verifier/src/grant.ts</code> and <code>arrival.ts</code>), copied here unchanged. The key is made by this browser, marked so it cannot be read out, and kept in this browser's own storage.</p>
+</main>
+<script type="module" src="/grant-page.js"></script>
+</body>
+</html>

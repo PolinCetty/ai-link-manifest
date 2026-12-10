@@ -1,0 +1,343 @@
+{
+  "at": "2026-12-10T05:57:12.045Z",
+  "what": "Three sample galleries of four pictures each, as one link to the lab /gallery page, and the prompt the page makes. Flat cartoon drawings made of shapes, not photos.",
+  "howWritten": "Every drawing code was written by hand by Claude (Mythos 5.2) in Claude Code, in one pass, with no script computing a shape and before any render was looked at. Source: lab/public/gallery-samples.js.",
+  "tokenizers": "o200k (gpt-tokenizer) and the legacy Claude tokenizer (@anthropic-ai/tokenizer), both used as proxies. Neither is the current Claude tokenizer. Counts only, no prices.",
+  "base": "https://ai-link-lab.vercel.app/gallery",
+  "summary": {
+    "pictures": 12,
+    "shapesPerPicture": {
+      "mean": 19.5,
+      "min": 16,
+      "max": 22
+    },
+    "drawingCode": {
+      "chars": {
+        "mean": 335.7,
+        "min": 290,
+        "max": 389
+      },
+      "o200k": {
+        "mean": 221.3,
+        "min": 184,
+        "max": 257
+      },
+      "legacyClaude": {
+        "mean": 234.3,
+        "min": 198,
+        "max": 269
+      }
+    },
+    "pictureInLink": {
+      "chars": {
+        "mean": 375.6,
+        "min": 320,
+        "max": 417
+      },
+      "o200k": {
+        "mean": 239,
+        "min": 199,
+        "max": 270
+      },
+      "legacyClaude": {
+        "mean": 255.9,
+        "min": 216,
+        "max": 285
+      }
+    },
+    "link4Pictures": {
+      "chars": {
+        "mean": 1585.7,
+        "min": 1509,
+        "max": 1658
+      },
+      "o200k": {
+        "mean": 984,
+        "min": 918,
+        "max": 1039
+      },
+      "legacyClaude": {
+        "mean": 1061.3,
+        "min": 996,
+        "max": 1116
+      }
+    },
+    "answerWithBothCopies": {
+      "chars": {
+        "mean": 3202.3,
+        "min": 3049,
+        "max": 3347
+      },
+      "o200k": {
+        "mean": 1978,
+        "min": 1846,
+        "max": 2088
+      },
+      "legacyClaude": {
+        "mean": 2134.7,
+        "min": 2004,
+        "max": 2244
+      }
+    }
+  },
+  "prompts": {
+    "situationOnly4": {
+      "chars": 1969,
+      "o200k": 570,
+      "legacyClaude": 598
+    },
+    "partyRound4": {
+      "chars": 2133,
+      "o200k": 614,
+      "legacyClaude": 648
+    }
+  },
+  "galleries": [
+    {
+      "id": "dog-vacuum",
+      "situation": "A dog meets the new robot vacuum",
+      "pictures": [
+        {
+          "k": 1,
+          "caption": "First contact: one careful sniff",
+          "shapes": 20,
+          "code": {
+            "chars": 321,
+            "o200k": 211,
+            "legacyClaude": 225
+          },
+          "inLink": {
+            "chars": 363,
+            "o200k": 229,
+            "legacyClaude": 246
+          }
+        },
+        {
+          "k": 2,
+          "caption": "It moves! Retreat to the sofa",
+          "shapes": 22,
+          "code": {
+            "chars": 355,
+            "o200k": 234,
+            "legacyClaude": 247
+          },
+          "inLink": {
+            "chars": 392,
+            "o200k": 252,
+            "legacyClaude": 268
+          }
+        },
+        {
+          "k": 3,
+          "caption": "A truce over one dropped biscuit",
+          "shapes": 20,
+          "code": {
+            "chars": 333,
+            "o200k": 228,
+            "legacyClaude": 239
+          },
+          "inLink": {
+            "chars": 373,
+            "o200k": 245,
+            "legacyClaude": 261
+          }
+        },
+        {
+          "k": 4,
+          "caption": "Best friends now: the dog gets a ride",
+          "shapes": 20,
+          "code": {
+            "chars": 338,
+            "o200k": 220,
+            "legacyClaude": 235
+          },
+          "inLink": {
+            "chars": 385,
+            "o200k": 242,
+            "legacyClaude": 261
+          }
+        }
+      ],
+      "shapes": [
+        20,
+        22,
+        20,
+        20
+      ],
+      "link": {
+        "chars": 1590,
+        "o200k": 995,
+        "legacyClaude": 1072
+      },
+      "answerWithBothCopies": {
+        "chars": 3211,
+        "o200k": 2000,
+        "legacyClaude": 2156
+      }
+    },
+    {
+      "id": "windy-picnic",
+      "situation": "A picnic in the park when the wind picks up",
+      "pictures": [
+        {
+          "k": 1,
+          "caption": "A calm start: blanket, basket, sunshine",
+          "shapes": 18,
+          "code": {
+            "chars": 311,
+            "o200k": 204,
+            "legacyClaude": 216
+          },
+          "inLink": {
+            "chars": 360,
+            "o200k": 224,
+            "legacyClaude": 241
+          }
+        },
+        {
+          "k": 2,
+          "caption": "The napkins take off",
+          "shapes": 18,
+          "code": {
+            "chars": 389,
+            "o200k": 257,
+            "legacyClaude": 269
+          },
+          "inLink": {
+            "chars": 417,
+            "o200k": 270,
+            "legacyClaude": 285
+          }
+        },
+        {
+          "k": 3,
+          "caption": "The umbrella becomes a kite",
+          "shapes": 16,
+          "code": {
+            "chars": 355,
+            "o200k": 235,
+            "legacyClaude": 245
+          },
+          "inLink": {
+            "chars": 390,
+            "o200k": 251,
+            "legacyClaude": 265
+          }
+        },
+        {
+          "k": 4,
+          "caption": "Lunch is served, two fields over",
+          "shapes": 20,
+          "code": {
+            "chars": 363,
+            "o200k": 249,
+            "legacyClaude": 263
+          },
+          "inLink": {
+            "chars": 403,
+            "o200k": 264,
+            "legacyClaude": 283
+          }
+        }
+      ],
+      "shapes": [
+        18,
+        18,
+        16,
+        20
+      ],
+      "link": {
+        "chars": 1658,
+        "o200k": 1039,
+        "legacyClaude": 1116
+      },
+      "answerWithBothCopies": {
+        "chars": 3347,
+        "o200k": 2088,
+        "legacyClaude": 2244
+      }
+    },
+    {
+      "id": "first-snowman",
+      "situation": "Building the first snowman of the winter",
+      "pictures": [
+        {
+          "k": 1,
+          "caption": "Step one: roll a very big snowball",
+          "shapes": 20,
+          "code": {
+            "chars": 326,
+            "o200k": 212,
+            "legacyClaude": 226
+          },
+          "inLink": {
+            "chars": 370,
+            "o200k": 232,
+            "legacyClaude": 251
+          }
+        },
+        {
+          "k": 2,
+          "caption": "It needs a carrot nose",
+          "shapes": 19,
+          "code": {
+            "chars": 290,
+            "o200k": 184,
+            "legacyClaude": 198
+          },
+          "inLink": {
+            "chars": 320,
+            "o200k": 199,
+            "legacyClaude": 216
+          }
+        },
+        {
+          "k": 3,
+          "caption": "The scarf and hat make it official",
+          "shapes": 21,
+          "code": {
+            "chars": 333,
+            "o200k": 214,
+            "legacyClaude": 228
+          },
+          "inLink": {
+            "chars": 375,
+            "o200k": 231,
+            "legacyClaude": 250
+          }
+        },
+        {
+          "k": 4,
+          "caption": "Next morning: somebody ate the nose",
+          "shapes": 20,
+          "code": {
+            "chars": 314,
+            "o200k": 208,
+            "legacyClaude": 221
+          },
+          "inLink": {
+            "chars": 359,
+            "o200k": 229,
+            "legacyClaude": 244
+          }
+        }
+      ],
+      "shapes": [
+        20,
+        19,
+        21,
+        20
+      ],
+      "link": {
+        "chars": 1509,
+        "o200k": 918,
+        "legacyClaude": 996
+      },
+      "answerWithBothCopies": {
+        "chars": 3049,
+        "o200k": 1846,
+        "legacyClaude": 2004
+      }
+    }
+  ]
+}

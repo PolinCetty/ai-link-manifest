@@ -1,0 +1,11 @@
+Required Notice: Copyright 2026 Colin Petty (https://pettybuilds.com)
+
+Code in this repository (verifier/, lab/, research/experiments/, skill/) is licensed under the
+PolyForm Noncommercial License 1.0.0 (LICENSE.md). Commercial use needs a separate license:
+see COMMERCIAL.md.
+
+The spec and research text (SPEC.md, ENCODING.md, research/*.md, docs/, test-vectors/) is licensed
+under Creative Commons Attribution 4.0 International (LICENSE-docs.txt), so anyone can implement the
+standard.
+
+The author makes no patent claims on the protocol described in SPEC.md and ENCODING.md.

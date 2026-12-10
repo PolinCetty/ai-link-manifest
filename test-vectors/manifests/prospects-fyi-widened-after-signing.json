@@ -1,0 +1,53 @@
+{
+  "version": "0.1",
+  "origin": "https://prospects.fyi",
+  "keys": "https://prospects.fyi/.well-known/http-message-signatures-directory",
+  "links": [
+    {
+      "id": "save-list",
+      "purpose": "Save companies the assistant found to the user's account",
+      "template": "https://prospects.fyi/add{?k,v,mode}",
+      "query": {
+        "k": {
+          "enum": [
+            "shipper",
+            "carrier",
+            "general"
+          ]
+        },
+        "v": {
+          "pattern": "^[a-z0-9-]{1,24}$"
+        },
+        "mode": {
+          "enum": [
+            "people"
+          ]
+        }
+      },
+      "payload": {
+        "in": "fragment",
+        "param": "d",
+        "format": "pipe-rows",
+        "max_bytes": 600000,
+        "data": [
+          "business-contact"
+        ]
+      },
+      "effect": "write-with-undo",
+      "redirects": false
+    }
+  ],
+  "prompts": [
+    {
+      "id": "find",
+      "url": "https://prospects.fyi/prompts/find.txt",
+      "sha256": "160c6ee56a6fe6cf584806421849c3ea41baa4c028cbbbff0958a7f93dc3a39b",
+      "returns": [
+        "save-list"
+      ],
+      "memory": false
+    }
+  ],
+  "contact": "security@prospects.fyi",
+  "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtQcktfcW14VldhWVZBOXd3QkY2SXVvM3ZWeno3VHhIQ1R3WEJ5Z3JTNGsifQ..eAHa0-wFZ6uBwoc3YUNlUKMPz8036qX4z6aPwXGdsz_7Lbk3zX_nsBklXx7Zk9Z2rsS2PEyduF3jQRw4dybVAA"
+}

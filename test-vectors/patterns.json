@@ -1,0 +1,2132 @@
+{
+  "note": "Query patterns (docs/decisions/0004-linear-time-patterns.md, PROPOSED). A pattern in \"accept\" must be accepted, must match the whole of every value in \"match\", and must match none in \"no_match\"; \"size\" is its size as the decision counts it. Where \"backtracks\" is true, an engine that backtracks is slow on the long values, and an implementation must still answer at once. A pattern in \"refuse\" must be refused, which makes a manifest that holds it bad_manifest; \"why\" is for people. Written by verifier/scripts/generate-pattern-vectors.ts, which checks every accepted pattern against ECMAScript.",
+  "limits": {
+    "max_pattern_chars": 256,
+    "max_pattern_size": 2048,
+    "max_repeat_count": 2048,
+    "max_value_chars": 1024,
+    "chars": "UTF-16 code units"
+  },
+  "accept": [
+    {
+      "pattern": "^[a-z0-9-]{1,24}$",
+      "note": "SPEC.md example. \"$\" is the end of the value, never the place before a final line break.",
+      "size": 47,
+      "match": [
+        "dfw",
+        "a",
+        "-",
+        "north-texas-2",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "",
+        "DFW",
+        "d f",
+        "dfw\n",
+        "\ndfw",
+        "aaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "^[a-z]{1,8}$",
+      "size": 15,
+      "match": [
+        "team",
+        "aaaaaaaa"
+      ],
+      "no_match": [
+        "",
+        "Team",
+        "team1",
+        "aaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "dfw|tx",
+      "note": "No anchors written: the match is still against the whole value.",
+      "size": 6,
+      "match": [
+        "dfw",
+        "tx"
+      ],
+      "no_match": [
+        "",
+        "dfwx",
+        "xtx",
+        "dfwtx",
+        "dfw|tx"
+      ]
+    },
+    {
+      "pattern": "[a-z]{0,3}",
+      "size": 6,
+      "match": [
+        "",
+        "a",
+        "abc"
+      ],
+      "no_match": [
+        "abcd",
+        "A"
+      ]
+    },
+    {
+      "pattern": "^https://[^\\s]+$",
+      "note": "The no-break space and U+FEFF are \\s in ECMAScript.",
+      "size": 10,
+      "match": [
+        "https://site.example/a",
+        "https://x"
+      ],
+      "no_match": [
+        "https://",
+        "http://site.example/",
+        "https://site.example/a b",
+        "https://a\u00a0b",
+        "https://a\ufeffb"
+      ]
+    },
+    {
+      "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$",
+      "size": 127,
+      "match": [
+        "a",
+        "ab",
+        "a-b",
+        "save-list",
+        "a--------------------------------------------------------------b"
+      ],
+      "no_match": [
+        "",
+        "-a",
+        "a-",
+        "A",
+        "a---------------------------------------------------------------b"
+      ]
+    },
+    {
+      "pattern": "^[0-9a-z]{1,9}\\.[a-z2-7]{16}$",
+      "note": "The grant form in decision 0003.",
+      "size": 34,
+      "match": [
+        "trobo0.ptggwsumnls4kaq3"
+      ],
+      "no_match": [
+        "trobo0.ptggwsumnls4kaq",
+        "trobo0-ptggwsumnls4kaq3",
+        ".ptggwsumnls4kaq3",
+        "trobo0.PTGGWSUMNLS4KAQ3"
+      ]
+    },
+    {
+      "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$",
+      "note": "A repeat inside a repeat. A backtracking engine can be slow on this shape.",
+      "size": 9,
+      "match": [
+        "security@site.example",
+        "a.b+c@mail.site.example"
+      ],
+      "no_match": [
+        "security@site",
+        "@site.example",
+        "security@site.",
+        "security site@x.example"
+      ]
+    },
+    {
+      "pattern": "a",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "",
+        "A",
+        "aa",
+        "b"
+      ]
+    },
+    {
+      "pattern": "caf\u00e9",
+      "note": "A character outside ASCII is itself.",
+      "size": 4,
+      "match": [
+        "caf\u00e9"
+      ],
+      "no_match": [
+        "cafe",
+        "cafe\u0301"
+      ]
+    },
+    {
+      "pattern": "\ud83d\ude00",
+      "note": "A character above U+FFFF is one character.",
+      "size": 1,
+      "match": [
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        "\ud83d\ude00\ud83d\ude00",
+        "\u263a"
+      ]
+    },
+    {
+      "pattern": "a-b,c:d=e!f<g>h&i#j%k~l/m n",
+      "note": "Outside a class these are ordinary characters.",
+      "size": 27,
+      "match": [
+        "a-b,c:d=e!f<g>h&i#j%k~l/m n"
+      ],
+      "no_match": [
+        "a-b,c:d=e!f<g>h&i#j%k~l/m  n"
+      ]
+    },
+    {
+      "pattern": ".",
+      "note": "Any one code point but LF, CR, U+2028 and U+2029. U+0085 is not a line end here.",
+      "size": 1,
+      "match": [
+        "a",
+        " ",
+        "\t",
+        "\u0085",
+        "\u00e9",
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        "ab",
+        "\n",
+        "\r",
+        "\u2028",
+        "\u2029",
+        "\ud83d\ude00\ud83d\ude00"
+      ]
+    },
+    {
+      "pattern": "..",
+      "note": "Counted by code point: one character above U+FFFF is not two.",
+      "size": 2,
+      "match": [
+        "ab",
+        "a\ud83d\ude00",
+        "\ud83d\ude00\ud83d\ude00"
+      ],
+      "no_match": [
+        "a",
+        "\ud83d\ude00"
+      ]
+    },
+    {
+      "pattern": ".*",
+      "size": 2,
+      "match": [
+        "",
+        "abc",
+        "a b\tc"
+      ],
+      "no_match": [
+        "a\nb",
+        "\r"
+      ]
+    },
+    {
+      "pattern": "\\d",
+      "note": "ASCII digits only.",
+      "size": 1,
+      "match": [
+        "0",
+        "5",
+        "9"
+      ],
+      "no_match": [
+        "",
+        "a",
+        "10",
+        "\u0663",
+        "\uff15"
+      ]
+    },
+    {
+      "pattern": "\\D",
+      "size": 1,
+      "match": [
+        "a",
+        " ",
+        "\n",
+        "\u0663",
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        "5",
+        "ab"
+      ]
+    },
+    {
+      "pattern": "\\w",
+      "note": "ASCII letters, digits and \"_\" only.",
+      "size": 1,
+      "match": [
+        "a",
+        "Z",
+        "0",
+        "_"
+      ],
+      "no_match": [
+        "",
+        "-",
+        " ",
+        "\u00e9",
+        "\u017f",
+        "\u212a"
+      ]
+    },
+    {
+      "pattern": "\\W",
+      "size": 1,
+      "match": [
+        "-",
+        " ",
+        "\u00e9",
+        "\u017f",
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        "a",
+        "_",
+        "7"
+      ]
+    },
+    {
+      "pattern": "\\s",
+      "note": "ECMAScript's list: tab, LF, VT, FF, CR, space, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF.",
+      "size": 1,
+      "match": [
+        " ",
+        "\t",
+        "\n",
+        "\u000b",
+        "\f",
+        "\r",
+        "\u00a0",
+        "\u1680",
+        "\u2000",
+        "\u200a",
+        "\u2028",
+        "\u2029",
+        "\u202f",
+        "\u205f",
+        "\u3000",
+        "\ufeff"
+      ],
+      "no_match": [
+        "",
+        "a",
+        "\u0085",
+        "\u001c",
+        "\u001f",
+        "\u180e",
+        "\u200b",
+        "\u2060",
+        "  "
+      ]
+    },
+    {
+      "pattern": "\\S",
+      "size": 1,
+      "match": [
+        "a",
+        "\u0085",
+        "\u200b",
+        "\u180e",
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        " ",
+        "\t",
+        "\u00a0",
+        "\ufeff",
+        "\u3000"
+      ]
+    },
+    {
+      "pattern": "\\n",
+      "size": 1,
+      "match": [
+        "\n"
+      ],
+      "no_match": [
+        "n",
+        "\r",
+        "\\n"
+      ]
+    },
+    {
+      "pattern": "\\r\\n",
+      "size": 2,
+      "match": [
+        "\r\n"
+      ],
+      "no_match": [
+        "\n",
+        "\r"
+      ]
+    },
+    {
+      "pattern": "\\t",
+      "size": 1,
+      "match": [
+        "\t"
+      ],
+      "no_match": [
+        "t",
+        " "
+      ]
+    },
+    {
+      "pattern": "\\x41\\x7a",
+      "size": 2,
+      "match": [
+        "Az"
+      ],
+      "no_match": [
+        "az",
+        "x41x7a"
+      ]
+    },
+    {
+      "pattern": "\\u0041\\u00e9",
+      "size": 2,
+      "match": [
+        "A\u00e9"
+      ],
+      "no_match": [
+        "Ae"
+      ]
+    },
+    {
+      "pattern": "\\u{41}\\u{000041}\\u{1F600}\\u{1f600}",
+      "size": 4,
+      "match": [
+        "AA\ud83d\ude00\ud83d\ude00"
+      ],
+      "no_match": [
+        "AA",
+        "A\ud83d\ude00\ud83d\ude00"
+      ]
+    },
+    {
+      "pattern": "\\^\\$\\\\\\.\\*\\+\\?\\(\\)\\[\\]\\{\\}\\|\\/",
+      "note": "A backslash before each character that otherwise has a meaning, and before \"/\".",
+      "size": 15,
+      "match": [
+        "^$\\.*+?()[]{}|/"
+      ],
+      "no_match": [
+        "",
+        "^$\\\\.*+?()[]{}|/"
+      ]
+    },
+    {
+      "pattern": "a\\.b",
+      "size": 3,
+      "match": [
+        "a.b"
+      ],
+      "no_match": [
+        "axb",
+        "ab"
+      ]
+    },
+    {
+      "pattern": "[abc]",
+      "size": 1,
+      "match": [
+        "a",
+        "b",
+        "c"
+      ],
+      "no_match": [
+        "",
+        "d",
+        "ab",
+        "A"
+      ]
+    },
+    {
+      "pattern": "[^abc]",
+      "note": "A negated class takes line ends too.",
+      "size": 1,
+      "match": [
+        "d",
+        "A",
+        "\n",
+        "\ud83d\ude00"
+      ],
+      "no_match": [
+        "",
+        "a",
+        "c",
+        "dd"
+      ]
+    },
+    {
+      "pattern": "[a-cx-z]",
+      "size": 1,
+      "match": [
+        "a",
+        "b",
+        "c",
+        "x",
+        "z"
+      ],
+      "no_match": [
+        "d",
+        "w",
+        "-"
+      ]
+    },
+    {
+      "pattern": "[a-a]",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "b",
+        "-"
+      ]
+    },
+    {
+      "pattern": "[ -~]",
+      "note": "Printable ASCII.",
+      "size": 1,
+      "match": [
+        " ",
+        "A",
+        "~"
+      ],
+      "no_match": [
+        "\t",
+        "\u007f",
+        "\u00e9"
+      ]
+    },
+    {
+      "pattern": "[a-]",
+      "note": "A \"-\" in last place is itself.",
+      "size": 1,
+      "match": [
+        "a",
+        "-"
+      ],
+      "no_match": [
+        "b",
+        ""
+      ]
+    },
+    {
+      "pattern": "[-a]",
+      "note": "A \"-\" in first place is itself.",
+      "size": 1,
+      "match": [
+        "a",
+        "-"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "[^-]",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "-"
+      ]
+    },
+    {
+      "pattern": "[a-c-]",
+      "size": 1,
+      "match": [
+        "a",
+        "b",
+        "c",
+        "-"
+      ],
+      "no_match": [
+        "d"
+      ]
+    },
+    {
+      "pattern": "[--]",
+      "note": "First and last, both themselves.",
+      "size": 1,
+      "match": [
+        "-"
+      ],
+      "no_match": [
+        "",
+        "--",
+        "a"
+      ]
+    },
+    {
+      "pattern": "[a\\-z]",
+      "size": 1,
+      "match": [
+        "a",
+        "-",
+        "z"
+      ],
+      "no_match": [
+        "b",
+        "m"
+      ]
+    },
+    {
+      "pattern": "[\\--\\/]",
+      "note": "An escaped \"-\" may start or end a range: U+002D to U+002F.",
+      "size": 1,
+      "match": [
+        "-",
+        ".",
+        "/"
+      ],
+      "no_match": [
+        ",",
+        "0"
+      ]
+    },
+    {
+      "pattern": "[\\d\\s]",
+      "size": 1,
+      "match": [
+        "5",
+        " ",
+        "\u00a0"
+      ],
+      "no_match": [
+        "a",
+        ""
+      ]
+    },
+    {
+      "pattern": "[^\\d]",
+      "size": 1,
+      "match": [
+        "a",
+        "\u0663"
+      ],
+      "no_match": [
+        "5"
+      ]
+    },
+    {
+      "pattern": "[\\D]",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "5"
+      ]
+    },
+    {
+      "pattern": "[^\\D]",
+      "size": 1,
+      "match": [
+        "5"
+      ],
+      "no_match": [
+        "a",
+        "\u0663"
+      ]
+    },
+    {
+      "pattern": "[^\\d\\D]",
+      "note": "Every character is one or the other, so nothing is left.",
+      "size": 1,
+      "match": [],
+      "no_match": [
+        "",
+        "a",
+        "5",
+        "\n"
+      ]
+    },
+    {
+      "pattern": "[\\w.-]+",
+      "size": 2,
+      "match": [
+        "a.b-c_d",
+        "-"
+      ],
+      "no_match": [
+        "",
+        "a b",
+        "a/b"
+      ]
+    },
+    {
+      "pattern": "[\\w-]",
+      "note": "After \\w a \"-\" in last place is itself.",
+      "size": 1,
+      "match": [
+        "a",
+        "-",
+        "_"
+      ],
+      "no_match": [
+        "."
+      ]
+    },
+    {
+      "pattern": "[\\]]",
+      "size": 1,
+      "match": [
+        "]"
+      ],
+      "no_match": [
+        "[",
+        "\\"
+      ]
+    },
+    {
+      "pattern": "[\\[]",
+      "size": 1,
+      "match": [
+        "["
+      ],
+      "no_match": [
+        "]"
+      ]
+    },
+    {
+      "pattern": "[\\\\]",
+      "size": 1,
+      "match": [
+        "\\"
+      ],
+      "no_match": [
+        "/",
+        ""
+      ]
+    },
+    {
+      "pattern": "[\\^a]",
+      "size": 1,
+      "match": [
+        "^",
+        "a"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "[a^]",
+      "note": "A \"^\" that is not first is itself.",
+      "size": 1,
+      "match": [
+        "^",
+        "a"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "[^^]",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "^"
+      ]
+    },
+    {
+      "pattern": "[(){}|/?*+.$]",
+      "note": "Inside a class these are ordinary characters.",
+      "size": 1,
+      "match": [
+        "(",
+        ")",
+        "{",
+        "}",
+        "|",
+        "/",
+        "?",
+        "*",
+        "+",
+        ".",
+        "$"
+      ],
+      "no_match": [
+        "a",
+        "\\",
+        ""
+      ]
+    },
+    {
+      "pattern": "[a&&b]",
+      "note": "Two \"&\" in a class are two ordinary characters, not an operator.",
+      "size": 1,
+      "match": [
+        "a",
+        "&",
+        "b"
+      ],
+      "no_match": [
+        "",
+        "c"
+      ]
+    },
+    {
+      "pattern": "[\\x41-\\x5A]",
+      "size": 1,
+      "match": [
+        "A",
+        "M",
+        "Z"
+      ],
+      "no_match": [
+        "a",
+        "@",
+        "["
+      ]
+    },
+    {
+      "pattern": "[\\u0041-\\u005a]",
+      "size": 1,
+      "match": [
+        "A",
+        "Z"
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "[^\\u0000-\\u001F\\u007F-\\u009F]+",
+      "note": "From the schema: no control characters.",
+      "size": 2,
+      "match": [
+        "Save a list",
+        "caf\u00e9"
+      ],
+      "no_match": [
+        "",
+        "a\nb",
+        "a\u0085b",
+        "\u007f"
+      ]
+    },
+    {
+      "pattern": "[\\u{1F600}-\\u{1F64F}]",
+      "size": 1,
+      "match": [
+        "\ud83d\ude00",
+        "\ud83d\ude4f"
+      ],
+      "no_match": [
+        "\ud83d\ude50",
+        "a",
+        "\ud83d\ude00\ud83d\ude00"
+      ]
+    },
+    {
+      "pattern": "[\ud83d\ude00-\ud83d\ude02]",
+      "note": "A range between two characters above U+FFFF.",
+      "size": 1,
+      "match": [
+        "\ud83d\ude00",
+        "\ud83d\ude01",
+        "\ud83d\ude02"
+      ],
+      "no_match": [
+        "\ud83d\ude03",
+        "a"
+      ]
+    },
+    {
+      "pattern": "[^\ud83d\ude00]",
+      "size": 1,
+      "match": [
+        "a",
+        "\ud83d\ude01"
+      ],
+      "no_match": [
+        "\ud83d\ude00",
+        ""
+      ]
+    },
+    {
+      "pattern": "[\\n\\r\\t]",
+      "size": 1,
+      "match": [
+        "\n",
+        "\r",
+        "\t"
+      ],
+      "no_match": [
+        " ",
+        "n"
+      ]
+    },
+    {
+      "pattern": "[\u00e9]",
+      "size": 1,
+      "match": [
+        "\u00e9"
+      ],
+      "no_match": [
+        "e"
+      ]
+    },
+    {
+      "pattern": "(a)",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "",
+        "(a)"
+      ]
+    },
+    {
+      "pattern": "(?:a)",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "",
+        "?:a"
+      ]
+    },
+    {
+      "pattern": "((a)(?:b))",
+      "size": 2,
+      "match": [
+        "ab"
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "()",
+      "note": "An empty group matches the empty value.",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "(?:)",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        " "
+      ]
+    },
+    {
+      "pattern": "(a|b)c",
+      "size": 4,
+      "match": [
+        "ac",
+        "bc"
+      ],
+      "no_match": [
+        "c",
+        "abc"
+      ]
+    },
+    {
+      "pattern": "a||b",
+      "note": "An empty alternative matches the empty value.",
+      "size": 4,
+      "match": [
+        "",
+        "a",
+        "b"
+      ],
+      "no_match": [
+        "ab"
+      ]
+    },
+    {
+      "pattern": "(|a)b",
+      "size": 3,
+      "match": [
+        "b",
+        "ab"
+      ],
+      "no_match": [
+        "",
+        "a"
+      ]
+    },
+    {
+      "pattern": "a|",
+      "size": 2,
+      "match": [
+        "a",
+        ""
+      ],
+      "no_match": [
+        "|",
+        "aa"
+      ]
+    },
+    {
+      "pattern": "|a",
+      "size": 2,
+      "match": [
+        "a",
+        ""
+      ],
+      "no_match": [
+        "|a"
+      ]
+    },
+    {
+      "pattern": "(a|ab)(c|bcd)(d*)",
+      "size": 11,
+      "match": [
+        "ac",
+        "abc",
+        "abcd",
+        "abcdd",
+        "acddd"
+      ],
+      "no_match": [
+        "ab",
+        "abd"
+      ]
+    },
+    {
+      "pattern": "(?:ab|a)(?:bc|c)?",
+      "size": 9,
+      "match": [
+        "a",
+        "ab",
+        "ac",
+        "abc",
+        "abbc"
+      ],
+      "no_match": [
+        "abcc",
+        "b"
+      ]
+    },
+    {
+      "pattern": "(?:general|freight|ltl)",
+      "size": 19,
+      "match": [
+        "general",
+        "freight",
+        "ltl"
+      ],
+      "no_match": [
+        "General",
+        "generalfreight",
+        ""
+      ]
+    },
+    {
+      "pattern": "^",
+      "note": "Only the empty value.",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a",
+        "^"
+      ]
+    },
+    {
+      "pattern": "$",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a",
+        "$"
+      ]
+    },
+    {
+      "pattern": "^$",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "\n",
+        " "
+      ]
+    },
+    {
+      "pattern": "^a|b$",
+      "note": "The anchors change nothing: each alternative already has to be the whole value.",
+      "size": 3,
+      "match": [
+        "a",
+        "b"
+      ],
+      "no_match": [
+        "ab",
+        ""
+      ]
+    },
+    {
+      "pattern": "a|$",
+      "size": 2,
+      "match": [
+        "a",
+        ""
+      ],
+      "no_match": [
+        "a$"
+      ]
+    },
+    {
+      "pattern": "^\\^\\$$",
+      "note": "Escaped, they are characters.",
+      "size": 2,
+      "match": [
+        "^$"
+      ],
+      "no_match": [
+        ""
+      ]
+    },
+    {
+      "pattern": "a\\\\$",
+      "note": "An escaped backslash, then the end.",
+      "size": 2,
+      "match": [
+        "a\\"
+      ],
+      "no_match": [
+        "a\\$",
+        "a"
+      ]
+    },
+    {
+      "pattern": "a?",
+      "size": 2,
+      "match": [
+        "",
+        "a"
+      ],
+      "no_match": [
+        "aa",
+        "?"
+      ]
+    },
+    {
+      "pattern": "a*",
+      "size": 2,
+      "match": [
+        "",
+        "a",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "b",
+        "aab"
+      ]
+    },
+    {
+      "pattern": "a+",
+      "size": 2,
+      "match": [
+        "a",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "",
+        "ab"
+      ]
+    },
+    {
+      "pattern": "a{2}",
+      "size": 2,
+      "match": [
+        "aa"
+      ],
+      "no_match": [
+        "",
+        "a",
+        "aaa",
+        "a{2}"
+      ]
+    },
+    {
+      "pattern": "a{2,}",
+      "size": 3,
+      "match": [
+        "aa",
+        "aaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "",
+        "a"
+      ]
+    },
+    {
+      "pattern": "a{0,}",
+      "size": 2,
+      "match": [
+        "",
+        "a",
+        "aaa"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "a{1,3}",
+      "size": 5,
+      "match": [
+        "a",
+        "aa",
+        "aaa"
+      ],
+      "no_match": [
+        "",
+        "aaaa"
+      ]
+    },
+    {
+      "pattern": "a{0,2}",
+      "size": 4,
+      "match": [
+        "",
+        "a",
+        "aa"
+      ],
+      "no_match": [
+        "aaa"
+      ]
+    },
+    {
+      "pattern": "a{02}",
+      "note": "A count may have leading zeros.",
+      "size": 2,
+      "match": [
+        "aa"
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "a{1}",
+      "size": 1,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "",
+        "aa"
+      ]
+    },
+    {
+      "pattern": "(ab){2}",
+      "size": 4,
+      "match": [
+        "abab"
+      ],
+      "no_match": [
+        "ab",
+        "ababab"
+      ]
+    },
+    {
+      "pattern": "(a|b){2,3}",
+      "size": 10,
+      "match": [
+        "ab",
+        "ba",
+        "aab",
+        "bbb"
+      ],
+      "no_match": [
+        "a",
+        "abab"
+      ]
+    },
+    {
+      "pattern": "[ab]{2}c?",
+      "size": 4,
+      "match": [
+        "ab",
+        "bbc"
+      ],
+      "no_match": [
+        "abcc",
+        "a"
+      ]
+    },
+    {
+      "pattern": "x{1,2}y{2,}",
+      "size": 6,
+      "match": [
+        "xyy",
+        "xxyyy"
+      ],
+      "no_match": [
+        "xy",
+        "xxxyy"
+      ]
+    },
+    {
+      "pattern": "a?a?a?aaa",
+      "size": 9,
+      "match": [
+        "aaa",
+        "aaaa",
+        "aaaaaa"
+      ],
+      "no_match": [
+        "aa",
+        "aaaaaaa"
+      ]
+    },
+    {
+      "pattern": "(a*)*",
+      "size": 3,
+      "match": [
+        "",
+        "aaa"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "(?:a?)*b",
+      "size": 4,
+      "match": [
+        "b",
+        "aab"
+      ],
+      "no_match": [
+        "",
+        "aa"
+      ]
+    },
+    {
+      "pattern": "(a|a)*b",
+      "size": 5,
+      "backtracks": true,
+      "match": [
+        "b",
+        "aaab"
+      ],
+      "no_match": [
+        "ba",
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "(a+)+b",
+      "size": 4,
+      "backtracks": true,
+      "match": [
+        "ab",
+        "aaaab"
+      ],
+      "no_match": [
+        "b",
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "((a+))+b",
+      "size": 4,
+      "backtracks": true,
+      "match": [
+        "aaaab"
+      ],
+      "no_match": [
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "(?:(?:a+))+b",
+      "size": 4,
+      "backtracks": true,
+      "match": [
+        "ab"
+      ],
+      "no_match": [
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "(a+){6}b",
+      "size": 13,
+      "backtracks": true,
+      "match": [
+        "aaaaaab",
+        "aaaaaaaaab"
+      ],
+      "no_match": [
+        "aaaaab",
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "a*a*a*a*a*a*b",
+      "size": 13,
+      "backtracks": true,
+      "match": [
+        "b",
+        "aaaaaaaaab"
+      ],
+      "no_match": [
+        "ba",
+        "aaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "([a-z]+){1,}",
+      "size": 3,
+      "match": [
+        "abc"
+      ],
+      "no_match": [
+        "",
+        "ab1"
+      ]
+    },
+    {
+      "pattern": "(?:[a-z]+-)*[a-z]+",
+      "size": 6,
+      "match": [
+        "north",
+        "north-texas",
+        "a-b-c"
+      ],
+      "no_match": [
+        "",
+        "-a",
+        "a-",
+        "a--b"
+      ]
+    },
+    {
+      "pattern": "(?:a|){2,3}",
+      "size": 7,
+      "match": [
+        "",
+        "a",
+        "aa",
+        "aaa"
+      ],
+      "no_match": [
+        "aaaa"
+      ]
+    },
+    {
+      "pattern": "(?:a*){2}",
+      "size": 4,
+      "match": [
+        "",
+        "a",
+        "aaa"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "(?:a?){3}",
+      "size": 6,
+      "match": [
+        "",
+        "a",
+        "aaa"
+      ],
+      "no_match": [
+        "aaaa"
+      ]
+    },
+    {
+      "pattern": "()*",
+      "size": 1,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "(?:)+",
+      "size": 1,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "(?:){3}",
+      "size": 0,
+      "match": [
+        ""
+      ],
+      "no_match": [
+        "a"
+      ]
+    },
+    {
+      "pattern": "(?:){0,3}a",
+      "size": 4,
+      "match": [
+        "a"
+      ],
+      "no_match": [
+        "",
+        "aa"
+      ]
+    },
+    {
+      "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "note": "The longest pattern: 256 characters.",
+      "size": 256,
+      "match": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "note": "Length is counted in UTF-16 code units: 128 characters above U+FFFF are 256.",
+      "size": 128,
+      "match": [
+        "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      ],
+      "no_match": [
+        "\ud83d\ude00"
+      ]
+    },
+    {
+      "pattern": "[a-z]{1,1024}",
+      "note": "Size 2047. A value of 1,025 characters is over the value limit and matches nothing.",
+      "size": 2047,
+      "match": [
+        "a",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "(?:a?){1024}",
+      "note": "Size 2048, the largest.",
+      "size": 2048,
+      "match": [
+        "",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "no_match": [
+        "b"
+      ]
+    },
+    {
+      "pattern": "a{2048}",
+      "note": "Size 2048. It is accepted, and no value is long enough to match it.",
+      "size": 2048,
+      "match": [],
+      "no_match": [
+        "",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "pattern": "x*",
+      "note": "The value limit holds for every pattern: 1,024 characters may match, 1,025 never do.",
+      "size": 2,
+      "match": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "no_match": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ]
+    },
+    {
+      "pattern": "[^\\s]*",
+      "note": "The value limit is counted in UTF-16 code units: 512 characters above U+FFFF are 1,024, and 513 are over.",
+      "size": 2,
+      "match": [
+        "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      ],
+      "no_match": [
+        "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      ]
+    }
+  ],
+  "refuse": [
+    {
+      "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "why": "too_long",
+      "note": "257 characters."
+    },
+    {
+      "pattern": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00a",
+      "why": "too_long",
+      "note": "129 characters, 257 UTF-16 code units."
+    },
+    {
+      "pattern": "a{2049}",
+      "why": "too_large",
+      "note": "Size 2049."
+    },
+    {
+      "pattern": "(?:a?){1025}",
+      "why": "too_large",
+      "note": "Size 2050."
+    },
+    {
+      "pattern": "[a-z]{1,1025}",
+      "why": "too_large",
+      "note": "Size 2049."
+    },
+    {
+      "pattern": "a{1,2048}",
+      "why": "too_large",
+      "note": "Size 4095: each copy that may be skipped counts one more."
+    },
+    {
+      "pattern": "(?:a{1024}){3}",
+      "why": "too_large",
+      "note": "Size 3072."
+    },
+    {
+      "pattern": "(?:(?:a{50}){50}){50}",
+      "why": "too_large"
+    },
+    {
+      "pattern": "(?:a|b){683}",
+      "why": "too_large",
+      "note": "Size 2049: \"a|b\" is 3."
+    },
+    {
+      "pattern": "(?:){2049}",
+      "why": "too_large",
+      "note": "A count over 2048 is refused even when what it repeats is empty."
+    },
+    {
+      "pattern": "a{99999999999999999999}",
+      "why": "too_large"
+    },
+    {
+      "pattern": "a{3,99999999999999999999}",
+      "why": "too_large"
+    },
+    {
+      "pattern": "(?=a)a",
+      "why": "group",
+      "note": "Lookahead."
+    },
+    {
+      "pattern": "a(?!b)",
+      "why": "group",
+      "note": "Negative lookahead."
+    },
+    {
+      "pattern": "(?<=a)b",
+      "why": "group",
+      "note": "Lookbehind."
+    },
+    {
+      "pattern": "(?<!a)b",
+      "why": "group",
+      "note": "Negative lookbehind."
+    },
+    {
+      "pattern": "(?<name>a)",
+      "why": "group",
+      "note": "Named group."
+    },
+    {
+      "pattern": "(?i:a)",
+      "why": "group",
+      "note": "Flags."
+    },
+    {
+      "pattern": "(?i)a",
+      "why": "group"
+    },
+    {
+      "pattern": "(a)\\1",
+      "why": "backreference"
+    },
+    {
+      "pattern": "(?:a)\\2",
+      "why": "backreference"
+    },
+    {
+      "pattern": "(?<n>a)\\k<n>",
+      "why": "group"
+    },
+    {
+      "pattern": "a\\k<n>",
+      "why": "backreference"
+    },
+    {
+      "pattern": "a*?",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a+?",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a??",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a{2}?",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a{2,}?",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a{1,3}?b",
+      "why": "lazy_quantifier"
+    },
+    {
+      "pattern": "a^b",
+      "why": "anchor"
+    },
+    {
+      "pattern": "a$b",
+      "why": "anchor"
+    },
+    {
+      "pattern": "^^a",
+      "why": "anchor"
+    },
+    {
+      "pattern": "a$$",
+      "why": "anchor"
+    },
+    {
+      "pattern": "(^a)",
+      "why": "anchor"
+    },
+    {
+      "pattern": "(a$)",
+      "why": "anchor"
+    },
+    {
+      "pattern": "a|^b",
+      "why": "anchor"
+    },
+    {
+      "pattern": "a$|b",
+      "why": "anchor"
+    },
+    {
+      "pattern": "^a$|^b$",
+      "why": "anchor",
+      "note": "Write ^(?:a|b)$, or just a|b."
+    },
+    {
+      "pattern": "$a",
+      "why": "anchor"
+    },
+    {
+      "pattern": "\\b",
+      "why": "escape",
+      "note": "Word boundary."
+    },
+    {
+      "pattern": "a\\B",
+      "why": "escape"
+    },
+    {
+      "pattern": "[\\b]",
+      "why": "escape",
+      "note": "Backspace, in ECMAScript."
+    },
+    {
+      "pattern": "\\0",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\cA",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\f",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\v",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\p{L}",
+      "why": "escape",
+      "note": "Unicode property."
+    },
+    {
+      "pattern": "\\P{L}",
+      "why": "escape"
+    },
+    {
+      "pattern": "[\\p{L}]",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\e",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\a",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\_",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\ ",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\,",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\:",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\<",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\-",
+      "why": "escape",
+      "note": "An escape only inside a class."
+    },
+    {
+      "pattern": "\\uD83D\\uDE00",
+      "why": "escape",
+      "note": "A surrogate pair written as two escapes. Write \\u{1F600} or the character."
+    },
+    {
+      "pattern": "\\uD800",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u{DFFF}",
+      "why": "escape"
+    },
+    {
+      "pattern": "[\\uD800-\\uDFFF]",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u{110000}",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u{}",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u{41",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u{4g}",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u00",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\u004",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\x4",
+      "why": "escape"
+    },
+    {
+      "pattern": "\\x4g",
+      "why": "escape"
+    },
+    {
+      "pattern": "a\\",
+      "why": "escape",
+      "note": "A backslash with nothing after it."
+    },
+    {
+      "pattern": "[]",
+      "why": "class",
+      "note": "Empty class."
+    },
+    {
+      "pattern": "[^]",
+      "why": "class"
+    },
+    {
+      "pattern": "[]a]",
+      "why": "class"
+    },
+    {
+      "pattern": "[a-b-c]",
+      "why": "class",
+      "note": "A \"-\" in the middle that makes no range."
+    },
+    {
+      "pattern": "[--a]",
+      "why": "class"
+    },
+    {
+      "pattern": "[a--]",
+      "why": "class"
+    },
+    {
+      "pattern": "[+--]",
+      "why": "class"
+    },
+    {
+      "pattern": "[---]",
+      "why": "class"
+    },
+    {
+      "pattern": "[\\d-a]",
+      "why": "class"
+    },
+    {
+      "pattern": "[a-\\d]",
+      "why": "class"
+    },
+    {
+      "pattern": "[\\w-\\d]",
+      "why": "class"
+    },
+    {
+      "pattern": "[z-a]",
+      "why": "class",
+      "note": "Out of order."
+    },
+    {
+      "pattern": "[[]",
+      "why": "class",
+      "note": "Write [\\[]."
+    },
+    {
+      "pattern": "[[:alpha:]]",
+      "why": "class"
+    },
+    {
+      "pattern": "[a[b]]",
+      "why": "class"
+    },
+    {
+      "pattern": "[a",
+      "why": "class"
+    },
+    {
+      "pattern": "[a-",
+      "why": "class"
+    },
+    {
+      "pattern": "[",
+      "why": "class"
+    },
+    {
+      "pattern": "[^",
+      "why": "class"
+    },
+    {
+      "pattern": "*",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "+a",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "?",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a**",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a*+",
+      "why": "quantifier",
+      "note": "Possessive, in other engines."
+    },
+    {
+      "pattern": "a++",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{2}{3}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "^*",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "(*)",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a|*",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "{2}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{,2}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{2,1}",
+      "why": "quantifier",
+      "note": "Out of order."
+    },
+    {
+      "pattern": "a{2",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{2,x}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{x}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{ 2}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{2, 3}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "a{0}",
+      "why": "quantifier",
+      "note": "Repeated zero times."
+    },
+    {
+      "pattern": "a{0,0}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "(?:ab){00}",
+      "why": "quantifier"
+    },
+    {
+      "pattern": "(",
+      "why": "syntax"
+    },
+    {
+      "pattern": ")",
+      "why": "syntax"
+    },
+    {
+      "pattern": "(a",
+      "why": "syntax"
+    },
+    {
+      "pattern": "a)",
+      "why": "syntax"
+    },
+    {
+      "pattern": "a)|(?:b",
+      "why": "syntax",
+      "note": "Would close the group a naive verifier wraps the pattern in."
+    },
+    {
+      "pattern": "(?:a",
+      "why": "syntax"
+    },
+    {
+      "pattern": "]",
+      "why": "syntax"
+    },
+    {
+      "pattern": "a]",
+      "why": "syntax"
+    },
+    {
+      "pattern": "}",
+      "why": "syntax"
+    },
+    {
+      "pattern": "a}",
+      "why": "syntax"
+    }
+  ]
+}

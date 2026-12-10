@@ -1,0 +1,78 @@
+{
+ "kind": "read",
+ "form": "code",
+ "questions": [
+  {
+   "kind": "lookup",
+   "type": "number",
+   "q": "What is the fleet size of Red River Distribution 42?",
+   "a": "50"
+  },
+  {
+   "kind": "lookup",
+   "type": "text",
+   "q": "Who is the contact at Caprock Carriers 47?",
+   "a": "Riley Park"
+  },
+  {
+   "kind": "lookup",
+   "type": "text",
+   "q": "Which company has a fleet size of exactly 13?",
+   "a": "Prairie Carriers 11"
+  },
+  {
+   "kind": "lookup",
+   "type": "text",
+   "q": "What do the notes say for Lone Oak Express 31?",
+   "a": "Smith & Sons (Texas)"
+  },
+  {
+   "kind": "lookup",
+   "type": "text",
+   "q": "In which city and state is Caprock Haulers 5? Answer as City, ST.",
+   "a": "Tulsa, OK"
+  },
+  {
+   "kind": "two conditions",
+   "type": "text",
+   "q": "Which company is in Wichita and has a contact with the title Dispatch Manager?",
+   "a": "High Plains Distribution 39"
+  },
+  {
+   "kind": "two conditions",
+   "type": "number",
+   "q": "What is the fleet size of the company in Amarillo whose contact is Casey Nguyen?",
+   "a": "398"
+  },
+  {
+   "kind": "count",
+   "type": "number",
+   "q": "How many rows are in the state TX?",
+   "a": "40"
+  },
+  {
+   "kind": "count",
+   "type": "number",
+   "q": "How many rows have the title Fleet Manager?",
+   "a": "8"
+  },
+  {
+   "kind": "count",
+   "type": "number",
+   "q": "How many rows have a fleet size above 300?",
+   "a": "19"
+  },
+  {
+   "kind": "maximum",
+   "type": "text",
+   "q": "Which company has the largest fleet size?",
+   "a": "Caprock Supply 46"
+  },
+  {
+   "kind": "which rows",
+   "type": "list",
+   "q": "Which rows are in El Paso? Give the number at the end of each company name, smallest first, separated by commas.",
+   "a": "8, 9, 29, 56, 60"
+  }
+ ]
+}

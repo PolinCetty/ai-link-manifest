@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: an ad in a link</title>
+<link rel="stylesheet" href="/lab.css">
+<style>
+  .ad { max-width: 600px; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; }
+  .ad #art svg { display: block; width: 100%; height: auto; }
+  .ad .copy { padding: 16px 20px 20px; }
+  .ad h2 { margin: 0 0 6px; font-size: 1.5rem; }
+  .ad p { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab</p>
+  <h1>An ad in a link</h1>
+  <p class="lede">Picture, copy and a jingle, all written by an assistant as text inside one link, put together here in your browser.</p>
+  <article class="ad" id="ad" hidden>
+    <div id="art"></div>
+    <div class="copy"><h2 id="headline"></h2><p id="body"></p><button id="play" type="button" hidden>Play the jingle</button></div>
+  </article>
+  <dl class="stats" id="stats"></dl>
+  <section id="howto" hidden>
+    <h2>Try it</h2>
+    <p>Paste this prompt into an assistant, then press the link it writes.</p>
+    <label>Product <input id="subject" value="a neighbourhood coffee shop called Ember Beans"></label>
+    <textarea id="prompt" rows="20" readonly></textarea>
+  </section>
+</main>
+<script type="module">
+import { parseDrawing, toSvg } from '/draw.js';
+import { parseMusic, renderMusic } from '/play.js';
+import { adInstructions, readText } from '/ad.js';
+const $ = (id) => document.getElementById(id);
+const fields = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map((p) => { const i = p.indexOf('='); return [p.slice(0, i), p.slice(i + 1)]; }));
+const dec = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
+if (!fields.g && !fields.h) {
+  $('howto').hidden = false;
+  const render = () => { $('prompt').value = adInstructions(`${location.origin}/ad`, $('subject').value); };
+  $('subject').addEventListener('input', render);
+  render();
+} else {
+  $('ad').hidden = false;
+  const drawing = parseDrawing(dec(fields.g));
+  $('art').innerHTML = toSvg(drawing.shapes, 600, drawing.finish);
+  $('headline').textContent = readText(fields.h, 80);
+  $('body').textContent = readText(fields.b, 240);
+  const music = fields.m ? parseMusic(dec(fields.m)) : null;
+  let buffer; let ctx;
+  if (music && music.notes) {
+    buffer = await renderMusic(music);
+    $('play').hidden = false;
+    $('play').addEventListener('click', () => { ctx ||= new AudioContext(); const s = ctx.createBufferSource(); s.buffer = buffer; s.connect(ctx.destination); s.start(); });
+  }
+  const problems = [...drawing.problems.map((p) => `picture: ${p}`), ...(music ? music.problems.map((p) => `music: ${p}`) : [])];
+  const rows = [['Shapes', drawing.shapes.length], ['Notes', music ? music.notes : 0], ['Problems', problems.length ? problems.join('; ') : 'none'], ['Link length', `${location.href.length.toLocaleString()} characters`]];
+  $('stats').innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join('');
+  [...$('stats').querySelectorAll('dd')].forEach((dd, i) => { dd.textContent = String(rows[i][1]); });
+  window.__ad = { shapes: drawing.shapes.length, notes: music ? music.notes : 0, seconds: music ? music.seconds : 0, problems, headline: $('headline').textContent.length, body: $('body').textContent.length, urlLength: location.href.length };
+  fetch('/api/log', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'ad', shapes: drawing.shapes.length, notes: music ? music.notes : 0, problems: problems.length, urlLength: location.href.length }) }).catch(() => {});
+}
+</script>
+</body>
+</html>

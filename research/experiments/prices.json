@@ -1,0 +1,29 @@
+{
+  "read": "2026-12-09",
+  "how": "Each page was read once through a web fetch tool on 9 Dec 2026. US dollars, list price, standard tier, no batch or cache discount. Check the page before relying on a figure.",
+  "text": [
+    { "vendor": "Anthropic", "size": "small", "model": "Claude Haiku 5.5", "inPerM": 0.1, "outPerM": 0.5, "note": "Price for prompts up to 100,000 tokens. Above that the page lists $0.50 in and $2.50 out.", "page": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "vendor": "Anthropic", "size": "large", "model": "Claude Fable 5.2", "inPerM": 8, "outPerM": 40, "note": "The first row of the page's model table. Older models of the same family are listed at higher prices.", "page": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "vendor": "OpenAI", "size": "small", "model": "gpt-6-luna", "inPerM": 0.1, "outPerM": 0.5, "note": "Short-context price. The lowest-priced model in the page's flagship table; the page does not call any model small.", "page": "https://developers.openai.com/api/docs/pricing" },
+    { "vendor": "OpenAI", "size": "large", "model": "gpt-6.2-astra", "inPerM": 8, "outPerM": 40, "note": "Short-context price. The first row of the page's flagship table.", "page": "https://developers.openai.com/api/docs/pricing" },
+    { "vendor": "Google", "size": "small", "model": "Gemini 3.5 Flash-Lite", "inPerM": 0.3, "outPerM": 2.5, "note": "Paid tier, standard. The newest model the page describes as cost-efficient.", "page": "https://aistudio.google.com/docs/pricing" },
+    { "vendor": "Google", "size": "large", "model": "Gemini 4 Carbon", "inPerM": 4, "outPerM": 20, "note": "Paid tier, standard. The page describes it as its most capable reasoning model.", "page": "https://aistudio.google.com/docs/pricing" }
+  ],
+  "images": [
+    { "vendor": "OpenAI", "model": "GPT-Image-2", "what": "low quality, 1024 x 1024", "perImage": 0.006, "page": "https://developers.openai.com/api/docs/guides/image-generation" },
+    { "vendor": "OpenAI", "model": "GPT-Image-2", "what": "medium quality, 1024 x 1024", "perImage": 0.053, "page": "https://developers.openai.com/api/docs/guides/image-generation" },
+    { "vendor": "OpenAI", "model": "GPT-Image-2", "what": "high quality, 1024 x 1024", "perImage": 0.211, "page": "https://developers.openai.com/api/docs/guides/image-generation" },
+    { "vendor": "Google", "model": "Gemini Nano Banana 3", "what": "one 1K image", "perImage": 0.0336, "page": "https://aistudio.google.com/docs/pricing" },
+    { "vendor": "Google", "model": "Gemini 3 Pro Image", "what": "one 1K or 2K image", "perImage": 0.134, "page": "https://aistudio.google.com/docs/pricing" }
+  ],
+  "notes": [
+    "Anthropic: the pricing page lists no model that generates images. We found no price for one there, so there is no Anthropic row for pictures.",
+    "https://www.anthropic.com/pricing redirected to https://claude.com/pricing, which showed plan prices and no token prices in the text that was read. The token prices are from the documentation page.",
+    "https://openai.com/api/pricing/ showed plan prices and no token prices in the text that was read. The token prices are from the developer documentation page, reached from https://platform.openai.com/docs/pricing by redirect.",
+    "https://ai.google.dev/gemini-api/docs/pricing redirected to https://aistudio.google.com/docs/pricing.",
+    "OpenAI's pricing page gives image output per token ($30.00 per million image tokens for gpt-image-2) and no price per picture. The per-picture figures are from its image generation guide, which lists them for GPT-Image-2 and not for the newer image models.",
+    "Google's page lists two prices for Gemini 3.8 Flash by date; it is not used here.",
+    "Anthropic's page says that models from Claude 4.7 on use a newer tokenizer that produces about 30% more tokens for the same text, and that the exact increase depends on the content. Both proxies used here are older than that, so the Claude figures are likely to be low. We did not measure by how much.",
+    "The three pages also list lower prices for batch work and for repeated prompt text held in a cache. None of those discounts is applied here."
+  ]
+}

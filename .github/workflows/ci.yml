@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on Node 24
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # No dependencies to install: Node runs the TypeScript directly. The tests
+      # include every test vector and a check that the generated vectors are current.
+      - name: Unit tests, schema tests and test vectors
+        working-directory: verifier
+        run: npm test

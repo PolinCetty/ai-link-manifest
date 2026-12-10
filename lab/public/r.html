@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link lab: receiver</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">AI Link Lab · receiver</p>
+  <h1 id="verdict">Reading the link…</h1>
+  <p id="summary" class="lede"></p>
+  <dl id="stats" class="stats"></dl>
+  <h2>Repairs and problems</h2>
+  <ul id="notes"></ul>
+  <h2>Cells that did not match</h2>
+  <p class="muted">The first 15, sent value on the left, received on the right. All data here is invented.</p>
+  <table id="diff"><thead><tr><th>Row</th><th>Column</th><th>Sent</th><th>Received</th></tr></thead><tbody></tbody></table>
+  <p class="muted">Only counts leave this page (no cell values, no fragment): run label, sizes, accuracy, repair and problem codes, and the referrer.</p>
+</main>
+<script type="module">
+import { decodeFragment } from '/codec.js';
+import { makeTable, score } from '/lab.js';
+import { readPart, partsStatus, countAcrossParts } from '/parts.js';
+
+const q = new URLSearchParams(location.search);
+const num = (k, d) => { const v = Number(q.get(k)); return Number.isFinite(v) && v > 0 ? Math.floor(v) : d; };
+const params = { seed: num('s', 1), rows: num('r', 10), cols: num('c', 6), trick: Number(q.get('t') ?? 1) };
+const table = makeTable(params);
+const hash = location.hash;
+const started = performance.now();
+// One table may come as several links (ENCODING.md 4.4). The marker is taken off first;
+// each part is scored against the rows that part should carry.
+const part = readPart(hash);
+const perLink = num('pg', 0);
+const res = decodeFragment(part.fragment, { columns: table.header.length, expectCount: true });
+const decodeMs = performance.now() - started;
+const expected = part.part && perLink ? table.rows.slice((part.part.index - 1) * perLink, part.part.index * perLink) : table.rows;
+const sc = score(expected, res.rows);
+if (part.problem) res.problems.push({ code: part.problem, detail: 'the part marker could not be used, so this was read as a single link' });
+
+// What this browser has seen of the same table: the invented rows of each part, kept in this browser only.
+const seenKey = `lab-parts:${location.search}`;
+let seen = {};
+if (part.part) {
+  try { seen = JSON.parse(localStorage.getItem(seenKey) ?? '{}') ?? {}; } catch { seen = {}; }
+  seen[part.part.index] = { total: part.part.total, rows: res.rows, declared: res.declaredCount };
+  try { localStorage.setItem(seenKey, JSON.stringify(seen)); } catch { /* private mode: this part still shows */ }
+}
+const have = Object.entries(seen).map(([index, v]) => ({ index: Number(index), total: Number(v.total) }));
+const status = partsStatus(have);
+
+const pct = (x) => `${(x * 100).toFixed(1)}%`;
+const perfect = res.ok && sc.cellAccuracy === 1 && sc.rowsRead === sc.rowsExpected;
+const label = part.part ? `Part ${part.part.index} of ${part.part.total}: ` : '';
+const verdict = !hash ? 'No data arrived' : label + (perfect ? (res.repairs.length ? 'Everything arrived, after repairs' : 'Everything arrived intact') : `${pct(sc.cellAccuracy)} of cells arrived intact`);
+document.getElementById('verdict').textContent = verdict;
+document.getElementById('summary').textContent = hash
+  ? `${sc.rowsRead} of ${sc.rowsExpected} rows read, ${sc.exact} of ${sc.cells} cells exact. End marker: ${res.complete === true ? 'present and matching' : res.complete === false ? 'missing or wrong' : 'not judged'}.`
+  : 'The link had no fragment. Either it was cut before the "#", or the app that opened it dropped it.';
+if (part.part) {
+  let line;
+  if (status.totalsDisagree) line = 'The parts seen in this browser do not agree on how many there are.';
+  else if (!status.complete) line = `Still missing in this browser: part ${status.missing.join(', ')}. What has arrived is kept; open the other links to finish.`;
+  else {
+    // Every part is in: judge the whole table, so a cut made a row early or late does not count against it.
+    const ordered = Object.keys(seen).map(Number).sort((a, b) => a - b).map((k) => seen[k]);
+    const whole = score(table.rows, ordered.flatMap((v) => (Array.isArray(v.rows) ? v.rows : [])));
+    const count = countAcrossParts(ordered.map((v) => ({ rowsRead: Array.isArray(v.rows) ? v.rows.length : 0, declared: typeof v.declared === 'number' ? v.declared : null })));
+    line = `All ${status.total} parts have arrived in this browser: ${whole.exact} of ${whole.cells} cells exact across the whole table. Row counts across the set ${count.agrees ? 'agree' : 'do not agree'}${count.offParts.length && count.agrees ? ` (${count.offParts.length} parts were cut a row early or late, with no row lost)` : ''}.`;
+  }
+  document.getElementById('summary').textContent += ` ${line}`;
+}
+
+const stats = {
+  'Run': q.get('run') || '(none)',
+  'Seed / rows / cols / trick': `${params.seed} / ${params.rows} / ${params.cols} / ${params.trick}`,
+  'Full URL length': location.href.length.toLocaleString() + ' chars',
+  'Fragment length': hash.length.toLocaleString() + ' chars',
+  'Rows read / expected': `${sc.rowsRead} / ${sc.rowsExpected}`,
+  'Rows exact': sc.rowsExact,
+  'Cell accuracy': pct(sc.cellAccuracy),
+  'Declared count (n)': res.declaredCount ?? 'none',
+  'Part': part.part ? `${part.part.index} of ${part.part.total}${perLink ? `, ${perLink} rows a link` : ''}` : 'single link',
+  'Decode time': decodeMs.toFixed(1) + ' ms',
+  'Referrer': document.referrer || '(none)',
+};
+const dl = document.getElementById('stats');
+for (const [k, v] of Object.entries(stats)) {
+  const dt = document.createElement('dt'); dt.textContent = k;
+  const dd = document.createElement('dd'); dd.textContent = String(v);
+  dl.append(dt, dd);
+}
+const ul = document.getElementById('notes');
+for (const r of res.repairs) { const li = document.createElement('li'); li.textContent = `Repaired: ${r.code} (${r.detail})`; ul.append(li); }
+for (const p of res.problems) { const li = document.createElement('li'); li.textContent = `Problem: ${p.code}${p.row !== undefined ? ` at row ${p.row + 1}` : ''} (${p.detail})`; ul.append(li); }
+if (!ul.children.length) { const li = document.createElement('li'); li.textContent = 'None.'; ul.append(li); }
+
+const tbody = document.querySelector('#diff tbody');
+let shown = 0;
+outer: for (let i = 0; i < expected.length; i++) {
+  for (let j = 0; j < table.header.length; j++) {
+    const want = expected[i][j].replaceAll('|', '/');
+    const have = res.rows[i]?.[j] ?? '(missing)';
+    if (want.trim() === String(have).trim()) continue;
+    const tr = document.createElement('tr');
+    for (const v of [i + 1, table.header[j], want, have]) { const td = document.createElement('td'); td.textContent = String(v); tr.append(td); }
+    tbody.append(tr);
+    if (++shown >= 15) break outer;
+  }
+}
+if (!shown) tbody.innerHTML = '<tr><td colspan="4">None.</td></tr>';
+
+// Going from one part's link to the next in the same tab changes only the fragment, and a
+// fragment change does not load the page again. Read the new link from scratch.
+addEventListener('hashchange', () => location.reload());
+
+window.__lab = { params, verdict, score: sc, repairs: res.repairs.map((r) => r.code), problems: res.problems.map((p) => p.code), complete: res.complete, urlLength: location.href.length, fragmentLength: hash.length, decodeMs };
+fetch('/api/log', {
+  method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ kind: 'arrival', run: q.get('run') || '', ...params, urlLength: location.href.length, fragmentLength: hash.length, ...sc, repairs: window.__lab.repairs, problems: window.__lab.problems, complete: res.complete, referrer: document.referrer.slice(0, 200), decodeMs: Math.round(decodeMs) }),
+}).catch(() => {});
+</script>
+</body>
+</html>

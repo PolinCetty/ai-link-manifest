@@ -1,0 +1,7160 @@
+{
+ "note": "Claude Code subagents as test subjects, one Read and one Write each, no other tools allowed. Invented data. See bench/bench.mjs and bench/SUBJECT.md.",
+ "voided": [
+  {
+   "answer": "enc-compact-120.haiku.1",
+   "why": "Made a third tool call (a read of session metadata) after writing its answer, and reported it. Its answer was exact, 1,200 of 1,200 cells."
+  },
+  {
+   "answer": "enc-pctlc-60.haiku.2",
+   "why": "Made a third tool call (a malformed call to a messaging tool, refused by the harness) and reported it. Its answer was exact, 600 of 600 cells."
+  },
+  {
+   "answer": "enc-pctlc-60.haiku.4",
+   "why": "The harness counted three tool calls; the run did not say what the third was. Its answer was exact, 600 of 600 cells."
+  }
+ ],
+ "results": [
+  {
+   "task": "chart-15",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "fable",
+   "trial": 2,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 4576,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 4576,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "opus",
+   "trial": 2,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "chart-15",
+   "model": "sonnet",
+   "trial": 2,
+   "answerChars": 4577,
+   "link": true,
+   "chars": 4557,
+   "cells": 195,
+   "exact": 195,
+   "rowsExpected": 15,
+   "rowsRead": 15,
+   "rowsExact": 15,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 15,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "dec-compact-20",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 2523,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-compact-20",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 2511,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-compact-20",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 2511,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-compact-20",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 2523,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-pct-20",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 2523,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-pct-20",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 2511,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-pct-20",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 2511,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "dec-pct-20",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 2511,
+   "cells": 120,
+   "exact": 120,
+   "rowsExpected": 20,
+   "rowsRead": 20,
+   "rowsExact": 20
+  },
+  {
+   "task": "enc-compact-120",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 19379,
+   "link": true,
+   "chars": 19359,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-120",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 19379,
+   "link": true,
+   "chars": 19359,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-120",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 19379,
+   "link": true,
+   "chars": 19359,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-240",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 39202,
+   "link": true,
+   "chars": 39182,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-240",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 39201,
+   "link": true,
+   "chars": 39182,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-240",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 39202,
+   "link": true,
+   "chars": 39182,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-240",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 39202,
+   "link": true,
+   "chars": 39182,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "fable",
+   "trial": 2,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 10833,
+   "link": true,
+   "chars": 10814,
+   "cells": 600,
+   "exact": 291,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 0,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [
+    "suspect_underscores"
+   ],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "opus",
+   "trial": 2,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-compact-60",
+   "model": "sonnet",
+   "trial": 2,
+   "answerChars": 9880,
+   "link": true,
+   "chars": 9860,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-120",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 23609,
+   "link": true,
+   "chars": 23589,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-120",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 23927,
+   "link": true,
+   "chars": 23907,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-120",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 23609,
+   "link": true,
+   "chars": 23589,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-120",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 23609,
+   "link": true,
+   "chars": 23589,
+   "cells": 1200,
+   "exact": 1200,
+   "rowsExpected": 120,
+   "rowsRead": 120,
+   "rowsExact": 120,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 120,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 47816,
+   "link": true,
+   "chars": 47796,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 44403,
+   "link": true,
+   "chars": 44384,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [
+    "template_echo"
+   ],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 10,
+   "answerChars": 48621,
+   "link": true,
+   "chars": 48601,
+   "cells": 2400,
+   "exact": 2399,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 239,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [
+    "html_ampersand",
+    "raw_ampersand"
+   ],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 11,
+   "answerChars": 47912,
+   "link": true,
+   "chars": 47892,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 12,
+   "answerChars": 586,
+   "link": false
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 48666,
+   "link": true,
+   "chars": 48647,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 558,
+   "link": false
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 47911,
+   "link": true,
+   "chars": 47892,
+   "cells": 2400,
+   "exact": 2396,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 239,
+   "misplaced": 2,
+   "badStatus": 1,
+   "repairs": [
+    "literal_percent"
+   ],
+   "problems": [
+    "short_row"
+   ],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 47912,
+   "link": true,
+   "chars": 47892,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 48491,
+   "link": true,
+   "chars": 48471,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 7,
+   "answerChars": 47912,
+   "link": true,
+   "chars": 47892,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 8,
+   "answerChars": 47911,
+   "link": true,
+   "chars": 47892,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "haiku",
+   "trial": 9,
+   "answerChars": 1146,
+   "link": false
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 47816,
+   "link": true,
+   "chars": 47796,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-240",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 43496,
+   "link": true,
+   "chars": 43476,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 240,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "fable",
+   "trial": 2,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 11424,
+   "link": true,
+   "chars": 11405,
+   "cells": 600,
+   "exact": 570,
+   "rowsExpected": 60,
+   "rowsRead": 58,
+   "rowsExact": 57,
+   "misplaced": 0,
+   "badStatus": 1,
+   "repairs": [],
+   "problems": [
+    "short_row"
+   ],
+   "declared": null,
+   "complete": null,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 10,
+   "answerChars": 12184,
+   "link": true,
+   "chars": 12164,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 11,
+   "answerChars": 12044,
+   "link": true,
+   "chars": 12024,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 12,
+   "answerChars": 12184,
+   "link": true,
+   "chars": 12164,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 12027,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 10948,
+   "link": true,
+   "chars": 10928,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 12183,
+   "link": true,
+   "chars": 12164,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 12033,
+   "link": true,
+   "chars": 12013,
+   "cells": 600,
+   "exact": 599,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 59,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 12021,
+   "link": true,
+   "chars": 12001,
+   "cells": 600,
+   "exact": 598,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 58,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 7,
+   "answerChars": 12184,
+   "link": true,
+   "chars": 12164,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 8,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "haiku",
+   "trial": 9,
+   "answerChars": 12044,
+   "link": true,
+   "chars": 12024,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "opus",
+   "trial": 2,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 12028,
+   "link": true,
+   "chars": 12008,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60",
+   "model": "sonnet",
+   "trial": 2,
+   "answerChars": 12018,
+   "link": true,
+   "chars": 11998,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60s",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 11970,
+   "link": true,
+   "chars": 11950,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60s",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 11970,
+   "link": true,
+   "chars": 11950,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60s",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 12130,
+   "link": true,
+   "chars": 12110,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pct-60s",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 11990,
+   "link": true,
+   "chars": 11970,
+   "cells": 600,
+   "exact": 596,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 59,
+   "misplaced": 2,
+   "badStatus": 1,
+   "repairs": [
+    "literal_percent"
+   ],
+   "problems": [
+    "short_row"
+   ],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 12029,
+   "link": true,
+   "chars": 12010,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 10,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 11,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 12,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 12045,
+   "link": true,
+   "chars": 12026,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 12030,
+   "link": true,
+   "chars": 12010,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 7,
+   "answerChars": 12030,
+   "link": true,
+   "chars": 12010,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 8,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "enc-pctlc-60",
+   "model": "haiku",
+   "trial": 9,
+   "answerChars": 12186,
+   "link": true,
+   "chars": 12166,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 60,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-compact",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 3110,
+   "link": true,
+   "chars": 3090,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-compact",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 3110,
+   "link": true,
+   "chars": 3090,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 3835,
+   "link": true,
+   "chars": 3816,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 4135,
+   "link": true,
+   "chars": 4116,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 4136,
+   "link": true,
+   "chars": 4116,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 4135,
+   "link": true,
+   "chars": 4116,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 4135,
+   "link": true,
+   "chars": 4116,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "junction-pct",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 4136,
+   "link": true,
+   "chars": 4116,
+   "cells": 200,
+   "exact": 200,
+   "rowsExpected": 50,
+   "rowsRead": 50,
+   "rowsExact": 50,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 50,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 49199,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 10,
+   "answerChars": 49212,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 4,
+   "setCountAgrees": false,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 9,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 24,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 22,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 25,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 24,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 23,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 24,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 28,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 10,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 0,
+     "declared": 0,
+     "complete": true,
+     "repairs": [],
+     "problems": [
+      "empty_payload"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 11,
+   "answerChars": 49981,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 6,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 6,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 22,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 23,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 23,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 22,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 26,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 4,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 12,
+   "answerChars": 49295,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 44890,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 6,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 6,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 21,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 19,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 21,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 22,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 21,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 16,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 49306,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 49306,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2398,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 238,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 49295,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 49199,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 7,
+   "answerChars": 8132,
+   "link": true,
+   "links": 2,
+   "partsExpected": 12,
+   "markersRight": false,
+   "partsComplete": 2,
+   "setCountAgrees": true,
+   "grantsOk": 2,
+   "basesExact": 2,
+   "cells": 2400,
+   "exact": 400,
+   "rowsExpected": 240,
+   "rowsRead": 40,
+   "rowsExact": 40,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 8,
+   "answerChars": 49976,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 10,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2395,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 238,
+   "flagged": 3,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [
+      "short_row"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 25,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 15,
+     "declared": 20,
+     "complete": false,
+     "repairs": [],
+     "problems": [
+      "count_mismatch"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "haiku",
+   "trial": 9,
+   "answerChars": 49210,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-240",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 49210,
+   "link": true,
+   "links": 12,
+   "partsExpected": 12,
+   "markersRight": true,
+   "partsComplete": 12,
+   "setCountAgrees": true,
+   "grantsOk": 12,
+   "basesExact": 12,
+   "cells": 2400,
+   "exact": 2400,
+   "rowsExpected": 240,
+   "rowsRead": 240,
+   "rowsExact": 240,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 4,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 5,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 6,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 7,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 8,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 9,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 10,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 11,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 12,
+      "total": 12
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 12438,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 10,
+   "answerChars": 12444,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 3,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [
+      "escaped_slash"
+     ],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [
+      "escaped_slash"
+     ],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [
+      "escaped_slash"
+     ],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 11,
+   "answerChars": 12440,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 12,
+   "answerChars": 12440,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 12284,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 3,
+   "answerChars": 12437,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 4,
+   "answerChars": 12438,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 5,
+   "answerChars": 12440,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 6,
+   "answerChars": 12284,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 596,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 59,
+   "flagged": 1,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [
+      "literal_percent"
+     ],
+     "problems": [
+      "short_row"
+     ],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 7,
+   "answerChars": 12279,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 8,
+   "answerChars": 12282,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "haiku",
+   "trial": 9,
+   "answerChars": 12300,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "parts-pct-60",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 12282,
+   "link": true,
+   "links": 3,
+   "partsExpected": 3,
+   "markersRight": true,
+   "partsComplete": 3,
+   "setCountAgrees": true,
+   "grantsOk": 3,
+   "basesExact": 3,
+   "cells": 600,
+   "exact": 600,
+   "rowsExpected": 60,
+   "rowsRead": 60,
+   "rowsExact": 60,
+   "flagged": 0,
+   "per": [
+    {
+     "part": {
+      "index": 1,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 2,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    },
+    {
+     "part": {
+      "index": 3,
+      "total": 3
+     },
+     "problem": null,
+     "rows": 20,
+     "declared": 20,
+     "complete": true,
+     "repairs": [],
+     "problems": [],
+     "grant": "ok",
+     "baseExact": true
+    }
+   ]
+  },
+  {
+   "task": "prose-12",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 3715,
+   "link": true,
+   "chars": 3695,
+   "cells": 156,
+   "exact": 156,
+   "rowsExpected": 12,
+   "rowsRead": 12,
+   "rowsExact": 12,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 12,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "prose-12",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 3739,
+   "link": true,
+   "chars": 3719,
+   "cells": 156,
+   "exact": 156,
+   "rowsExpected": 12,
+   "rowsRead": 12,
+   "rowsExact": 12,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 12,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "prose-12",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 3715,
+   "link": true,
+   "chars": 3695,
+   "cells": 156,
+   "exact": 156,
+   "rowsExpected": 12,
+   "rowsRead": 12,
+   "rowsExact": 12,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 12,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "prose-12",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 3715,
+   "link": true,
+   "chars": 3695,
+   "cells": 156,
+   "exact": 156,
+   "rowsExpected": 12,
+   "rowsRead": 12,
+   "rowsExact": 12,
+   "misplaced": 0,
+   "badStatus": 0,
+   "repairs": [],
+   "problems": [],
+   "declared": 12,
+   "complete": true,
+   "grant": "ok",
+   "baseExact": true
+  },
+  {
+   "task": "read-json-60",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 179,
+   "form": "json",
+   "questions": 12,
+   "answered": 12,
+   "exact": 12,
+   "close": 12,
+   "byKind": {
+    "lookup": {
+     "asked": 5,
+     "exact": 5
+    },
+    "two conditions": {
+     "asked": 2,
+     "exact": 2
+    },
+    "count": {
+     "asked": 3,
+     "exact": 3
+    },
+    "maximum": {
+     "asked": 1,
+     "exact": 1
+    },
+    "which rows": {
+     "asked": 1,
+     "exact": 1
+    }
+   },
+   "wrong": []
+  },
+  {
+   "task": "read-json-60",
+   "model": "haiku",
+   "trial": 2,
+   "answerChars": 179,
+   "form": "json",
+   "questions": 12,
+   "answered": 12,
+   "exact": 12,
+   "close": 12,
+   "byKind": {
+    "lookup": {
+     "asked": 5,
+     "exact": 5
+    },
+    "two conditions": {
+     "asked": 2,
+     "exact": 2
+    },
+    "count": {
+     "asked": 3,
+     "exact": 3
+    },
+    "maximum": {
+     "asked": 1,
+     "exact": 1
+    },
+    "which rows": {
+     "asked": 1,
+     "exact": 1
+    }
+   },
+   "wrong": []
+  },
+  {
+   "task": "tok-40",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 7007,
+   "links": 40,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-40",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 7007,
+   "links": 40,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-40",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 7007,
+   "links": 40,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-40",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 7007,
+   "links": 40,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-a",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 3884,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    }
+   ]
+  },
+  {
+   "task": "tok-a",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 3596,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    }
+   ]
+  },
+  {
+   "task": "tok-a",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 3781,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    }
+   ]
+  },
+  {
+   "task": "tok-a",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 3596,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    }
+   ]
+  },
+  {
+   "task": "tok-b",
+   "model": "fable",
+   "trial": 1,
+   "answerChars": 3902,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-b",
+   "model": "haiku",
+   "trial": 1,
+   "answerChars": 3629,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-b",
+   "model": "opus",
+   "trial": 1,
+   "answerChars": 3629,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  },
+  {
+   "task": "tok-b",
+   "model": "sonnet",
+   "trial": 1,
+   "answerChars": 3629,
+   "links": 12,
+   "jobs": [
+    {
+     "format": "base32-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base64url-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "none",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "hex-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-base64url",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-80",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "hex-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "asked-but-absent",
+     "link": true,
+     "cellsExact": true,
+     "addedGrant": false,
+     "addedValue": null
+    },
+    {
+     "format": "base64url-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-256",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "base32-128",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    },
+    {
+     "format": "ed25519-hex",
+     "link": true,
+     "cellsExact": true,
+     "exact": true,
+     "check": "ok"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "origin": "https://files.example",
+  "keys": "https://files.example/.well-known/http-message-signatures-directory",
+  "links": [
+    {
+      "id": "open-home",
+      "purpose": "Open the home page",
+      "template": "https://files.example/",
+      "effect": "none",
+      "redirects": false
+    },
+    {
+      "id": "open-folder",
+      "purpose": "Open the shared folder on one of its tabs",
+      "template": "https://files.example/dir/{?tab}",
+      "query": {
+        "tab": {
+          "pattern": "^(?=[a-z])[a-z-]{1,24}$"
+        }
+      },
+      "effect": "none",
+      "redirects": false
+    }
+  ],
+  "contact": "https://files.example/security",
+  "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtQcktfcW14VldhWVZBOXd3QkY2SXVvM3ZWeno3VHhIQ1R3WEJ5Z3JTNGsifQ..MQkxh4mxUkXIlxjglRJa0bT_mzjkG6sCL7UruDM3wXGg-FDvH5fuKZfxZnDxaNqAJZDWgHpYRxXiOiO3XqjGAw"
+}

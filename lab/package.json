@@ -1,0 +1,8 @@
+{
+  "name": "ai-link-lab",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "description": "Test bench for the AI Link encoding draft: generator, receiver and a counts-only log.",
+  "scripts": { "build": "node scripts/build.mjs" }
+}

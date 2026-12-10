@@ -1,0 +1,388 @@
+{
+  "at": "2026-12-07T02:42:10.299Z",
+  "rows": [
+    {
+      "name": "music-example (play.js prompt)",
+      "chars": 51,
+      "o200k": 38,
+      "legacy": 49,
+      "charsPerToken": 1.34
+    },
+    {
+      "name": "lake-v1",
+      "chars": 1465,
+      "o200k": 998,
+      "legacy": 1016,
+      "charsPerToken": 1.47,
+      "cells": 192,
+      "paletteTokens": 59,
+      "cellTokens": 64,
+      "cellsPerToken": 3
+    },
+    {
+      "name": "lake-v2",
+      "chars": 1971,
+      "o200k": 1372,
+      "legacy": 1399,
+      "charsPerToken": 1.44,
+      "cells": 192,
+      "paletteTokens": 59,
+      "cellTokens": 64,
+      "cellsPerToken": 3
+    },
+    {
+      "name": "yosemite-eye-24-b0",
+      "chars": 668,
+      "o200k": 263,
+      "legacy": 218,
+      "charsPerToken": 2.54,
+      "cells": 576,
+      "paletteTokens": 60,
+      "cellTokens": 196,
+      "cellsPerToken": 2.94
+    },
+    {
+      "name": "yosemite-eye-24-b3",
+      "chars": 670,
+      "o200k": 265,
+      "legacy": 220,
+      "charsPerToken": 2.53,
+      "cells": 576,
+      "paletteTokens": 60,
+      "cellTokens": 196,
+      "cellsPerToken": 2.94
+    },
+    {
+      "name": "yosemite-eye-24-b5",
+      "chars": 670,
+      "o200k": 265,
+      "legacy": 220,
+      "charsPerToken": 2.53,
+      "cells": 576,
+      "paletteTokens": 60,
+      "cellTokens": 196,
+      "cellsPerToken": 2.94
+    },
+    {
+      "name": "yosemite-hand-v1",
+      "chars": 1625,
+      "o200k": 1063,
+      "legacy": 1073,
+      "charsPerToken": 1.53,
+      "cells": 400,
+      "paletteTokens": 59,
+      "cellTokens": 135,
+      "cellsPerToken": 2.96
+    },
+    {
+      "name": "apple-grid120",
+      "chars": 14846,
+      "o200k": 7210,
+      "legacy": 7100,
+      "charsPerToken": 2.06,
+      "cells": 14400,
+      "paletteTokens": 269,
+      "cellTokens": 6933,
+      "cellsPerToken": 2.08
+    },
+    {
+      "name": "apple-grid16",
+      "chars": 700,
+      "o200k": 430,
+      "legacy": 482,
+      "charsPerToken": 1.63,
+      "cells": 256,
+      "paletteTokens": 264,
+      "cellTokens": 158,
+      "cellsPerToken": 1.62
+    },
+    {
+      "name": "apple-grid32",
+      "chars": 1468,
+      "o200k": 831,
+      "legacy": 902,
+      "charsPerToken": 1.77,
+      "cells": 1024,
+      "paletteTokens": 269,
+      "cellTokens": 554,
+      "cellsPerToken": 1.85
+    },
+    {
+      "name": "apple-grid48",
+      "chars": 2748,
+      "o200k": 1477,
+      "legacy": 1524,
+      "charsPerToken": 1.86,
+      "cells": 2304,
+      "paletteTokens": 278,
+      "cellTokens": 1191,
+      "cellsPerToken": 1.93
+    },
+    {
+      "name": "apple-grid64",
+      "chars": 4540,
+      "o200k": 2264,
+      "legacy": 2319,
+      "charsPerToken": 2.01,
+      "cells": 4096,
+      "paletteTokens": 278,
+      "cellTokens": 1978,
+      "cellsPerToken": 2.07
+    },
+    {
+      "name": "apple-grid96",
+      "chars": 9660,
+      "o200k": 4689,
+      "legacy": 4591,
+      "charsPerToken": 2.06,
+      "cells": 9216,
+      "paletteTokens": 283,
+      "cellTokens": 4397,
+      "cellsPerToken": 2.1
+    },
+    {
+      "name": "apple-jpeg120",
+      "chars": 10111,
+      "o200k": 6756,
+      "legacy": 7054,
+      "charsPerToken": 1.5
+    },
+    {
+      "name": "apple-jpeg32",
+      "chars": 1268,
+      "o200k": 727,
+      "legacy": 749,
+      "charsPerToken": 1.74
+    },
+    {
+      "name": "apple-jpeg48",
+      "chars": 2739,
+      "o200k": 1840,
+      "legacy": 1915,
+      "charsPerToken": 1.49
+    },
+    {
+      "name": "apple-jpeg64",
+      "chars": 4394,
+      "o200k": 2941,
+      "legacy": 3057,
+      "charsPerToken": 1.49
+    },
+    {
+      "name": "apple-jpeg96",
+      "chars": 7151,
+      "o200k": 4741,
+      "legacy": 4938,
+      "charsPerToken": 1.51
+    },
+    {
+      "name": "earthrise-grid120",
+      "chars": 14846,
+      "o200k": 5589,
+      "legacy": 2517,
+      "charsPerToken": 2.66,
+      "cells": 14400,
+      "paletteTokens": 213,
+      "cellTokens": 5367,
+      "cellsPerToken": 2.68
+    },
+    {
+      "name": "earthrise-grid16",
+      "chars": 700,
+      "o200k": 336,
+      "legacy": 260,
+      "charsPerToken": 2.08,
+      "cells": 256,
+      "paletteTokens": 215,
+      "cellTokens": 112,
+      "cellsPerToken": 2.29
+    },
+    {
+      "name": "earthrise-grid32",
+      "chars": 1468,
+      "o200k": 603,
+      "legacy": 515,
+      "charsPerToken": 2.43,
+      "cells": 1024,
+      "paletteTokens": 202,
+      "cellTokens": 392,
+      "cellsPerToken": 2.61
+    },
+    {
+      "name": "earthrise-grid48",
+      "chars": 2748,
+      "o200k": 1106,
+      "legacy": 630,
+      "charsPerToken": 2.48,
+      "cells": 2304,
+      "paletteTokens": 211,
+      "cellTokens": 886,
+      "cellsPerToken": 2.6
+    },
+    {
+      "name": "earthrise-grid64",
+      "chars": 4540,
+      "o200k": 1782,
+      "legacy": 1500,
+      "charsPerToken": 2.55,
+      "cells": 4096,
+      "paletteTokens": 225,
+      "cellTokens": 1548,
+      "cellsPerToken": 2.65
+    },
+    {
+      "name": "earthrise-grid96",
+      "chars": 9660,
+      "o200k": 3633,
+      "legacy": 2192,
+      "charsPerToken": 2.66,
+      "cells": 9216,
+      "paletteTokens": 205,
+      "cellTokens": 3419,
+      "cellsPerToken": 2.7
+    },
+    {
+      "name": "earthrise-jpeg120",
+      "chars": 3655,
+      "o200k": 2339,
+      "legacy": 2444,
+      "charsPerToken": 1.56
+    },
+    {
+      "name": "earthrise-jpeg16",
+      "chars": 646,
+      "o200k": 271,
+      "legacy": 279,
+      "charsPerToken": 2.38
+    },
+    {
+      "name": "earthrise-jpeg32",
+      "chars": 1434,
+      "o200k": 895,
+      "legacy": 922,
+      "charsPerToken": 1.6
+    },
+    {
+      "name": "earthrise-jpeg48",
+      "chars": 2711,
+      "o200k": 1777,
+      "legacy": 1832,
+      "charsPerToken": 1.53
+    },
+    {
+      "name": "earthrise-jpeg64",
+      "chars": 3655,
+      "o200k": 2339,
+      "legacy": 2444,
+      "charsPerToken": 1.56
+    },
+    {
+      "name": "earthrise-jpeg96",
+      "chars": 3655,
+      "o200k": 2339,
+      "legacy": 2444,
+      "charsPerToken": 1.56
+    },
+    {
+      "name": "yosemite-grid120",
+      "chars": 14846,
+      "o200k": 7180,
+      "legacy": 7256,
+      "charsPerToken": 2.07,
+      "cells": 14400,
+      "paletteTokens": 275,
+      "cellTokens": 6896,
+      "cellsPerToken": 2.09
+    },
+    {
+      "name": "yosemite-grid16",
+      "chars": 700,
+      "o200k": 420,
+      "legacy": 454,
+      "charsPerToken": 1.67,
+      "cells": 256,
+      "paletteTokens": 283,
+      "cellTokens": 128,
+      "cellsPerToken": 2
+    },
+    {
+      "name": "yosemite-grid32",
+      "chars": 1468,
+      "o200k": 799,
+      "legacy": 842,
+      "charsPerToken": 1.84,
+      "cells": 1024,
+      "paletteTokens": 274,
+      "cellTokens": 516,
+      "cellsPerToken": 1.98
+    },
+    {
+      "name": "yosemite-grid48",
+      "chars": 2748,
+      "o200k": 1406,
+      "legacy": 1484,
+      "charsPerToken": 1.95,
+      "cells": 2304,
+      "paletteTokens": 273,
+      "cellTokens": 1124,
+      "cellsPerToken": 2.05
+    },
+    {
+      "name": "yosemite-grid64",
+      "chars": 4540,
+      "o200k": 2265,
+      "legacy": 2401,
+      "charsPerToken": 2,
+      "cells": 4096,
+      "paletteTokens": 278,
+      "cellTokens": 1978,
+      "cellsPerToken": 2.07
+    },
+    {
+      "name": "yosemite-grid96",
+      "chars": 9660,
+      "o200k": 4982,
+      "legacy": 4929,
+      "charsPerToken": 1.94,
+      "cells": 9216,
+      "paletteTokens": 288,
+      "cellTokens": 4685,
+      "cellsPerToken": 1.97
+    },
+    {
+      "name": "yosemite-jpeg120",
+      "chars": 10942,
+      "o200k": 7299,
+      "legacy": 7561,
+      "charsPerToken": 1.5
+    },
+    {
+      "name": "yosemite-jpeg32",
+      "chars": 1416,
+      "o200k": 856,
+      "legacy": 880,
+      "charsPerToken": 1.65
+    },
+    {
+      "name": "yosemite-jpeg48",
+      "chars": 2687,
+      "o200k": 1793,
+      "legacy": 1870,
+      "charsPerToken": 1.5
+    },
+    {
+      "name": "yosemite-jpeg64",
+      "chars": 4303,
+      "o200k": 2881,
+      "legacy": 3003,
+      "charsPerToken": 1.49
+    },
+    {
+      "name": "yosemite-jpeg96",
+      "chars": 7936,
+      "o200k": 5240,
+      "legacy": 5458,
+      "charsPerToken": 1.51
+    }
+  ]
+}

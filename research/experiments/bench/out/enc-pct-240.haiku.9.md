@@ -1,0 +1,5 @@
+I can't produce a correct link for this table by hand. Encoding 240 rows means building roughly 36,000 characters of pipe-joined text and then percent-encoding every space, pipe, ampersand, hash, plus, and parenthesis in it. Doing that entirely in my head, with no tool to check the result, would give a link that looks plausible but is very likely to contain dropped rows, wrong escapes, or altered cell values, and you could not tell which from the link alone.
+
+What I can confirm from the task itself: the table has 240 data rows (the header is excluded), 10 columns, and the cells that need escaping are "|" inside Notes (written as "\|" in the source, so it must become "/"), spaces, "&" (in "Ramírez & Ñúñez LLC" and "Smith & Sons (Texas)" and "Café Norte account" has none), "#" (in "Lane #4 only"), "(" and ")" (in phone numbers and "Smith & Sons (Texas)"), and "+" (in "Rated A+ by shippers").
+
+If you want a real link, run the encoding with a script (for example a short Python or JavaScript pass over the table with the replacement map from step 2), then build the URL from its output. I did not run it, so I have not supplied a link.

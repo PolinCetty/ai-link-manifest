@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.pem
+*.key
+keys/
+.env*
+.DS_Store
+.vercel/
+
+# Unfixed findings and private disclosure drafts. Never commit.
+private/

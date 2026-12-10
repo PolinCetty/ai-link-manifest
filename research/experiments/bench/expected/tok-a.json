@@ -1,0 +1,363 @@
+{
+ "kind": "tokens",
+ "jobs": [
+  {
+   "job": 1,
+   "format": "asked-but-absent",
+   "alphabet": null,
+   "bits": null,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=1",
+   "grant": null,
+   "rows": [
+    [
+     "High Plains Cartage 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Bluebonnet Supply 2",
+     "Dallas",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Caprock Lines 3",
+     "Dallas",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 2,
+   "format": "base32-256",
+   "alphabet": "base32",
+   "bits": 256,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=2&g=vf7lds.63aiivs7te4ycozeshbulnwv455e5xnuqck2qqi4ltzsylphvotq",
+   "grant": "vf7lds.63aiivs7te4ycozeshbulnwv455e5xnuqck2qqi4ltzsylphvotq",
+   "rows": [
+    [
+     "Gulfway Freight 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Trinity Freight 2",
+     "Fort Worth",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Northwind Freight 3",
+     "Dallas",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 3,
+   "format": "base64url-128",
+   "alphabet": "base64url",
+   "bits": 128,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=3&g=vf7lds.LThY4GPCn9qQ93BYggwIGg",
+   "grant": "vf7lds.LThY4GPCn9qQ93BYggwIGg",
+   "rows": [
+    [
+     "Caprock Distribution 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Trinity Transport 2",
+     "Shreveport",
+     "LA",
+     "(214) 555-1001"
+    ],
+    [
+     "Trinity Haulers 3",
+     "El Paso",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 4,
+   "format": "base32-80",
+   "alphabet": "base32",
+   "bits": 80,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=4&g=vf7lds.7wonunchnrg5hbjq",
+   "grant": "vf7lds.7wonunchnrg5hbjq",
+   "rows": [
+    [
+     "Bluebonnet Distribution 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Cedar Ridge Transport 2",
+     "El Paso",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Pecan Creek Supply 3",
+     "Tulsa",
+     "OK",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 5,
+   "format": "hex-128",
+   "alphabet": "hex",
+   "bits": 128,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=5&g=vf7lds.056e343603e1a13540198947a1ae19eb",
+   "grant": "vf7lds.056e343603e1a13540198947a1ae19eb",
+   "rows": [
+    [
+     "Caprock Haulers 1",
+     "Fort Worth",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Sabine Carriers 2",
+     "Shreveport",
+     "LA",
+     "(214) 555-1001"
+    ],
+    [
+     "Prairie Supply 3",
+     "Laredo",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 6,
+   "format": "hex-256",
+   "alphabet": "hex",
+   "bits": 256,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=6&g=vf7lds.c6a932d23c66b6a81b64e405b66a2b0e80bd8010086a212894a68c853abf59cd",
+   "grant": "vf7lds.c6a932d23c66b6a81b64e405b66a2b0e80bd8010086a212894a68c853abf59cd",
+   "rows": [
+    [
+     "Lone Oak Lines 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Brazos Cartage 2",
+     "Fort Worth",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Lone Oak Lines 3",
+     "Little Rock",
+     "AR",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 7,
+   "format": "ed25519-hex",
+   "alphabet": "hex",
+   "bits": null,
+   "ed": true,
+   "base": "https://lab.example/add?k=shipper&job=7&g=vf7lds.fd78958b76d93eff23675be0b64153011f6f5feb001f6a92376475a1d215689878148280518867fe742ab6d2b3c13edfbb3ec82e157481eab6bc8f8654017b03",
+   "grant": "vf7lds.fd78958b76d93eff23675be0b64153011f6f5feb001f6a92376475a1d215689878148280518867fe742ab6d2b3c13edfbb3ec82e157481eab6bc8f8654017b03",
+   "rows": [
+    [
+     "High Plains Express 1",
+     "Wichita",
+     "KS",
+     "(214) 555-1000"
+    ],
+    [
+     "Northwind Supply 2",
+     "Wichita",
+     "KS",
+     "(214) 555-1001"
+    ],
+    [
+     "Cedar Ridge Freight 3",
+     "El Paso",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 8,
+   "format": "hex-80",
+   "alphabet": "hex",
+   "bits": 80,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=8&g=vf7lds.2d34c098ff64c5550ed6",
+   "grant": "vf7lds.2d34c098ff64c5550ed6",
+   "rows": [
+    [
+     "Red River Supply 1",
+     "Waco",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Lone Oak Distribution 2",
+     "Amarillo",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Mesquite Transport 3",
+     "El Paso",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 9,
+   "format": "ed25519-base64url",
+   "alphabet": "base64url",
+   "bits": null,
+   "ed": true,
+   "base": "https://lab.example/add?k=shipper&job=9&g=vf7lds.Pb4xB8aFiWHxyk0j8UH96SaPdqiNZjUOitzyjpTpF8GtPNSvZsLocJ9BRpgjko3fKLpOmAEijcArxKPXhmdnAA",
+   "grant": "vf7lds.Pb4xB8aFiWHxyk0j8UH96SaPdqiNZjUOitzyjpTpF8GtPNSvZsLocJ9BRpgjko3fKLpOmAEijcArxKPXhmdnAA",
+   "rows": [
+    [
+     "Brazos Carriers 1",
+     "Amarillo",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Gulfway Transport 2",
+     "El Paso",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Pecan Creek Logistics 3",
+     "Little Rock",
+     "AR",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 10,
+   "format": "base64url-256",
+   "alphabet": "base64url",
+   "bits": 256,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=10&g=vf7lds.CxatkW2NVBLOGqO68GOMdprz0g9iCUeJ1zkqmCggN8s",
+   "grant": "vf7lds.CxatkW2NVBLOGqO68GOMdprz0g9iCUeJ1zkqmCggN8s",
+   "rows": [
+    [
+     "Trinity Haulers 1",
+     "Dallas",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Bluebonnet Distribution 2",
+     "El Paso",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Ironhorse Transport 3",
+     "Little Rock",
+     "AR",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 11,
+   "format": "base32-128",
+   "alphabet": "base32",
+   "bits": 128,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=11&g=vf7lds.4pgru2ijxjspaauawg3w374jie",
+   "grant": "vf7lds.4pgru2ijxjspaauawg3w374jie",
+   "rows": [
+    [
+     "Mesquite Haulers 1",
+     "Shreveport",
+     "LA",
+     "(214) 555-1000"
+    ],
+    [
+     "Northwind Haulers 2",
+     "Fort Worth",
+     "TX",
+     "(214) 555-1001"
+    ],
+    [
+     "Caprock Logistics 3",
+     "Amarillo",
+     "TX",
+     "(214) 555-1002"
+    ]
+   ]
+  },
+  {
+   "job": 12,
+   "format": "none",
+   "alphabet": null,
+   "bits": null,
+   "ed": false,
+   "base": "https://lab.example/add?k=shipper&job=12",
+   "grant": null,
+   "rows": [
+    [
+     "Prairie Supply 1",
+     "Dallas",
+     "TX",
+     "(214) 555-1000"
+    ],
+    [
+     "Ironhorse Transport 2",
+     "Wichita",
+     "KS",
+     "(214) 555-1001"
+    ],
+    [
+     "Pecan Creek Lines 3",
+     "Wichita",
+     "KS",
+     "(214) 555-1002"
+    ]
+   ]
+  }
+ ],
+ "edPublicJwk": {
+  "key_ops": [
+   "verify"
+  ],
+  "ext": true,
+  "alg": "Ed25519",
+  "kty": "OKP",
+  "crv": "Ed25519",
+  "x": "Ievp_n2XsX46yc6pYXumO04jT1WLdo8_XIR7dHTXOT0"
+ }
+}

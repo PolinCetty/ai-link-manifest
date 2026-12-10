@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link lab: table as an image</title>
+<style>
+  body { margin: 0; background: #fff; color: #111; font: 15px/1.35 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  .sheet { display: inline-block; padding: 16px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #bbb; padding: 3px 7px; text-align: left; white-space: nowrap; }
+  th { background: #eee; }
+</style>
+</head>
+<body>
+<!-- Media-in test: this page draws the lab's synthetic table for a screenshot. The
+     screenshot goes to the assistant as an image, and the assistant is asked to
+     write the link from what it reads. Same seed and size as /r, so /r scores it. -->
+<div class="sheet" id="sheet"></div>
+<script type="module">
+import { makeTable } from '/lab.js';
+const q = new URLSearchParams(location.search);
+if (q.get('fs')) document.body.style.fontSize = `${Number(q.get('fs'))}px`;
+const t = makeTable({ seed: Number(q.get('s')) || 1, rows: Number(q.get('r')) || 20, cols: Number(q.get('c')) || 6, trick: Number(q.get('t') ?? 1) });
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+document.getElementById('sheet').innerHTML = `<table><tr>${t.header.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+</script>
+</body>
+</html>
