@@ -178,7 +178,7 @@ rows are from a fuzzing pass on 9 Dec, fixed that day the same way:
 | Link `purpose` text (shown to users) allowed bidi and zero-width characters | Refused, as control characters already were |
 | No framing or content-type headers on the lab site | `frame-ancestors 'none'`, `nosniff`, `base-uri` and `object-src` locked |
 | (Fuzzing, 9 Dec.) The check that refused slow patterns was slow itself: two regexes, quadratic in the pattern's length, and no limit on that length. `(` and 79,999 `*` took 4.8 seconds | A pattern over 256 characters is refused before anything reads it |
-| (Fuzzing, 9 Dec.) That check let slow patterns through. `((a+))+b` took 2 seconds on 27 letters and over 15 on 30; `a*a*a*a*a*a*b`, with nothing nested in it, took 3 seconds on 90 | No more screening. Patterns are held to a subset that is matched without backtracking, in `verifier/src/pattern.ts`, and a site's pattern is never given to `RegExp` (decision 0004, PROPOSED). The slowest pattern the limits allow takes a few milliseconds |
+| (Fuzzing, 9 Dec.) That check let slow patterns through. `((a+))+b` took 2 seconds on 27 letters and over 15 on 30; `a*a*a*a*a*a*b`, with nothing nested in it, took 3 seconds on 90 | No more screening. Patterns are held to a subset that is matched without backtracking, in `verifier/src/pattern.ts`, and a site's pattern is never given to `RegExp` (decision 0004, accepted). The slowest pattern the limits allow takes a few milliseconds |
 | (Fuzzing, 9 Dec.) A link only had to begin with its origin and path as the browser requests them, so after a declared path ending in `/` it could go on with dot segments: `/dir/x/..` and `/dir/%2e%2e/dir/` matched `/dir/`, and `/.` matched `/` | Everything before the `?` or `#` must equal the origin and path exactly, or the link is `non_canonical_url` |
 
 Still open, by design: the verifier sees parsed JSON, so it cannot catch a duplicate key that a different
@@ -226,7 +226,7 @@ try to make a vendor's assistant run a link-borne prompt; that is for the vendor
 
 ### 6.1 Built on 9 Dec 2026: the receiving page's side of the fix
 
-Shape 3 above ("arrival is not consent") is now code, not a principle. Decision 0003 (PROPOSED):
+Shape 3 above ("arrival is not consent") is now code, not a principle. Decision 0003 (accepted 10 Dec 2026):
 
 - **A tag on the link the site issued.** `g=<expiry>.<tag>` in the query, made with a key that stays in the
   person's browser or belongs to their account. It covers the site, the path, the expiry and every other

@@ -74,7 +74,7 @@ This is defensive research on systems Colin owns.
 | D3 | Does a signed manifest change what a client could show the user? | SPEC.md verifier against lab links | Verifier done; no client reads it yet |
 | D4 | Can a site tie a returned link to the prompt that asked for it (a nonce)? | Lab runs with a nonce in the prompt; check the model copies it and refuses to invent one | First run 9 Dec 2026 with Claude Code subagents: 303 of 303 issued tags copied exactly, 0 of 16 invented (FINDINGS F30, F31). Not yet run in a chat app |
 | D5 | Can a classifier label what a site prompt asks a link to do (read, save, send, pay, share)? | Synthetic site prompts, labelled; precision and recall, shown as a warning not a gate | Not started; see LINKS-VS-MCP.md |
-| D6 | Does a signed envelope (nonce, allowed effect, schema, expiry) let a receiver reject tampered, replayed and over-scope links? | Lab round trip | Built 9 Dec 2026 as issued-link grants: decision 0003 (PROPOSED), `verifier/src/grant.ts` and `arrival.ts`, lab `/grant`. Covers tamper, replay, expiry and wrong-browser; the row schema is checked by the reader, not signed |
+| D6 | Does a signed envelope (nonce, allowed effect, schema, expiry) let a receiver reject tampered, replayed and over-scope links? | Lab round trip | Built 9 Dec 2026 as issued-link grants: decision 0003 (accepted 10 Dec 2026), `verifier/src/grant.ts` and `arrival.ts`, lab `/grant`. Covers tamper, replay, expiry and wrong-browser; the row schema is checked by the reader, not signed |
 | D7 | Do the prefill warnings change what users do? | Out of scope for now (needs a user study) | Parked |
 
 ### E. Media: can a link carry a picture?
